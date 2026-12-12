@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow"><title>Claude end-to-end prompts · Client Outreach with AI</title>
+<style>
+:root{--bg:#0b0819;--card:#17122f;--line:rgba(255,255,255,.12);--ink:#fff;--mute:#b9b3d9;--mint:#2ee6a8;--sky:#3db8ff;--violet:#8b6cff}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;background:radial-gradient(120% 60% at 0% 0%,rgba(139,108,255,.32),transparent 60%),var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:22px 16px 60px}
+.wrap{max-width:760px;margin:0 auto}
+.top{display:flex;justify-content:space-between;gap:10px;font:600 12px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}.top b{color:var(--mint)}
+h1{font-size:32px;line-height:1.1;font-weight:800;margin:14px 0 6px}
+.sub{color:var(--mute)}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 6px}nav a{font-size:13px;font-weight:600;color:var(--mute);text-decoration:none;padding:6px 11px;border:1px solid var(--line);border-radius:99px}nav a.on{background:var(--ink);color:#0b0819;border-color:transparent}
+.p{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--violet);border-radius:16px;padding:14px 16px;margin-top:14px}
+.p.s{border-left-color:var(--sky)}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.ph h2{font-size:16px;font-weight:800}.ph small{display:block;font-size:12px;color:var(--mute);font-weight:500}
+button{flex:none;font:700 14px inherit;font-family:inherit;color:#0b0819;background:linear-gradient(100deg,var(--mint),var(--sky));border:0;border-radius:10px;padding:9px 14px;cursor:pointer}
+button.ok{background:var(--ink)}
+pre{white-space:pre-wrap;word-wrap:break-word;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace;color:#e7e3ff}
+.tip{font-size:13px;color:var(--mute);margin-top:8px}
+h3{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:28px 0 -4px}
+.foot{margin-top:28px;font-size:13px;color:var(--mute);text-align:center}
+</style></head><body><div class="wrap">
+<div class="top"><span>be10x · <b>prompt pack</b></span><span>Client Outreach with AI</span></div>
+<h1>Claude end-to-end</h1><p class="sub">Tap <b>Copy</b>, paste into Claude, ChatGPT or Perplexity, then replace the [brackets] with your details.</p>
+<nav><a href="../icp/">ICP &amp; personas</a><a href="../research/">Research</a><a href="../leads/">Lead lists</a><a href="../campaigns/">Campaigns</a><a href="../personal/">Personalisation</a><a href="../followups/">Follow-ups</a><a href="../claude/" class=on>Claude end-to-end</a></nav>
+<div class="p"><div class="ph"><h2>Prompt 1 · The Outreach Agent</h2><button>Copy</button></div><pre>You&#x27;re my outreach assistant.
+My business: [what you sell, price range, one proof point].
+My ICP: [paste].
+
+Step 1: Find 10 companies that fit, each with a visible trigger event in the last 90 days. Show them as a table with sources.
+Step 2: For the top 5, write a short account brief.
+Step 3: Draft a personalised cold email (T·P·P·A, under 90 words) and a LinkedIn connection note for each, in my voice.
+Step 4: Save the emails as Gmail drafts (don&#x27;t send) and give me a tracker as an Excel file: company, contact, channel, date sent, next follow-up, status.
+
+Ask me before doing anything that sends a message.</pre><p class="tip">💡 Needs web search and the Gmail connector. Works without Gmail too: it will just give you the drafts.</p></div><div class="p"><div class="ph"><h2>Prompt 2 · Daily follow-up digest</h2><button>Copy</button></div><pre>Every weekday at 9am: check my Gmail for replies from the prospects in my tracker [file / link], update each status, list who needs a follow-up today, and draft those follow-ups as Gmail drafts. Finish with a 5-line summary.</pre><p class="tip">💡 Set this up as a scheduled task in Claude.</p></div><div class="p"><div class="ph"><h2>Prompt 3 · 30-day campaign plan</h2><button>Copy</button></div><pre>/campaign-plan Outreach campaign for [service] to [ICP] over the next 30 days. Goal: [N] discovery calls. Channels: email + LinkedIn. Include messaging pillars, cadence, weekly targets and how I&#x27;ll measure it.</pre><p class="tip">💡 The /campaign-plan command comes with the Marketing plugin.</p></div><div class="p"><div class="ph"><h2>Prompt 4 · Claude in Chrome list builder</h2><button>Copy</button></div><pre>Open [directory URL or Google Maps search]. Go through the first 30 results, open each website, and add to my Google Sheet: name, website, city, what they sell, and one sign they might need [service]. Skip any that clearly don&#x27;t fit [ICP]. Stop and show me the sheet when done.</pre><p class="tip">💡 Claude in Chrome needs a paid plan. Keep approvals on.</p></div>
+<p class="foot">Use them with your Outreach Playbook: paste every answer into the matching section.</p>
+</div>
+<script>
+function cp(b){const t=b.closest('.p').querySelector('pre').textContent;const ok=()=>{b.textContent='Copied ✓';b.classList.add('ok');setTimeout(()=>{b.textContent='Copy';b.classList.remove('ok')},1500)};
+ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(ok).catch(fb);else fb();
+ function fb(){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.left='-9999px';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}a.remove()}}
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>cp(b));
+</script></body></html>

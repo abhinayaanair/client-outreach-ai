@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow"><title>Follow-ups prompts · Client Outreach with AI</title>
+<style>
+:root{--bg:#0b0819;--card:#17122f;--line:rgba(255,255,255,.12);--ink:#fff;--mute:#b9b3d9;--mint:#2ee6a8;--sky:#3db8ff;--violet:#8b6cff}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;background:radial-gradient(120% 60% at 0% 0%,rgba(139,108,255,.32),transparent 60%),var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:22px 16px 60px}
+.wrap{max-width:760px;margin:0 auto}
+.top{display:flex;justify-content:space-between;gap:10px;font:600 12px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}.top b{color:var(--mint)}
+h1{font-size:32px;line-height:1.1;font-weight:800;margin:14px 0 6px}
+.sub{color:var(--mute)}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 6px}nav a{font-size:13px;font-weight:600;color:var(--mute);text-decoration:none;padding:6px 11px;border:1px solid var(--line);border-radius:99px}nav a.on{background:var(--ink);color:#0b0819;border-color:transparent}
+.p{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--violet);border-radius:16px;padding:14px 16px;margin-top:14px}
+.p.s{border-left-color:var(--sky)}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.ph h2{font-size:16px;font-weight:800}.ph small{display:block;font-size:12px;color:var(--mute);font-weight:500}
+button{flex:none;font:700 14px inherit;font-family:inherit;color:#0b0819;background:linear-gradient(100deg,var(--mint),var(--sky));border:0;border-radius:10px;padding:9px 14px;cursor:pointer}
+button.ok{background:var(--ink)}
+pre{white-space:pre-wrap;word-wrap:break-word;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace;color:#e7e3ff}
+.tip{font-size:13px;color:var(--mute);margin-top:8px}
+h3{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:28px 0 -4px}
+.foot{margin-top:28px;font-size:13px;color:var(--mute);text-align:center}
+</style></head><body><div class="wrap">
+<div class="top"><span>be10x · <b>prompt pack</b></span><span>Client Outreach with AI</span></div>
+<h1>Follow-ups</h1><p class="sub">Tap <b>Copy</b>, paste into Claude, ChatGPT or Perplexity, then replace the [brackets] with your details.</p>
+<nav><a href="../icp/">ICP &amp; personas</a><a href="../research/">Research</a><a href="../leads/">Lead lists</a><a href="../campaigns/">Campaigns</a><a href="../personal/">Personalisation</a><a href="../followups/" class=on>Follow-ups</a><a href="../claude/">Claude end-to-end</a></nav>
+<div class="p"><div class="ph"><h2>Prompt 1 · Value-add follow-ups</h2><button>Copy</button></div><pre>I emailed [prospect] about [topic] on [date] and got no reply.
+
+Write 3 follow-ups spaced [3, 5, 7] days apart. Each must add something new: (1) a quick idea specific to them, (2) a relevant result or mini case study, (3) a useful resource. Never write &#x27;just checking in&#x27; or &#x27;bumping this up&#x27;. Under 60 words each.</pre><p class="tip">💡 Reply in the same thread so they see the context.</p></div><div class="p"><div class="ph"><h2>Prompt 2 · Break-up email</h2><button>Copy</button></div><pre>Write a polite break-up email to [prospect] after 4 unanswered touches. Make it easy to say &#x27;not now&#x27; or to point me to the right person. Under 50 words, warm, no guilt-tripping.</pre><p class="tip">💡 Then move them to a monthly nurture list (Prompt 4).</p></div><div class="p"><div class="ph"><h2>Prompt 3 · Reply handler</h2><button>Copy</button></div><pre>A prospect replied:
+[paste reply]
+
+Classify it as: interested / not now / wrong person / objection / unsubscribe. Draft the best response, and tell me the next step and the date to log in my CRM.</pre><p class="tip">💡 Interested? Tomorrow&#x27;s session shows how to run the discovery call.</p></div><div class="p"><div class="ph"><h2>Prompt 4 · Nurture plan</h2><button>Copy</button></div><pre>Plan a 6-month, once-a-month nurture email for prospects who said &#x27;not now&#x27;.
+
+For each month: topic, one useful idea for [ICP], and a soft call to action. No hard selling.</pre><p class="tip">💡 Brevo and Mailchimp free plans are enough for this.</p></div><h3>From the slides</h3><div class="p s"><div class="ph"><h2>Prompt · Builds On Your Playbook<small>Playbook checkpoint 6/6: Follow-ups</small></h2><button>Copy</button></div><pre>Here is my Day 1 email: [paste playbook section 5] and my cadence: [paste section 4].
+
+Write follow-ups 2, 3 and 4 for the days in my cadence. Each must add something new (a quick tip, a mini case study, a useful resource) and stay under 60 words.
+Then write a polite break-up email. Finally, give me the whole sequence as a table I can paste into a sheet.</pre></div>
+<p class="foot">Use them with your Outreach Playbook: paste every answer into the matching section.</p>
+</div>
+<script>
+function cp(b){const t=b.closest('.p').querySelector('pre').textContent;const ok=()=>{b.textContent='Copied ✓';b.classList.add('ok');setTimeout(()=>{b.textContent='Copy';b.classList.remove('ok')},1500)};
+ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(ok).catch(fb);else fb();
+ function fb(){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.left='-9999px';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}a.remove()}}
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>cp(b));
+</script></body></html>

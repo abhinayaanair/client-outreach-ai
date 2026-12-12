@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow"><title>All prompt packs prompts · Client Outreach with AI</title>
+<style>
+:root{--bg:#0b0819;--card:#17122f;--line:rgba(255,255,255,.12);--ink:#fff;--mute:#b9b3d9;--mint:#2ee6a8;--sky:#3db8ff;--violet:#8b6cff}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;background:radial-gradient(120% 60% at 0% 0%,rgba(139,108,255,.32),transparent 60%),var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:22px 16px 60px}
+.wrap{max-width:760px;margin:0 auto}
+.top{display:flex;justify-content:space-between;gap:10px;font:600 12px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}.top b{color:var(--mint)}
+h1{font-size:32px;line-height:1.1;font-weight:800;margin:14px 0 6px}
+.sub{color:var(--mute)}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 6px}nav a{font-size:13px;font-weight:600;color:var(--mute);text-decoration:none;padding:6px 11px;border:1px solid var(--line);border-radius:99px}nav a.on{background:var(--ink);color:#0b0819;border-color:transparent}
+.p{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--violet);border-radius:16px;padding:14px 16px;margin-top:14px}
+.p.s{border-left-color:var(--sky)}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.ph h2{font-size:16px;font-weight:800}.ph small{display:block;font-size:12px;color:var(--mute);font-weight:500}
+button{flex:none;font:700 14px inherit;font-family:inherit;color:#0b0819;background:linear-gradient(100deg,var(--mint),var(--sky));border:0;border-radius:10px;padding:9px 14px;cursor:pointer}
+button.ok{background:var(--ink)}
+pre{white-space:pre-wrap;word-wrap:break-word;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace;color:#e7e3ff}
+.tip{font-size:13px;color:var(--mute);margin-top:8px}
+h3{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:28px 0 -4px}
+.foot{margin-top:28px;font-size:13px;color:var(--mute);text-align:center}
+</style></head><body><div class="wrap">
+<div class="top"><span>be10x · <b>prompt pack</b></span><span>Client Outreach with AI</span></div>
+<h1>All prompt packs</h1><p class="sub">Tap <b>Copy</b>, paste into Claude, ChatGPT or Perplexity, then replace the [brackets] with your details.</p>
+<nav><a href="icp/">ICP &amp; personas</a><a href="research/">Research</a><a href="leads/">Lead lists</a><a href="campaigns/">Campaigns</a><a href="personal/">Personalisation</a><a href="followups/">Follow-ups</a><a href="claude/">Claude end-to-end</a></nav>
+<div class="p"><div class="ph"><h2>ICP &amp; personas<small>4 prompts + 2 from slides</small></h2><a href="icp/"><button onclick="location.href='icp/'">Open</button></a></div></div><div class="p"><div class="ph"><h2>Research<small>4 prompts + 4 from slides</small></h2><a href="research/"><button onclick="location.href='research/'">Open</button></a></div></div><div class="p"><div class="ph"><h2>Lead lists<small>4 prompts + 1 from slides</small></h2><a href="leads/"><button onclick="location.href='leads/'">Open</button></a></div></div><div class="p"><div class="ph"><h2>Campaigns<small>4 prompts + 1 from slides</small></h2><a href="campaigns/"><button onclick="location.href='campaigns/'">Open</button></a></div></div><div class="p"><div class="ph"><h2>Personalisation<small>5 prompts + 1 from slides</small></h2><a href="personal/"><button onclick="location.href='personal/'">Open</button></a></div></div><div class="p"><div class="ph"><h2>Follow-ups<small>4 prompts + 1 from slides</small></h2><a href="followups/"><button onclick="location.href='followups/'">Open</button></a></div></div><div class="p"><div class="ph"><h2>Claude end-to-end<small>4 prompts</small></h2><a href="claude/"><button onclick="location.href='claude/'">Open</button></a></div></div>
+<p class="foot">Use them with your Outreach Playbook: paste every answer into the matching section.</p>
+</div>
+<script>
+function cp(b){const t=b.closest('.p').querySelector('pre').textContent;const ok=()=>{b.textContent='Copied ✓';b.classList.add('ok');setTimeout(()=>{b.textContent='Copy';b.classList.remove('ok')},1500)};
+ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(ok).catch(fb);else fb();
+ function fb(){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.left='-9999px';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}a.remove()}}
+
+</script></body></html>
