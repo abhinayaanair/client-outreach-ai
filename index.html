@@ -880,6 +880,27 @@ html[data-role=viewer] .lmodal.open{background:rgba(8,6,20,.86)}
 .axgrid:not(.filt) .aic p{display:none}
 .axgrid:not(.filt) .aic{min-height:84px;justify-content:center}
 .axhint{font-size:16px;color:var(--dim);margin-top:14px}
+
+/* ---- activity link panel (trainer only) ---- */
+#actPanel{position:fixed;right:22px;bottom:64px;z-index:55;display:none;align-items:center;gap:16px;padding:14px 18px 14px 14px;border-radius:18px;background:rgba(14,11,34,.92);border:1px solid rgba(255,255,255,.14);box-shadow:0 18px 50px rgba(0,0,0,.45);backdrop-filter:blur(10px);font-family:Inter,sans-serif;color:#fff}
+#actPanel.on{display:flex}
+#actPanel .aqr{width:118px;height:118px;border-radius:10px;background:#fff;padding:7px;cursor:zoom-in;flex:none}
+#actPanel .aqr img,#actPanel .aqr canvas{width:104px!important;height:104px!important}
+#actPanel .ainfo{display:flex;flex-direction:column;gap:6px;min-width:230px}
+#actPanel .alab{font:600 12px var(--mono,monospace);letter-spacing:.12em;text-transform:uppercase;color:#a9a3c9}
+#actPanel .aurl{font:800 21px/1.15 var(--display,Inter);color:#fff;word-break:break-all}
+#actPanel .aurl small{display:block;font:500 13px var(--mono,monospace);color:#8f89b3;font-weight:500}
+#actPanel .acnt{font:700 17px Inter,sans-serif;color:#2ee6a8}
+#actPanel .abtns{display:flex;gap:8px;margin-top:2px}
+#actPanel button{font:600 13px Inter,sans-serif;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:9px;padding:6px 11px;cursor:pointer}
+#actPanel button:hover{background:rgba(255,255,255,.16)}
+#actPanel button.rst{border-color:rgba(255,92,122,.5);color:#ffb3c1}
+#actBig{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;gap:60px;background:rgba(8,6,20,.94);font-family:Inter,sans-serif;color:#fff;cursor:zoom-out}
+#actBig.on{display:flex}
+#actBig .bqr{background:#fff;padding:22px;border-radius:24px}
+#actBig h2{font:800 64px/1.05 var(--display,Inter);margin:0 0 18px;max-width:780px}
+#actBig .burl{font:800 40px/1.2 var(--mono,monospace);color:#2ee6a8;word-break:break-all;max-width:780px}
+#actBig p{font-size:24px;color:#bdb7dd;margin-top:22px}
 </style>
 </head>
 <body>
@@ -2340,7 +2361,7 @@ function liveRestore(s,showAll){
   });
 }
 function renderPoll(p){
-  const v=(ROLE==='trainer'&&live.topic&&live.votes[p.id])||{};const c=p.opts.map(()=>0);Object.values(v).forEach(o=>{if(c[o]!=null)c[o]++});const tot=c.reduce((a,b)=>a+b,0);
+  const v=(ROLE==='trainer'&&(live.topic||window.ACT_ON)&&live.votes[p.id])||{};const c=p.opts.map(()=>0);Object.values(v).forEach(o=>{if(c[o]!=null)c[o]++});const tot=c.reduce((a,b)=>a+b,0);
   p.opts.forEach((o,i)=>{const pct=tot?Math.round(c[i]/tot*100):0;const bar=o.querySelector(':scope>.lbar'),cn=o.querySelector(':scope>.lcnt');if(bar)bar.style.width=pct+'%';if(cn)cn.textContent=tot?c[i]+' · '+pct+'%':''});
   p.total=tot;
 }
@@ -2522,6 +2543,53 @@ setTimeout(()=>{const a=live.applying;live.applying=true;try{go(isNaN(h)?0:h-1)}
     b.addEventListener('click',e=>{e.stopPropagation();const f=b.dataset.f;box.querySelectorAll('.axc').forEach(x=>x.classList.toggle('on',x===b));
       grid.classList.toggle('filt',f!=='all');grid.querySelectorAll('.aic').forEach(c=>c.classList.toggle('hide',f!=='all'&&c.dataset.stage!==f))})})});
   document.querySelectorAll('.aic').forEach(a=>['click','pointerdown'].forEach(ev=>a.addEventListener(ev,e=>e.stopPropagation())))})();
+
+/* ---------- activity links: participants answer at SITE/<slug>/ (trainer only) ---------- */
+var ACTS=[{"slug": "seller", "slide": 8, "title": "Which seller are you?", "items": [{"id": "hunt", "kind": "hunt"}]}, {"slug": "best", "slide": 9, "title": "Fill in the blank: best client", "items": [{"id": "best", "kind": "ask"}]}, {"slug": "connect", "slide": 11, "title": "Networking: connect with 5 people", "items": [{"id": "wall", "kind": "wall"}]}, {"slug": "quiz1", "slide": 14, "title": "Quiz: best first message", "items": [{"id": "quiz0", "kind": "quiz"}]}, {"slug": "quiz2", "slide": 15, "title": "Quiz: where replies come from", "items": [{"id": "quiz1", "kind": "quiz"}]}, {"slug": "myths", "slide": 16, "title": "True or False: outreach myths", "items": [{"id": "tf0", "kind": "tf"}, {"id": "tf1", "kind": "tf"}, {"id": "tf2", "kind": "tf"}, {"id": "tf3", "kind": "tf"}, {"id": "tf4", "kind": "tf"}]}, {"slug": "icp", "slide": 20, "title": "Good ICP or bad ICP?", "items": [{"id": "tf5", "kind": "tf"}, {"id": "tf6", "kind": "tf"}, {"id": "tf7", "kind": "tf"}, {"id": "tf8", "kind": "tf"}, {"id": "tf9", "kind": "tf"}]}, {"slug": "race", "slide": 33, "title": "Research race: Perplexity vs Claude", "items": [{"id": "hunt1", "kind": "hunt"}]}, {"slug": "tools1", "slide": 44, "title": "Name that tool: round 1", "items": [{"id": "qt0", "kind": "qt"}, {"id": "qt1", "kind": "qt"}, {"id": "qt2", "kind": "qt"}, {"id": "qt3", "kind": "qt"}]}, {"slug": "quiz3", "slide": 51, "title": "Quiz: new inbox volume", "items": [{"id": "quiz2", "kind": "quiz"}]}, {"slug": "reply", "slide": 57, "title": "Which one gets a reply?", "items": [{"id": "ab", "kind": "ab"}]}, {"slug": "quiz4", "slide": 69, "title": "Quiz: best follow-up subject", "items": [{"id": "quiz3", "kind": "quiz"}]}, {"slug": "tools2", "slide": 78, "title": "Name that tool: round 2", "items": [{"id": "qt4", "kind": "qt"}, {"id": "qt5", "kind": "qt"}, {"id": "qt6", "kind": "qt"}, {"id": "qt7", "kind": "qt"}]}], ACT_SALT='3eeb8d';window.ACT_ON=false;
+(function(){if(ROLE!=='trainer')return;window.ACT_ON=true;
+  const topicOf=a=>'be10x-co-'+ACT_SALT+'-'+a.slug, bySlide={}, byTopic={};
+  ACTS.forEach(a=>{bySlide[a.slide]=a;byTopic[topicOf(a)]=a;a.people=new Set();a.seen=new Set()});
+  let RS={};try{RS=JSON.parse(localStorage.getItem('co_act_reset')||'{}')}catch(e){}
+  const linkOf=a=>SITE_URL+a.slug+'/', shortOf=a=>SITE_URL.replace(/^https?:\/\//,'')+a.slug;
+  const pan=document.createElement('div');pan.id='actPanel';document.body.appendChild(pan);
+  const big=document.createElement('div');big.id='actBig';document.body.appendChild(big);
+  let curA=null, hidden=false;
+  function qr(el,url,size){el.innerHTML='';loadQR(()=>{if(window.QRCode)new QRCode(el,{text:url,width:size,height:size,colorDark:'#0b0819',colorLight:'#ffffff'})})}
+  function draw(){const a=curA;if(!a||hidden){pan.classList.remove('on');return}
+    pan.classList.add('on');
+    pan.innerHTML='<div class="aqr" title="Click to enlarge"></div><div class="ainfo"><span class="alab">Answer on your phone</span><div class="aurl">'+esc(shortOf(a))+'</div><div class="acnt">'+a.people.size+' responded</div><div class="abtns"><button class="big">Show big</button><button class="cp">Copy link</button><button class="rst">Reset</button><button class="hd">Hide (J)</button></div></div>';
+    qr(pan.querySelector('.aqr'),linkOf(a),104);
+    const stop=e=>e.stopPropagation();['pointerdown','keydown'].forEach(ev=>pan.addEventListener(ev,stop));
+    pan.querySelector('.aqr').onclick=pan.querySelector('.big').onclick=e=>{e.stopPropagation();showBig(a)};
+    pan.querySelector('.cp').onclick=e=>{e.stopPropagation();navigator.clipboard&&navigator.clipboard.writeText(linkOf(a));liveToast('Link copied: '+linkOf(a))};
+    pan.querySelector('.hd').onclick=e=>{e.stopPropagation();hidden=true;draw()};
+    pan.querySelector('.rst').onclick=e=>{e.stopPropagation();if(confirm('Clear all responses for "'+a.title+'"?'))resetAct(a)};
+  }
+  function cnt(){const a=curA;const c=pan.querySelector('.acnt');if(a&&c)c.textContent=a.people.size+' responded'}
+  function showBig(a){big.innerHTML='<div class="bqr"></div><div><h2>'+esc(a.title)+'</h2><div class="burl">'+esc(shortOf(a))+'</div><p>Scan or type the link · click anywhere to close</p></div>';qr(big.querySelector('.bqr'),linkOf(a),420);big.classList.add('on')}
+  big.addEventListener('click',e=>{e.stopPropagation();big.classList.remove('on')});
+  big.addEventListener('pointerdown',e=>e.stopPropagation());
+  function resetAct(a){RS[a.slug]=Date.now();try{localStorage.setItem('co_act_reset',JSON.stringify(RS))}catch(e){}
+    a.people=new Set();a.seen=new Set();
+    a.items.forEach(it=>{
+      if(pollMap[it.id]){delete live.votes[it.id];renderPoll(pollMap[it.id])}
+      if(it.kind==='ask'){const z=zoneOf(it.id);if(z){z.blocks.forEach(o=>o.el.remove());z.el.querySelectorAll('.blk').forEach(b=>b.remove());z.blocks=[];z.bins=[];z.count=0;z.texts=[];document.querySelectorAll('[data-ask="'+it.id+'"] .ask-count').forEach(c=>c.textContent='0 answers')}}
+      if(it.kind==='wall'){WALL.clear();WALL.set(WALL_ME.url,WALL_ME);renderWall()}
+    });
+    draw();liveToast('Responses cleared for "'+a.title+'"')}
+  function onMsg(a,m,t){if(t*1000<(RS[a.slug]||0))return;if(m.u)a.people.add(m.u);
+    if(m.k==='v'&&pollMap[m.p]){(live.votes[m.p]=live.votes[m.p]||{})[m.u]=m.o;renderPoll(pollMap[m.p])}
+    else if(m.k==='ans'&&m.p&&m.t){const key=m.p+'|'+m.u+'|'+m.t;if(!a.seen.has(key)){a.seen.add(key);addAnswer(m.p,m.t)}}
+    else if(m.k==='li'&&m.url)wallAdd(m);
+    if(a===curA)cnt()}
+  let es=null;
+  function connect(){if(es)es.close();
+    es=new EventSource(RELAY+ACTS.map(topicOf).join(',')+'/sse?since=all');
+    es.onmessage=ev=>{let d,m;try{d=JSON.parse(ev.data)}catch(e){return}if(d.event&&d.event!=='message')return;const a=byTopic[d.topic];if(!a)return;try{m=JSON.parse(d.message)}catch(e){return}onMsg(a,m,d.time||0)}}
+  connect();
+  document.addEventListener('keydown',e=>{if((e.key==='j'||e.key==='J')&&!/INPUT|TEXTAREA/.test((e.target||{}).tagName||'')){hidden=!hidden;draw()}});
+  let last=-2;setInterval(()=>{const i=mode.kind==='slide'?cur:-1;if(i===last)return;last=i;const a=i>=0?bySlide[i]:null;if(a!==curA){curA=a;draw()}},300);
+})();
 
 function presenter(){}
 })();
