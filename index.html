@@ -888,6 +888,22 @@ html[data-role=viewer] .lmodal.open{background:rgba(8,6,20,.86)}
 .pq-prompt{font:15px/1.5 var(--mono)!important;color:var(--mute)!important}
 .pq-steps{display:flex;gap:12px;flex-wrap:wrap}.pq-steps span{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:600;padding:9px 14px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
 .pq-steps b{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;background:var(--violet);color:#fff;font-size:13px}
+.pb{display:grid;grid-template-columns:1fr 330px;gap:40px;margin-top:22px;align-items:start}
+.pb-side{display:flex;flex-direction:column;gap:14px}
+.pb-track{border-radius:22px;padding:18px 20px;background:var(--glass);border:1px solid var(--line);display:flex;flex-direction:column;gap:7px}
+.pb-track h5{font:600 12px var(--mono);letter-spacing:.12em;color:var(--dim);margin-bottom:4px}
+.pb-st{display:flex;align-items:center;gap:12px;font-size:17px;font-weight:600;color:var(--dim)}
+.pb-st b{flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:14px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.pb-st small{display:block;font:500 12px var(--mono);color:var(--dim);font-weight:500}
+.pb-st.done{color:var(--mute)}.pb-st.done b{background:rgba(46,230,168,.18);color:var(--mint);border-color:transparent}
+.pb-st.on{color:var(--ink)}.pb-st.on b{background:linear-gradient(135deg,var(--violet),var(--pink));color:#fff;border-color:transparent;box-shadow:0 0 0 4px rgba(139,108,255,.25)}
+.pb-st.on small{color:var(--mint)}
+.pb-st.last b{color:var(--amber)}
+.pb-tab td{font-size:16px}.pb-tab td.pb-sec{color:var(--mint);font-weight:600;white-space:nowrap}
+.pb-do{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.pb-do span{font-size:17px;color:var(--mute)}.pb-do svg{width:18px;height:18px;vertical-align:-3px}
+.pb-next b{color:var(--ink)}
+.ptimer.sm{flex-direction:row;padding:14px 18px;gap:18px;justify-content:center}
+.ptimer.sm .pt-face{width:110px;height:110px}.ptimer.sm .pt-dig{font-size:30px}.ptimer.sm .pt-btns{flex-direction:column}
 .ptimer{display:flex;flex-direction:column;align-items:center;gap:14px;padding:26px 20px;border-radius:26px;background:var(--glass);border:1px solid var(--line)}
 .pt-face{position:relative;width:220px;height:220px}
 .pt-face svg{width:100%;height:100%;transform:rotate(-90deg)}
@@ -1333,6 +1349,43 @@ Give me: 5 LinkedIn search strings, 3 Google Maps searches, 5 Instagram hashtags
   </div>
 </section>
 
+<section class="slide m-mint" data-title="Save it: start your Outreach Playbook" data-sec="ICP & personas">
+  <span class="eyebrow r"><b></b>Got Claude's answer? Don't lose it</span>
+  <h2 class="r" style="font-size:58px">Paste it into your <span class="grad">Outreach Playbook</span></h2>
+  <div class="pb">
+    <div class="pq-l">
+      <p class="lead r" style="font-size:21px;margin:0">One doc you fill in all day. Every section adds one thing, and every next prompt starts from it.</p>
+      <table class="ctab pb-tab r"><tr><th>Claude gave you</th><th>Used in</th><th>How</th></tr><tr><td>3 pains</td><td class="pb-sec">Research</td><td>Check a real company actually has them</td></tr><tr><td>Trigger events</td><td class="pb-sec">Lead lists</td><td>Filter for companies showing them right now</td></tr><tr><td>Opening lines + LinkedIn note</td><td class="pb-sec">Campaigns · Personalisation</td><td>Your Day 1 email and connection request</td></tr><tr><td>Low-risk offer</td><td class="pb-sec">Personalisation</td><td>The "Ask" at the end of your email</td></tr><tr><td>Search strings (prompt 2)</td><td class="pb-sec">Lead lists</td><td>Where you build your 10-lead list</td></tr></table>
+      <div class="pb-do r"><button class="lbtn pri" data-copy="MY OUTREACH PLAYBOOK
+
+1. PERSONA &amp; PAINS (from ICP)
+- Persona summary:
+- 3 pains that make them reply:
+- Trigger events:
+- Best opening line:
+- LinkedIn note:
+- Low-risk first offer:
+- Where to find them (search strings):
+
+2. TARGET ACCOUNT (from Research)
+- Company + why it fits:
+- Strongest trigger to mention (with source):
+
+3. TOP LEADS (from Lead lists)
+- 10-lead list (sheet link):
+- Top 3 to contact first:
+
+4. 14-DAY CADENCE (from Campaigns)
+
+5. FIRST EMAIL (from Personalisation)
+
+6. FOLLOW-UPS (from Follow-ups)
+"><svg class="lucide lucide-copy" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /> </svg> Copy playbook template</button><span>Paste into a Google Doc, Notion or Notes. Fill section 1 now (2 min).</span></div>
+    </div>
+    <div class="pb-track r"><h5>YOUR OUTREACH PLAYBOOK</h5><div class="pb-st on"><b>1</b><span>Persona & pains<small>ICP & personas</small></span></div><div class="pb-st "><b>2</b><span>Target account<small>Research</small></span></div><div class="pb-st "><b>3</b><span>Top 3 leads<small>Lead lists</small></span></div><div class="pb-st "><b>4</b><span>14-day cadence<small>Campaigns</small></span></div><div class="pb-st "><b>5</b><span>First email<small>Personalisation</small></span></div><div class="pb-st "><b>6</b><span>Follow-ups<small>Follow-ups</small></span></div><div class="pb-st last"><b>★</b><span>Launch<small>Capstone</small></span></div></div>
+  </div>
+</section>
+
 <section class="slide m-sky" data-title="More free persona tools" data-sec="ICP & personas">
   <span class="eyebrow r"><b></b>Go deeper, still free</span>
   <h2 class="r">Know where they <span class="grad2">hang out</span> and how they <span class="grad">talk</span></h2>
@@ -1470,6 +1523,28 @@ Give me: 5 LinkedIn search strings, 3 Google Maps searches, 5 Instagram hashtags
   <span class="eyebrow r"><b></b>Copy into Claude, Perplexity or ChatGPT</span>
   <h2 class="r">Prompt pack: <span class="grad">research</span></h2>
   <div class="plib r" data-lib="research"></div>
+</section>
+
+<section class="slide m-sky" data-title="Playbook checkpoint 2/6: Target account" data-sec="Research">
+  <span class="eyebrow r"><b></b>Playbook checkpoint 2 of 6 · Research → Lead lists</span>
+  <h2 class="r" style="font-size:56px">Add: one target company + the trigger you&#x27;ll mention</h2>
+  <div class="pb">
+    <div class="pq-l">
+      <div class="pq-sample r" style="--c:var(--sky)"><div class="pq-sh"><h5>PROMPT · BUILDS ON YOUR PLAYBOOK</h5><button class="cbtn" data-copy="Here is section 1 of my outreach playbook: [paste pains + trigger events].
+
+Pick ONE real company in [city / country] that matches this persona. Research it with web search:
+1. Which of my pains and trigger events does it show right now? Give sources.
+2. Who is the decision-maker (name + title)?
+3. The single strongest trigger I can mention in a cold email, in one sentence.
+
+Format it as a short account brief."><svg class="lucide lucide-copy" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /> </svg> Copy prompt</button></div><p class="pq-prompt">Here is section 1 of my outreach playbook: [paste pains + trigger events].<br><br>Pick ONE real company in [city / country] that matches this persona. Research it with web search:<br>1. Which of my pains and trigger events does it show right now? Give sources.<br>2. Who is the decision-maker (name + title)?<br>3. The single strongest trigger I can mention in a cold email, in one sentence.<br><br>Format it as a short account brief.</p></div>
+      <div class="pb-do r"><span class="pb-next"><svg class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg> Paste the answer into section 2 of your playbook. Next up: <b>Lead lists</b>, which starts from it.</span></div>
+    </div>
+    <div class="pb-side">
+      <div class="pb-track r"><h5>YOUR OUTREACH PLAYBOOK</h5><div class="pb-st done"><b>1</b><span>Persona & pains<small>ICP & personas</small></span></div><div class="pb-st on"><b>2</b><span>Target account<small>Research</small></span></div><div class="pb-st "><b>3</b><span>Top 3 leads<small>Lead lists</small></span></div><div class="pb-st "><b>4</b><span>14-day cadence<small>Campaigns</small></span></div><div class="pb-st "><b>5</b><span>First email<small>Personalisation</small></span></div><div class="pb-st "><b>6</b><span>Follow-ups<small>Follow-ups</small></span></div><div class="pb-st last"><b>★</b><span>Launch<small>Capstone</small></span></div></div>
+      <div class="ptimer r sm" data-secs="180" style="--c:var(--sky)"><div class="pt-face"><svg viewBox="0 0 200 200"><circle class="trk" cx="100" cy="100" r="86"/><circle class="val" cx="100" cy="100" r="86"/></svg><div class="pt-dig">3:00</div></div><div class="pt-btns"><button class="lbtn pri pt-start"><svg class="lucide lucide-play" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /> </svg> Start</button><button class="lbtn pt-reset"><svg class="lucide lucide-rotate-ccw" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /> </svg></button></div></div>
+    </div>
+  </div>
 </section>
 
 <!-- ===================== 4 LEAD LISTS ===================== -->
@@ -1614,6 +1689,25 @@ Give me: 5 LinkedIn search strings, 3 Google Maps searches, 5 Instagram hashtags
   </div>
 </section>
 
+<section class="slide m-mint" data-title="Playbook checkpoint 3/6: Top 3 leads" data-sec="Lead lists">
+  <span class="eyebrow r"><b></b>Playbook checkpoint 3 of 6 · Lead lists → Campaigns</span>
+  <h2 class="r" style="font-size:56px">Add: your 10-lead list + top 3</h2>
+  <div class="pb">
+    <div class="pq-l">
+      <div class="pq-sample r" style="--c:var(--mint)"><div class="pq-sh"><h5>PROMPT · BUILDS ON YOUR PLAYBOOK</h5><button class="cbtn" data-copy="Here are my persona, trigger events and account brief: [paste playbook sections 1–2].
+Here is my 10-lead list: [paste rows or sheet].
+
+Score each lead 1–5 for fit and 1–5 for trigger strength (is there a reason to reach out this week?).
+Give me my top 3 to contact first, and for each one the trigger I should open with."><svg class="lucide lucide-copy" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /> </svg> Copy prompt</button></div><p class="pq-prompt">Here are my persona, trigger events and account brief: [paste playbook sections 1–2].<br>Here is my 10-lead list: [paste rows or sheet].<br><br>Score each lead 1–5 for fit and 1–5 for trigger strength (is there a reason to reach out this week?).<br>Give me my top 3 to contact first, and for each one the trigger I should open with.</p></div>
+      <div class="pb-do r"><span class="pb-next"><svg class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg> Paste the answer into section 3 of your playbook. Next up: <b>Campaigns</b>, which starts from it.</span></div>
+    </div>
+    <div class="pb-side">
+      <div class="pb-track r"><h5>YOUR OUTREACH PLAYBOOK</h5><div class="pb-st done"><b>1</b><span>Persona & pains<small>ICP & personas</small></span></div><div class="pb-st done"><b>2</b><span>Target account<small>Research</small></span></div><div class="pb-st on"><b>3</b><span>Top 3 leads<small>Lead lists</small></span></div><div class="pb-st "><b>4</b><span>14-day cadence<small>Campaigns</small></span></div><div class="pb-st "><b>5</b><span>First email<small>Personalisation</small></span></div><div class="pb-st "><b>6</b><span>Follow-ups<small>Follow-ups</small></span></div><div class="pb-st last"><b>★</b><span>Launch<small>Capstone</small></span></div></div>
+      <div class="ptimer r sm" data-secs="180" style="--c:var(--mint)"><div class="pt-face"><svg viewBox="0 0 200 200"><circle class="trk" cx="100" cy="100" r="86"/><circle class="val" cx="100" cy="100" r="86"/></svg><div class="pt-dig">3:00</div></div><div class="pt-btns"><button class="lbtn pri pt-start"><svg class="lucide lucide-play" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /> </svg> Start</button><button class="lbtn pt-reset"><svg class="lucide lucide-rotate-ccw" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /> </svg></button></div></div>
+    </div>
+  </div>
+</section>
+
 <section class="slide m-sky" data-title="Name that tool: round 1" data-sec="Lead lists">
   <span class="eyebrow r"><b></b>Quiz time · Round 1</span>
   <h2 class="r">Name that tool<span class="hic" style="--c:var(--pink)"><svg class="lucide lucide-brain" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M12 18V5" /> <path d="M15 13a4.17 4.17 0 01-3-4 4.17 4.17 0 01-3 4" /> <path d="M17.707 6.294A3 3 0 1012 5a3 3 0 10-5.707 1.294" /> <path d="M17.996 5.125a4 4 0 012.526 5.77" /> <path d="M18 18a4 4 0 002-7.465" /> <path d="M19.967 17.482a4 4 0 11-7.967.517 4 4 0 11-7.967-.517" /> <path d="M6 18a4 4 0 01-2-7.465" /> <path d="M6.004 5.125a4 4 0 00-2.526 5.77" /> </svg></span></h2>
@@ -1723,6 +1817,25 @@ Give me: 5 LinkedIn search strings, 3 Google Maps searches, 5 Instagram hashtags
   <div class="plib r" data-lib="campaign"></div>
 </section>
 
+<section class="slide m-amber" data-title="Playbook checkpoint 4/6: 14-day cadence" data-sec="Campaigns">
+  <span class="eyebrow r"><b></b>Playbook checkpoint 4 of 6 · Campaigns → Personalisation</span>
+  <h2 class="r" style="font-size:56px">Add: your 14-day cadence for the top 3</h2>
+  <div class="pb">
+    <div class="pq-l">
+      <div class="pq-sample r" style="--c:var(--amber)"><div class="pq-sh"><h5>PROMPT · BUILDS ON YOUR PLAYBOOK</h5><button class="cbtn" data-copy="Here is my playbook so far: [paste sections 1–3].
+
+Build a 14-day outreach cadence for my top 3 leads using email + LinkedIn.
+For each touch: day, channel, goal of the message, and which item from my playbook it uses (pain, trigger, opening line, offer).
+Use my LinkedIn note on day 1 and my low-risk offer as the main ask."><svg class="lucide lucide-copy" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /> </svg> Copy prompt</button></div><p class="pq-prompt">Here is my playbook so far: [paste sections 1–3].<br><br>Build a 14-day outreach cadence for my top 3 leads using email + LinkedIn.<br>For each touch: day, channel, goal of the message, and which item from my playbook it uses (pain, trigger, opening line, offer).<br>Use my LinkedIn note on day 1 and my low-risk offer as the main ask.</p></div>
+      <div class="pb-do r"><span class="pb-next"><svg class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg> Paste the answer into section 4 of your playbook. Next up: <b>Personalisation</b>, which starts from it.</span></div>
+    </div>
+    <div class="pb-side">
+      <div class="pb-track r"><h5>YOUR OUTREACH PLAYBOOK</h5><div class="pb-st done"><b>1</b><span>Persona & pains<small>ICP & personas</small></span></div><div class="pb-st done"><b>2</b><span>Target account<small>Research</small></span></div><div class="pb-st done"><b>3</b><span>Top 3 leads<small>Lead lists</small></span></div><div class="pb-st on"><b>4</b><span>14-day cadence<small>Campaigns</small></span></div><div class="pb-st "><b>5</b><span>First email<small>Personalisation</small></span></div><div class="pb-st "><b>6</b><span>Follow-ups<small>Follow-ups</small></span></div><div class="pb-st last"><b>★</b><span>Launch<small>Capstone</small></span></div></div>
+      <div class="ptimer r sm" data-secs="180" style="--c:var(--amber)"><div class="pt-face"><svg viewBox="0 0 200 200"><circle class="trk" cx="100" cy="100" r="86"/><circle class="val" cx="100" cy="100" r="86"/></svg><div class="pt-dig">3:00</div></div><div class="pt-btns"><button class="lbtn pri pt-start"><svg class="lucide lucide-play" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /> </svg> Start</button><button class="lbtn pt-reset"><svg class="lucide lucide-rotate-ccw" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /> </svg></button></div></div>
+    </div>
+  </div>
+</section>
+
 <!-- ===================== 6 PERSONALISATION ===================== -->
 <section class="slide divider m-pink m-violet" data-title="AI-powered personalisation" data-sec="Personalisation">
   <p class="kicker r">// SECTION 6 · PERSONALISATION</p>
@@ -1815,6 +1928,28 @@ Give me: 5 LinkedIn search strings, 3 Google Maps searches, 5 Instagram hashtags
   <div class="plib r" data-lib="personal"></div>
 </section>
 
+<section class="slide m-violet" data-title="Playbook checkpoint 5/6: First email" data-sec="Personalisation">
+  <span class="eyebrow r"><b></b>Playbook checkpoint 5 of 6 · Personalisation → Follow-ups</span>
+  <h2 class="r" style="font-size:56px">Add: your final Day 1 email</h2>
+  <div class="pb">
+    <div class="pq-l">
+      <div class="pq-sample r" style="--c:var(--violet)"><div class="pq-sh"><h5>PROMPT · BUILDS ON YOUR PLAYBOOK</h5><button class="cbtn" data-copy="Here is my playbook: [paste sections 1–4].
+
+Write the Day 1 cold email to lead #1 using T·P·P·A:
+- Trigger: the trigger from my account brief
+- Problem: their pain, in their words
+- Proof: my best result with a number
+- Ask: my low-risk offer
+Under 90 words, plain text. Then roast it as a busy founder and give me the improved version."><svg class="lucide lucide-copy" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /> </svg> Copy prompt</button></div><p class="pq-prompt">Here is my playbook: [paste sections 1–4].<br><br>Write the Day 1 cold email to lead #1 using T·P·P·A:<br>- Trigger: the trigger from my account brief<br>- Problem: their pain, in their words<br>- Proof: my best result with a number<br>- Ask: my low-risk offer<br>Under 90 words, plain text. Then roast it as a busy founder and give me the improved version.</p></div>
+      <div class="pb-do r"><span class="pb-next"><svg class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg> Paste the answer into section 5 of your playbook. Next up: <b>Follow-ups</b>, which starts from it.</span></div>
+    </div>
+    <div class="pb-side">
+      <div class="pb-track r"><h5>YOUR OUTREACH PLAYBOOK</h5><div class="pb-st done"><b>1</b><span>Persona & pains<small>ICP & personas</small></span></div><div class="pb-st done"><b>2</b><span>Target account<small>Research</small></span></div><div class="pb-st done"><b>3</b><span>Top 3 leads<small>Lead lists</small></span></div><div class="pb-st done"><b>4</b><span>14-day cadence<small>Campaigns</small></span></div><div class="pb-st on"><b>5</b><span>First email<small>Personalisation</small></span></div><div class="pb-st "><b>6</b><span>Follow-ups<small>Follow-ups</small></span></div><div class="pb-st last"><b>★</b><span>Launch<small>Capstone</small></span></div></div>
+      <div class="ptimer r sm" data-secs="180" style="--c:var(--violet)"><div class="pt-face"><svg viewBox="0 0 200 200"><circle class="trk" cx="100" cy="100" r="86"/><circle class="val" cx="100" cy="100" r="86"/></svg><div class="pt-dig">3:00</div></div><div class="pt-btns"><button class="lbtn pri pt-start"><svg class="lucide lucide-play" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /> </svg> Start</button><button class="lbtn pt-reset"><svg class="lucide lucide-rotate-ccw" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /> </svg></button></div></div>
+    </div>
+  </div>
+</section>
+
 <!-- ===================== 7 FOLLOW-UPS ===================== -->
 <section class="slide divider m-amber" data-title="Automated follow-up & nurturing" data-sec="Follow-ups">
   <p class="kicker r">// SECTION 7 · FOLLOW-UPS</p>
@@ -1900,6 +2035,24 @@ Give me: 5 LinkedIn search strings, 3 Google Maps searches, 5 Instagram hashtags
   <span class="eyebrow r"><b></b>Copy into Claude or ChatGPT</span>
   <h2 class="r">Prompt pack: <span class="grad">follow-ups</span></h2>
   <div class="plib r" data-lib="followup"></div>
+</section>
+
+<section class="slide m-coral" data-title="Playbook checkpoint 6/6: Follow-ups" data-sec="Follow-ups">
+  <span class="eyebrow r"><b></b>Playbook checkpoint 6 of 6 · Follow-ups → Capstone</span>
+  <h2 class="r" style="font-size:56px">Add: follow-ups 2–4 + a break-up email</h2>
+  <div class="pb">
+    <div class="pq-l">
+      <div class="pq-sample r" style="--c:var(--coral)"><div class="pq-sh"><h5>PROMPT · BUILDS ON YOUR PLAYBOOK</h5><button class="cbtn" data-copy="Here is my Day 1 email: [paste playbook section 5] and my cadence: [paste section 4].
+
+Write follow-ups 2, 3 and 4 for the days in my cadence. Each must add something new (a quick tip, a mini case study, a useful resource) and stay under 60 words.
+Then write a polite break-up email. Finally, give me the whole sequence as a table I can paste into a sheet."><svg class="lucide lucide-copy" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /> </svg> Copy prompt</button></div><p class="pq-prompt">Here is my Day 1 email: [paste playbook section 5] and my cadence: [paste section 4].<br><br>Write follow-ups 2, 3 and 4 for the days in my cadence. Each must add something new (a quick tip, a mini case study, a useful resource) and stay under 60 words.<br>Then write a polite break-up email. Finally, give me the whole sequence as a table I can paste into a sheet.</p></div>
+      <div class="pb-do r"><span class="pb-next"><svg class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg> Paste the answer into section 6 of your playbook. Next up: <b>Capstone</b>, which starts from it.</span></div>
+    </div>
+    <div class="pb-side">
+      <div class="pb-track r"><h5>YOUR OUTREACH PLAYBOOK</h5><div class="pb-st done"><b>1</b><span>Persona & pains<small>ICP & personas</small></span></div><div class="pb-st done"><b>2</b><span>Target account<small>Research</small></span></div><div class="pb-st done"><b>3</b><span>Top 3 leads<small>Lead lists</small></span></div><div class="pb-st done"><b>4</b><span>14-day cadence<small>Campaigns</small></span></div><div class="pb-st done"><b>5</b><span>First email<small>Personalisation</small></span></div><div class="pb-st on"><b>6</b><span>Follow-ups<small>Follow-ups</small></span></div><div class="pb-st last"><b>★</b><span>Launch<small>Capstone</small></span></div></div>
+      <div class="ptimer r sm" data-secs="180" style="--c:var(--coral)"><div class="pt-face"><svg viewBox="0 0 200 200"><circle class="trk" cx="100" cy="100" r="86"/><circle class="val" cx="100" cy="100" r="86"/></svg><div class="pt-dig">3:00</div></div><div class="pt-btns"><button class="lbtn pri pt-start"><svg class="lucide lucide-play" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /> </svg> Start</button><button class="lbtn pt-reset"><svg class="lucide lucide-rotate-ccw" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /> </svg></button></div></div>
+    </div>
+  </div>
 </section>
 
 <!-- ===================== 8 CLAUDE ===================== -->
@@ -2669,7 +2822,7 @@ setTimeout(()=>{const a=live.applying;live.applying=true;try{go(isNaN(h)?0:h-1)}
   document.querySelectorAll('.aic').forEach(a=>['click','pointerdown'].forEach(ev=>a.addEventListener(ev,e=>e.stopPropagation())))})();
 
 /* ---------- activity links: participants answer at SITE/<slug>/ (trainer only) ---------- */
-var ACTS=[{"slug": "seller", "slide": 8, "title": "Which seller are you?", "items": [{"id": "hunt", "kind": "hunt"}]}, {"slug": "best", "slide": 9, "title": "Fill in the blank: best client", "items": [{"id": "best", "kind": "ask"}]}, {"slug": "connect", "slide": 11, "title": "Networking: connect with 5 people", "items": [{"id": "wall", "kind": "wall"}]}, {"slug": "quiz1", "slide": 14, "title": "Quiz: best first message", "items": [{"id": "quiz0", "kind": "quiz"}]}, {"slug": "quiz2", "slide": 15, "title": "Quiz: where replies come from", "items": [{"id": "quiz1", "kind": "quiz"}]}, {"slug": "myths", "slide": 16, "title": "True or False: outreach myths", "items": [{"id": "tf0", "kind": "tf"}, {"id": "tf1", "kind": "tf"}, {"id": "tf2", "kind": "tf"}, {"id": "tf3", "kind": "tf"}, {"id": "tf4", "kind": "tf"}]}, {"slug": "icp", "slide": 20, "title": "Good ICP or bad ICP?", "items": [{"id": "tf5", "kind": "tf"}, {"id": "tf6", "kind": "tf"}, {"id": "tf7", "kind": "tf"}, {"id": "tf8", "kind": "tf"}, {"id": "tf9", "kind": "tf"}]}, {"slug": "race", "slide": 38, "title": "Research race: Perplexity vs Claude", "items": [{"id": "hunt1", "kind": "hunt"}]}, {"slug": "tools1", "slide": 49, "title": "Name that tool: round 1", "items": [{"id": "qt0", "kind": "qt"}, {"id": "qt1", "kind": "qt"}, {"id": "qt2", "kind": "qt"}, {"id": "qt3", "kind": "qt"}]}, {"slug": "quiz3", "slide": 56, "title": "Quiz: new inbox volume", "items": [{"id": "quiz2", "kind": "quiz"}]}, {"slug": "reply", "slide": 62, "title": "Which one gets a reply?", "items": [{"id": "ab", "kind": "ab"}]}, {"slug": "quiz4", "slide": 74, "title": "Quiz: best follow-up subject", "items": [{"id": "quiz3", "kind": "quiz"}]}, {"slug": "tools2", "slide": 83, "title": "Name that tool: round 2", "items": [{"id": "qt4", "kind": "qt"}, {"id": "qt5", "kind": "qt"}, {"id": "qt6", "kind": "qt"}, {"id": "qt7", "kind": "qt"}]}], ACT_SALT='3eeb8d';window.ACT_ON=false;
+var ACTS=[{"slug": "seller", "slide": 8, "title": "Which seller are you?", "items": [{"id": "hunt", "kind": "hunt"}]}, {"slug": "best", "slide": 9, "title": "Fill in the blank: best client", "items": [{"id": "best", "kind": "ask"}]}, {"slug": "connect", "slide": 11, "title": "Networking: connect with 5 people", "items": [{"id": "wall", "kind": "wall"}]}, {"slug": "quiz1", "slide": 14, "title": "Quiz: best first message", "items": [{"id": "quiz0", "kind": "quiz"}]}, {"slug": "quiz2", "slide": 15, "title": "Quiz: where replies come from", "items": [{"id": "quiz1", "kind": "quiz"}]}, {"slug": "myths", "slide": 16, "title": "True or False: outreach myths", "items": [{"id": "tf0", "kind": "tf"}, {"id": "tf1", "kind": "tf"}, {"id": "tf2", "kind": "tf"}, {"id": "tf3", "kind": "tf"}, {"id": "tf4", "kind": "tf"}]}, {"slug": "icp", "slide": 20, "title": "Good ICP or bad ICP?", "items": [{"id": "tf5", "kind": "tf"}, {"id": "tf6", "kind": "tf"}, {"id": "tf7", "kind": "tf"}, {"id": "tf8", "kind": "tf"}, {"id": "tf9", "kind": "tf"}]}, {"slug": "race", "slide": 39, "title": "Research race: Perplexity vs Claude", "items": [{"id": "hunt1", "kind": "hunt"}]}, {"slug": "tools1", "slide": 52, "title": "Name that tool: round 1", "items": [{"id": "qt0", "kind": "qt"}, {"id": "qt1", "kind": "qt"}, {"id": "qt2", "kind": "qt"}, {"id": "qt3", "kind": "qt"}]}, {"slug": "quiz3", "slide": 59, "title": "Quiz: new inbox volume", "items": [{"id": "quiz2", "kind": "quiz"}]}, {"slug": "reply", "slide": 66, "title": "Which one gets a reply?", "items": [{"id": "ab", "kind": "ab"}]}, {"slug": "quiz4", "slide": 79, "title": "Quiz: best follow-up subject", "items": [{"id": "quiz3", "kind": "quiz"}]}, {"slug": "tools2", "slide": 89, "title": "Name that tool: round 2", "items": [{"id": "qt4", "kind": "qt"}, {"id": "qt5", "kind": "qt"}, {"id": "qt6", "kind": "qt"}, {"id": "qt7", "kind": "qt"}]}], ACT_SALT='3eeb8d';window.ACT_ON=false;
 (function(){if(ROLE!=='trainer')return;window.ACT_ON=true;
   const topicOf=a=>'be10x-co-'+ACT_SALT+'-'+a.slug, bySlide={}, byTopic={};
   ACTS.forEach(a=>{bySlide[a.slide]=a;byTopic[topicOf(a)]=a;a.people=new Set();a.seen=new Set()});
