@@ -913,6 +913,15 @@ html[data-role=viewer] .lmodal.open{background:rgba(8,6,20,.86)}
 .dv-prev{font-size:15px!important;color:var(--mute)!important}
 .dv-skip{border-radius:16px;padding:14px 18px;background:rgba(255,92,122,.08);border:1px dashed rgba(255,92,122,.45)}
 .dv-skip h5{font:600 12px var(--mono);letter-spacing:.1em;color:var(--coral);margin:0 0 6px}.dv-skip p{margin:0;font-size:16px;color:var(--mute)}
+.wu{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:24px}
+.wu-c{border-radius:24px;padding:24px 28px;background:var(--glass);border:1px solid var(--line);border-top:4px solid var(--c);display:flex;flex-direction:column;gap:12px}
+.wu-h{display:flex;gap:14px;align-items:center}.wu-h h3{font:800 30px var(--display);margin:0}.wu-h small{font:500 14px var(--mono);color:var(--dim)}
+.wu-ic{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--c)}.wu-ic svg{width:26px;height:26px}
+.wu-c h5{font:600 12px var(--mono);letter-spacing:.12em;color:var(--dim);margin:4px 0 -4px}
+.wu-c .feat{margin:0}.wu-c .feat div{font-size:18px}
+.wu-out{font-size:16px;color:var(--mute);padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.04)}
+.wu-tag{font:700 15px var(--mono);color:var(--c);text-transform:uppercase;letter-spacing:.06em}.wu-tag b{color:var(--ink)}
+.wu-rule{margin-top:20px;font-size:20px;line-height:1.45;padding:16px 22px;border-radius:18px;background:linear-gradient(100deg,rgba(61,184,255,.12),rgba(139,108,255,.14));border:1px solid var(--line)}
 .ptimer{display:flex;flex-direction:column;align-items:center;gap:14px;padding:26px 20px;border-radius:26px;background:var(--glass);border:1px solid var(--line)}
 .pt-face{position:relative;width:220px;height:220px}
 .pt-face svg{width:100%;height:100%;transform:rotate(-90deg)}
@@ -1533,6 +1542,28 @@ Summarise: what they care about right now,…</p></div>
         <div class="task"><svg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M20 6 9 17l-5-5" /> </svg> Market size &amp; growth signals</div><div class="task"><svg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M20 6 9 17l-5-5" /> </svg> Top 10 brands and their marketing stack</div><div class="task"><svg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M20 6 9 17l-5-5" /> </svg> Common customer complaints</div><div class="task"><svg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M20 6 9 17l-5-5" /> </svg> Agencies serving them and pricing</div>
         <div class="card" style="margin-top:18px;padding:16px 18px"><b style="color:var(--sky)">Report · 38 sources</b><div class="sk" style="width:92%;margin-top:10px"></div><div class="sk" style="width:76%"></div></div></div></div>
   </div>
+</section>
+
+<section class="slide m-violet" data-title="Perplexity or Gemini Deep Research?" data-sec="Research">
+  <span class="eyebrow r"><b></b>Which research tool, when</span>
+  <h2 class="r" style="font-size:58px">Perplexity or <span class="grad">Gemini Deep Research?</span></h2>
+  <div class="wu">
+    <div class="wu-c r" style="--c:var(--sky)">
+      <div class="wu-h"><span class="wu-ic"><svg class="lucide lucide-search" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg></span><div><h3>Perplexity</h3><small>Answer engine · seconds</small></div></div>
+      <h5>USE IT WHEN YOU ASK ABOUT…</h5>
+      <div class="feat"><div>One company: "What did Foxtale launch this month?"</div><div>One person: "What does this founder post about?"</div><div>A quick list: "10 D2C brands in Pune on Shopify"</div><div>A fact check before you hit send</div></div>
+      <div class="wu-out">You get: a short answer with a source on every line</div>
+      <div class="wu-tag">For your <b>prospects</b> · daily</div>
+    </div>
+    <div class="wu-c r" style="--c:var(--violet)">
+      <div class="wu-h"><span class="wu-ic"><svg class="lucide lucide-sparkles" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /> </svg></span><div><h3>Gemini Deep Research</h3><small>Research agent · 5–10 minutes</small></div></div>
+      <h5>USE IT WHEN YOU ASK ABOUT…</h5>
+      <div class="feat"><div>A whole niche: "State of D2C skincare in India"</div><div>Your competitors: "Who sells Shopify CRO here, and at what price?"</div><div>Picking an ICP: "Clinics or cafés: who needs this more?"</div><div>A deep pre-call brief on a big account</div></div>
+      <div class="wu-out">You get: a multi-page report with dozens of sources</div>
+      <div class="wu-tag">For your <b>market</b> · once a month</div>
+    </div>
+  </div>
+  <div class="wu-rule r" data-step="1"><b>Rule of thumb:</b> one company or one question → <span style="color:var(--sky)">Perplexity</span>. A whole market or a decision → <span style="color:var(--violet)">Gemini Deep Research</span>. Best combo: start Deep Research first, research prospects in Perplexity while it runs.</div>
 </section>
 
 <section class="slide m-mint" data-title="Free research toolkit" data-sec="Research">
@@ -2887,7 +2918,7 @@ setTimeout(()=>{const a=live.applying;live.applying=true;try{go(isNaN(h)?0:h-1)}
   document.querySelectorAll('.aic').forEach(a=>['click','pointerdown'].forEach(ev=>a.addEventListener(ev,e=>e.stopPropagation())))})();
 
 /* ---------- activity links: participants answer at SITE/<slug>/ (trainer only) ---------- */
-var ACTS=[{"slug": "seller", "slide": 8, "title": "Which seller are you?", "items": [{"id": "hunt", "kind": "hunt"}]}, {"slug": "best", "slide": 9, "title": "Fill in the blank: best client", "items": [{"id": "best", "kind": "ask"}]}, {"slug": "connect", "slide": 11, "title": "Networking: connect with 5 people", "items": [{"id": "wall", "kind": "wall"}]}, {"slug": "quiz1", "slide": 14, "title": "Quiz: best first message", "items": [{"id": "quiz0", "kind": "quiz"}]}, {"slug": "quiz2", "slide": 15, "title": "Quiz: where replies come from", "items": [{"id": "quiz1", "kind": "quiz"}]}, {"slug": "myths", "slide": 16, "title": "True or False: outreach myths", "items": [{"id": "tf0", "kind": "tf"}, {"id": "tf1", "kind": "tf"}, {"id": "tf2", "kind": "tf"}, {"id": "tf3", "kind": "tf"}, {"id": "tf4", "kind": "tf"}]}, {"slug": "icp", "slide": 20, "title": "Good ICP or bad ICP?", "items": [{"id": "tf5", "kind": "tf"}, {"id": "tf6", "kind": "tf"}, {"id": "tf7", "kind": "tf"}, {"id": "tf8", "kind": "tf"}, {"id": "tf9", "kind": "tf"}]}, {"slug": "race", "slide": 41, "title": "Research race: Perplexity vs Claude", "items": [{"id": "hunt1", "kind": "hunt"}]}, {"slug": "tools1", "slide": 54, "title": "Name that tool: round 1", "items": [{"id": "qt0", "kind": "qt"}, {"id": "qt1", "kind": "qt"}, {"id": "qt2", "kind": "qt"}, {"id": "qt3", "kind": "qt"}]}, {"slug": "quiz3", "slide": 61, "title": "Quiz: new inbox volume", "items": [{"id": "quiz2", "kind": "quiz"}]}, {"slug": "reply", "slide": 68, "title": "Which one gets a reply?", "items": [{"id": "ab", "kind": "ab"}]}, {"slug": "quiz4", "slide": 81, "title": "Quiz: best follow-up subject", "items": [{"id": "quiz3", "kind": "quiz"}]}, {"slug": "tools2", "slide": 91, "title": "Name that tool: round 2", "items": [{"id": "qt4", "kind": "qt"}, {"id": "qt5", "kind": "qt"}, {"id": "qt6", "kind": "qt"}, {"id": "qt7", "kind": "qt"}]}], ACT_SALT='3eeb8d';window.ACT_ON=false;
+var ACTS=[{"slug": "seller", "slide": 8, "title": "Which seller are you?", "items": [{"id": "hunt", "kind": "hunt"}]}, {"slug": "best", "slide": 9, "title": "Fill in the blank: best client", "items": [{"id": "best", "kind": "ask"}]}, {"slug": "connect", "slide": 11, "title": "Networking: connect with 5 people", "items": [{"id": "wall", "kind": "wall"}]}, {"slug": "quiz1", "slide": 14, "title": "Quiz: best first message", "items": [{"id": "quiz0", "kind": "quiz"}]}, {"slug": "quiz2", "slide": 15, "title": "Quiz: where replies come from", "items": [{"id": "quiz1", "kind": "quiz"}]}, {"slug": "myths", "slide": 16, "title": "True or False: outreach myths", "items": [{"id": "tf0", "kind": "tf"}, {"id": "tf1", "kind": "tf"}, {"id": "tf2", "kind": "tf"}, {"id": "tf3", "kind": "tf"}, {"id": "tf4", "kind": "tf"}]}, {"slug": "icp", "slide": 20, "title": "Good ICP or bad ICP?", "items": [{"id": "tf5", "kind": "tf"}, {"id": "tf6", "kind": "tf"}, {"id": "tf7", "kind": "tf"}, {"id": "tf8", "kind": "tf"}, {"id": "tf9", "kind": "tf"}]}, {"slug": "race", "slide": 42, "title": "Research race: Perplexity vs Claude", "items": [{"id": "hunt1", "kind": "hunt"}]}, {"slug": "tools1", "slide": 55, "title": "Name that tool: round 1", "items": [{"id": "qt0", "kind": "qt"}, {"id": "qt1", "kind": "qt"}, {"id": "qt2", "kind": "qt"}, {"id": "qt3", "kind": "qt"}]}, {"slug": "quiz3", "slide": 62, "title": "Quiz: new inbox volume", "items": [{"id": "quiz2", "kind": "quiz"}]}, {"slug": "reply", "slide": 69, "title": "Which one gets a reply?", "items": [{"id": "ab", "kind": "ab"}]}, {"slug": "quiz4", "slide": 82, "title": "Quiz: best follow-up subject", "items": [{"id": "quiz3", "kind": "quiz"}]}, {"slug": "tools2", "slide": 92, "title": "Name that tool: round 2", "items": [{"id": "qt4", "kind": "qt"}, {"id": "qt5", "kind": "qt"}, {"id": "qt6", "kind": "qt"}, {"id": "qt7", "kind": "qt"}]}], ACT_SALT='3eeb8d';window.ACT_ON=false;
 (function(){if(ROLE!=='trainer')return;window.ACT_ON=true;
   const topicOf=a=>'be10x-co-'+ACT_SALT+'-'+a.slug, bySlide={}, byTopic={};
   ACTS.forEach(a=>{bySlide[a.slide]=a;byTopic[topicOf(a)]=a;a.people=new Set();a.seen=new Set()});
