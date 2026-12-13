@@ -944,6 +944,15 @@ html[data-role=viewer] .lmodal.open{background:rgba(8,6,20,.86)}
 .say{font-style:italic;color:var(--ink)}
 .plib .ptext{max-height:400px;overflow:auto}
 .pipe.big .pc{min-height:300px;padding:14px}.pipe.big .dl{font-size:18px;padding:13px 14px}.pipe.big h5{font-size:15px}.plib[data-lib="automation"] .ptext{font-size:18px}
+.omenu-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;margin-top:18px;align-items:start}
+.gbar{display:flex;gap:14px;font-size:14px;color:var(--dim);padding:8px 14px;border-radius:12px 12px 0 0;background:rgba(255,255,255,.05)}.gbar .on{color:#0b0819;background:var(--sky);padding:1px 8px;border-radius:6px;font-weight:700}
+.omenu{background:#fff;color:#1d1a2e;border-radius:0 12px 12px 12px;padding:8px 0;box-shadow:0 20px 50px rgba(0,0,0,.4);width:94%}
+.omenu div{padding:6px 18px}.omenu b{display:block;font-size:15px;font-weight:600;color:#1d1a2e!important;-webkit-text-fill-color:#1d1a2e}.omenu small{display:block;font-size:12px;color:#6b6880}.omenu i{display:block;height:1px;background:#e3e1ec;margin:5px 0}
+.omenu .hl{background:rgba(255,92,122,.1);border-left:3px solid var(--coral)}.omenu .hl2{background:rgba(46,230,168,.13);border-left:3px solid var(--mint)}
+.fu{padding:16px 20px;border-radius:18px;background:var(--glass);border:1px solid var(--line)}.fu h5{font:600 12px var(--mono);letter-spacing:.12em;color:var(--sky);margin:0 0 10px}
+.fu-row{display:grid;grid-template-columns:72px 1fr;gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line)}.fu-row b{font:700 13px var(--mono);color:var(--mint)}.fu-row p{margin:0;font-size:15.5px;color:var(--mute)}.fu-row em{font-style:normal;color:var(--ink);font-weight:700}
+.fu-row.rep b{color:var(--coral)}.st{font:700 12px var(--mono);padding:2px 8px;border-radius:6px;white-space:nowrap}.st.s{background:#DCEBFF;color:#1d3d6b}.st.n{background:#E3E3E3;color:#333}.st.r{background:#C8F7DC;color:#0d5132}.st.b{background:#7BE3B5;color:#0d3d27}
+.fu-note{font-size:13.5px;color:var(--dim);margin:10px 0 0;padding-top:10px;border-top:1px dashed var(--line)}.fu-note b{color:var(--ink)}
 .smp{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;margin-top:16px;align-items:start}
 .mailc{background:#f6f5fb;color:#1d1a2e;border-radius:18px;padding:16px 22px;box-shadow:0 20px 50px rgba(0,0,0,.35)}.mh{display:flex;flex-direction:column;gap:3px;font-size:13px;color:#555;border-bottom:1px solid #ddd;padding-bottom:9px;margin-bottom:9px}.mh b{color:#6b4fe0;margin-right:6px;font:700 11px var(--mono);letter-spacing:.08em;text-transform:uppercase}
 .mb p{font-size:14px;line-height:1.48;margin:0 0 9px;color:#1d1a2e}.mb p:last-child{margin:0}
@@ -1342,7 +1351,7 @@ No pitch in day 0."><svg class="lucide lucide-copy" xmlns="http://www.w3.org/200
           <tr><td>you+neha@…</td><td>Neha</td><td>Saw 12 open engineering roles…</td><td class="ai" style="--d:1.2s">Sent</td><td>0</td></tr>
           <tr><td>you+karan@…</td><td>Karan</td><td>Your clinic's 4.1 rating…</td><td class="ai" style="--d:1.6s">No reply</td><td>2</td></tr>
         </table>
-        <div class="card" style="margin-top:14px;padding:14px 16px;font:14px/1.5 var(--mono);color:var(--mute)">Outreach ▸ <b style="color:var(--mint)">Send now</b> · 3 email(s) sent to you (TEST_MODE)</div>
+        <div class="card" style="margin-top:14px;padding:14px 16px;font:14px/1.5 var(--mono);color:var(--mute)">Outreach ▸ <b style="color:var(--mint)">Send now</b> · 3 email(s) sent to you (TEST mode)</div>
       </div></div>
   </div>
 </section>
@@ -1382,7 +1391,7 @@ No pitch in day 0."><svg class="lucide lucide-copy" xmlns="http://www.w3.org/200
   <span class="eyebrow r"><b></b>Walkthrough · 10 minutes, once</span>
   <h2 class="r" style="font-size:54px">Sheets + Apps Script, <span class="grad">click by click</span></h2>
   <div class="dv">
-    <div class="dv-steps"><div class="dv-st r"><b>1</b><div><h4>Make the sheet</h4><p>Download the template → <b>sheets.new</b> → <b>File</b> → <b>Import</b> → <b>Upload</b> → <b>Replace spreadsheet</b>. Change <b>you</b> in the emails to your Gmail name.</p></div></div><div class="dv-st r"><b>2</b><div><h4>Open Apps Script</h4><p>Menu <b>Extensions</b> → <b>Apps Script</b>. Delete the sample code → paste the script → <b>Save</b> (disk icon).</p></div></div><div class="dv-st r"><b>3</b><div><h4>Edit your email</h4><p>In <b>CONFIG</b>, change SUBJECT, BODY and FOLLOWUPS. Keep <b>TEST_MODE: true</b>.</p></div></div><div class="dv-st r"><b>4</b><div><h4>Run + allow</h4><p>Pick <b>run</b> → <b>Run</b> → <b>Review permissions</b> → your account → <b>Advanced</b> → <b>Go to Outreach (unsafe)</b> → <b>Select all</b> → <b>Continue</b>.</p></div></div><div class="dv-st r"><b>5</b><div><h4>Check your inbox</h4><p>Status says <b>Sent</b>. The emails are in your inbox. Read them like a client would.</p></div></div><div class="dv-st r"><b>6</b><div><h4>Go live + schedule</h4><p>Clear the status, sent_on, followups, last_sent columns → <b>TEST_MODE: false</b> → clock icon <b>Triggers</b> → <b>Add Trigger</b> → <b>run</b>, <b>Time-driven</b>, <b>Day timer</b>, 9–10 am → <b>Save</b>.</p></div></div></div>
+    <div class="dv-steps"><div class="dv-st r"><b>1</b><div><h4>Make the sheet</h4><p>Download the template → <b>sheets.new</b> → <b>File</b> → <b>Import</b> → <b>Upload</b> → <b>Replace spreadsheet</b>. Change <b>you</b> in the emails to your Gmail name.</p></div></div><div class="dv-st r"><b>2</b><div><h4>Open Apps Script</h4><p>Menu <b>Extensions</b> → <b>Apps Script</b>. Delete the sample code → paste the script → <b>Save</b> (disk icon).</p></div></div><div class="dv-st r"><b>3</b><div><h4>Edit your email</h4><p>In <b>CONFIG</b>, change SUBJECT, BODY and FOLLOWUPS (or paste the ready sample). Save.</p></div></div><div class="dv-st r"><b>4</b><div><h4>Run + allow</h4><p>Pick <b>run</b> → <b>Run</b> → <b>Review permissions</b> → your account → <b>Advanced</b> → <b>Go to Outreach (unsafe)</b> → <b>Select all</b> → <b>Continue</b>.</p></div></div><div class="dv-st r"><b>5</b><div><h4>Reload the sheet</h4><p>A new menu appears: <b>Outreach</b>. Click <b>Send now</b>. Test mode is on, so every email comes to <b>you</b>.</p></div></div><div class="dv-st r"><b>6</b><div><h4>Go live + autopilot</h4><p><b>Outreach</b> ▸ <b>switch to LIVE</b> → <b>Yes</b> (clears the test results) → <b>Outreach</b> ▸ <b>Autopilot ON</b>. No code, no Triggers page.</p></div></div></div>
     <div class="dv-side">
       <div class="pq-sample r" style="--c:var(--mint)"><div class="pq-sh"><h5>NO DOWNLOAD? COPY THE LEADS TAB</h5><button class="cbtn" data-copy="email	first_name	company	first_line	status	sent_on	followups	last_sent	role	linkedin_url	phone	source	notes
 you+ritika@gmail.com	Ritika	Leafy Lane	Loved the new vitamin C serum launch, the reels are everywhere.					Founder			Practice	
@@ -1396,19 +1405,27 @@ you+karan@gmail.com	Karan	Smile Studio Dental	Your clinic&#x27;s 4.1 Google rati
  * SHEET: a tab named &quot;Leads&quot; with these headers in row 1:
  *   email | first_name | company | first_line | status | sent_on | followups | last_sent
  * Fill email, first_name, company, first_line. Leave the last four columns empty.
+ * Extra columns are fine, and any column can go in the email as {{column_name}}.
  *
- * HOW IT WORKS (each time it runs):
- *   - empty status            -&gt; sends email 1, sets status &quot;Sent&quot;
- *   - status &quot;Sent&quot; + a reply  -&gt; sets status &quot;Replied&quot; and stops (checked by searching your Gmail)
- *   - no reply after DAYS_BETWEEN days -&gt; sends the next follow-up
- *   - all follow-ups sent and no reply -&gt; sets status &quot;No reply&quot;
+ * AFTER YOU PASTE THIS: Save, click Run once and Allow, then reload the sheet.
+ * Everything else is in the sheet menu  Outreach ▸
+ *   Send now                         email 1 to new rows + follow-ups that are due
+ *   Send next follow-up now          skip the wait (for a demo; asks first when LIVE)
+ *   Test mode is ON · switch to LIVE  TEST = every email goes to YOU. LIVE = real addresses
+ *   Clear status columns             start over (do this before going LIVE)
+ *   Autopilot ON / OFF               runs by itself every day, 9-10 am
+ *   Show settings                    current mode, autopilot, emails left today
  *
- * START WITH TEST_MODE = true: every email goes to YOU, so you can check the result safely.
- * GOING LIVE: first clear the status, sent_on, followups and last_sent columns, then set TEST_MODE to false.
+ * EACH RUN, PER ROW:
+ *   - empty status                      -&gt; sends email 1, status &quot;Sent&quot;
+ *   - &quot;Sent&quot; + they replied             -&gt; status &quot;Replied&quot;, no more emails (LIVE only)
+ *   - &quot;Sent&quot;, no reply, DAYS_BETWEEN up -&gt; sends the next follow-up as &quot;Re: subject&quot;
+ *   - all follow-ups sent, no reply     -&gt; status &quot;No reply&quot;
+ *   - any other status (Booked call, Do not contact...) -&gt; skipped
  * Free Gmail can send to about 100 recipients a day from Apps Script.
  */
 const CONFIG = {
-  TEST_MODE: true,      // true = all emails go to you. Set to false only when you are ready.
+  TEST_MODE: true,      // starting mode. After that, switch with the menu: Outreach ▸ Switch to LIVE
   MAX_PER_RUN: 20,      // new inbox? keep this around 20 a day
   DAYS_BETWEEN: 3,      // days to wait before each follow-up
   SUBJECT: &#x27;{{company}}: quick idea&#x27;,
@@ -1425,19 +1442,127 @@ const CONFIG = {
   ]
 };
 
+// ---------- menu ----------
 function onOpen() {
-  SpreadsheetApp.getUi().createMenu(&#x27;Outreach&#x27;).addItem(&#x27;Send now&#x27;, &#x27;run&#x27;).addToUi();
+  let test = true, auto = false;
+  try { test = isTest_(); auto = props_().getProperty(&#x27;AUTO&#x27;) === &#x27;on&#x27;; } catch (e) {}
+  SpreadsheetApp.getUi().createMenu(&#x27;Outreach&#x27;)
+    .addItem(&#x27;Send now&#x27;, &#x27;run&#x27;)
+    .addItem(&#x27;Send next follow-up now (skip the wait)&#x27;, &#x27;runNoWait&#x27;)
+    .addSeparator()
+    .addItem(test ? &#x27;Test mode is ON · switch to LIVE&#x27; : &#x27;LIVE mode is ON · switch to TEST&#x27;, &#x27;toggleMode&#x27;)
+    .addItem(&#x27;Clear status columns (start over)&#x27;, &#x27;clearResults&#x27;)
+    .addSeparator()
+    .addItem(auto ? &#x27;Autopilot is ON · turn OFF&#x27; : &#x27;Autopilot is OFF · turn ON (daily, 9-10 am)&#x27;, auto ? &#x27;autoOff&#x27; : &#x27;autoOn&#x27;)
+    .addItem(&#x27;Show settings&#x27;, &#x27;showSettings&#x27;)
+    .addToUi();
 }
 
+function props_() { return PropertiesService.getDocumentProperties(); }
+function isTest_() {
+  const v = props_().getProperty(&#x27;TEST_MODE&#x27;);
+  return v === null ? CONFIG.TEST_MODE : v === &#x27;true&#x27;;
+}
+function leads_() {
+  const sheet = SpreadsheetApp.getActive().getSheetByName(&#x27;Leads&#x27;);
+  if (!sheet) throw new Error(&#x27;Add a tab named &quot;Leads&quot;&#x27;);
+  return sheet;
+}
+
+function toggleMode() {
+  const ui = SpreadsheetApp.getUi();
+  if (!isTest_()) {
+    props_().setProperty(&#x27;TEST_MODE&#x27;, &#x27;true&#x27;);
+    onOpen();
+    ui.alert(&#x27;TEST mode is ON&#x27;, &#x27;From now on every email goes to you.&#x27;, ui.ButtonSet.OK);
+    return;
+  }
+  const data = leads_().getDataRange().getValues();
+  const ec = data[0].map(function (h) { return String(h).trim(); }).indexOf(&#x27;email&#x27;);
+  const practice = data.slice(1).filter(function (r) { return /^you\+/i.test(String(r[ec])); }).length;
+  const msg = (practice ? &#x27;Careful: &#x27; + practice + &#x27; row(s) still have practice emails (you+...).\n\n&#x27; : &#x27;&#x27;) +
+    &#x27;Emails will now go to the real addresses in the email column.\n\n&#x27; +
+    &#x27;YES = clear the test results first, then go LIVE (recommended)\n&#x27; +
+    &#x27;NO = go LIVE and keep the status columns as they are&#x27;;
+  const b = ui.alert(&#x27;Switch to LIVE?&#x27;, msg, ui.ButtonSet.YES_NO_CANCEL);
+  if (b === ui.Button.CANCEL || b === ui.Button.CLOSE) return;
+  if (b === ui.Button.YES) clear_();
+  props_().setProperty(&#x27;TEST_MODE&#x27;, &#x27;false&#x27;);
+  onOpen();
+  ui.alert(&#x27;LIVE mode is ON&#x27;, &#x27;Use Outreach ▸ Send now, or turn on Autopilot.&#x27;, ui.ButtonSet.OK);
+}
+
+function clearResults() {
+  const ui = SpreadsheetApp.getUi();
+  if (ui.alert(&#x27;Clear status columns?&#x27;, &#x27;Empties status, sent_on, followups and last_sent for every row. &#x27; +
+    &#x27;The next run then sends email 1 to everyone again.&#x27;, ui.ButtonSet.OK_CANCEL) !== ui.Button.OK) return;
+  clear_();
+}
+function clear_() {
+  const sheet = leads_();
+  const last = sheet.getLastRow();
+  if (last &lt; 2) return;
+  const head = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0].map(function (h) { return String(h).trim(); });
+  [&#x27;status&#x27;, &#x27;sent_on&#x27;, &#x27;followups&#x27;, &#x27;last_sent&#x27;].forEach(function (h) {
+    const c = head.indexOf(h) + 1;
+    if (c) sheet.getRange(2, c, last - 1, 1).clearContent();
+  });
+  SpreadsheetApp.getActive().toast(&#x27;Status columns cleared&#x27;);
+}
+
+function autoOn() {
+  removeRunTriggers_();
+  ScriptApp.newTrigger(&#x27;run&#x27;).timeBased().everyDays(1).atHour(9).create();
+  props_().setProperty(&#x27;AUTO&#x27;, &#x27;on&#x27;);
+  onOpen();
+  const ui = SpreadsheetApp.getUi();
+  ui.alert(&#x27;Autopilot is ON&#x27;, &#x27;Runs every day between 9 and 10 am, even with your laptop off.\nMode right now: &#x27; +
+    (isTest_() ? &#x27;TEST (emails go to you)&#x27; : &#x27;LIVE&#x27;), ui.ButtonSet.OK);
+}
+function autoOff() {
+  removeRunTriggers_();
+  props_().setProperty(&#x27;AUTO&#x27;, &#x27;off&#x27;);
+  onOpen();
+  SpreadsheetApp.getActive().toast(&#x27;Autopilot is OFF&#x27;);
+}
+function removeRunTriggers_() {
+  ScriptApp.getProjectTriggers().forEach(function (t) {
+    if (t.getHandlerFunction() === &#x27;run&#x27;) ScriptApp.deleteTrigger(t);
+  });
+}
+
+function showSettings() {
+  const auto = ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === &#x27;run&#x27;; });
+  SpreadsheetApp.getUi().alert(&#x27;Outreach settings&#x27;,
+    &#x27;Mode: &#x27; + (isTest_() ? &#x27;TEST (every email goes to you)&#x27; : &#x27;LIVE (real addresses)&#x27;) + &#x27;\n&#x27; +
+    &#x27;Autopilot: &#x27; + (auto ? &#x27;ON, daily 9-10 am&#x27; : &#x27;OFF&#x27;) + &#x27;\n&#x27; +
+    &#x27;Follow-ups: &#x27; + CONFIG.FOLLOWUPS.length + &#x27;, every &#x27; + CONFIG.DAYS_BETWEEN + &#x27; days\n&#x27; +
+    &#x27;Max emails per run: &#x27; + CONFIG.MAX_PER_RUN + &#x27;\n&#x27; +
+    &#x27;Emails Gmail still allows today: &#x27; + MailApp.getRemainingDailyQuota(),
+    SpreadsheetApp.getUi().ButtonSet.OK);
+}
+
+function runNoWait() {
+  if (!isTest_()) {
+    const ui = SpreadsheetApp.getUi();
+    if (ui.alert(&#x27;LIVE mode&#x27;, &#x27;This sends the next follow-up to real people now, without waiting &#x27; +
+      CONFIG.DAYS_BETWEEN + &#x27; days. Continue?&#x27;, ui.ButtonSet.YES_NO) !== ui.Button.YES) return;
+  }
+  send_(true);
+}
+
+// ---------- sending ----------
 function fill(text, row) {
   return text.replace(/{{\s*(\w+)\s*}}/g, function (m, key) {
     return row[key] !== undefined ? String(row[key]) : &#x27;&#x27;;
   });
 }
 
-function run() {
-  const sheet = SpreadsheetApp.getActive().getSheetByName(&#x27;Leads&#x27;);
-  if (!sheet) throw new Error(&#x27;Add a tab named &quot;Leads&quot;&#x27;);
+function run() { send_(false); }
+
+function send_(skipWait) {
+  const test = isTest_();
+  const sheet = leads_();
   const data = sheet.getDataRange().getValues();
   const head = data[0].map(function (h) { return String(h).trim(); });
   const need = [&#x27;email&#x27;, &#x27;first_name&#x27;, &#x27;company&#x27;, &#x27;first_line&#x27;, &#x27;status&#x27;, &#x27;sent_on&#x27;, &#x27;followups&#x27;, &#x27;last_sent&#x27;];
@@ -1454,10 +1579,11 @@ function run() {
     const email = String(row.email).trim();
     if (!email) continue;
     const status = String(row.status).trim();
-    const to = CONFIG.TEST_MODE ? me : email;
+    const to = test ? me : email;
     const r = i + 1;
 
     if (!status) {                                   // email 1
+      if (skipWait) continue;                        // &quot;next follow-up now&quot; only sends follow-ups
       GmailApp.sendEmail(to, fill(CONFIG.SUBJECT, row), fill(CONFIG.BODY, row));
       sheet.getRange(r, col(&#x27;status&#x27;)).setValue(&#x27;Sent&#x27;);
       sheet.getRange(r, col(&#x27;sent_on&#x27;)).setValue(now);
@@ -1468,7 +1594,7 @@ function run() {
     }
     if (status !== &#x27;Sent&#x27;) continue;                 // Replied, No reply, or your own label
 
-    if (!CONFIG.TEST_MODE &amp;&amp; row.sent_on) {          // did they reply?
+    if (!test &amp;&amp; row.sent_on) {                      // did they reply?
       const after = Utilities.formatDate(new Date(row.sent_on), Session.getScriptTimeZone(), &#x27;yyyy/MM/dd&#x27;);
       if (GmailApp.search(&#x27;from:&#x27; + email + &#x27; after:&#x27; + after, 0, 1).length) {
         sheet.getRange(r, col(&#x27;status&#x27;)).setValue(&#x27;Replied&#x27;);
@@ -1477,7 +1603,7 @@ function run() {
     }
     const done = Number(row.followups) || 0;
     const days = (now - new Date(row.last_sent)) / 86400000;
-    if (days &lt; CONFIG.DAYS_BETWEEN) continue;
+    if (!skipWait &amp;&amp; days &lt; CONFIG.DAYS_BETWEEN) continue;
     if (done &gt;= CONFIG.FOLLOWUPS.length) {
       sheet.getRange(r, col(&#x27;status&#x27;)).setValue(&#x27;No reply&#x27;);
       continue;
@@ -1487,10 +1613,39 @@ function run() {
     sheet.getRange(r, col(&#x27;last_sent&#x27;)).setValue(now);
     sent++;
   }
-  SpreadsheetApp.getActive().toast(sent + &#x27; email(s) sent&#x27; + (CONFIG.TEST_MODE ? &#x27; to you (TEST_MODE)&#x27; : &#x27;&#x27;));
-}"><svg class="lucide lucide-copy" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /> </svg> Copy script</button></div><p class="dv-prev">Email 1 → follow-ups every 3 days → stops on reply → "No reply" at the end. Adds an <b>Outreach ▸ Send now</b> menu.</p></div>
+  SpreadsheetApp.getActive().toast(sent + &#x27; email(s) sent&#x27; + (test ? &#x27; to you (TEST mode)&#x27; : &#x27; (LIVE)&#x27;));
+}"><svg class="lucide lucide-copy" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /> </svg> Copy script</button></div><p class="dv-prev">Email 1 → follow-ups every 3 days → stops on reply. Adds an <b>Outreach</b> menu: Send now, TEST/LIVE switch, Autopilot.</p></div>
       <a class="tlink r" href="https://abhinayaanair.github.io/client-outreach-ai/kit/" target="_blank" rel="noopener" style="margin-top:0"><svg class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg>Every click + fixes: …/client-outreach-ai/kit</a>
       <div class="dv-skip r"><h5>"GOOGLE HASN'T VERIFIED THIS APP"</h5><p>Normal for your own script. Click <b>Advanced</b> → <b>Go to … (unsafe)</b>. Only do this for code you've read or got from a source you trust.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide m-sky" data-title="The Outreach menu + follow-ups" data-sec="Automation">
+  <span class="eyebrow r"><b></b>After setup · buttons, not code</span>
+  <h2 class="r" style="font-size:52px">The <span class="grad">Outreach</span> menu, and what happens after email 1</h2>
+  <div class="omenu-g">
+    <div class="r">
+      <div class="gbar"><span>File</span><span>Edit</span><span>View</span><span>Insert</span><span>Format</span><span>Data</span><span>Extensions</span><span class="on">Outreach</span></div>
+      <div class="omenu">
+        <div><b>Send now</b><small>Email 1 to new rows + any follow-up that's due</small></div>
+        <div><b>Send next follow-up now (skip the wait)</b><small>For a demo. Asks first when LIVE</small></div>
+        <i></i>
+        <div class="hl"><b>Test mode is ON · switch to LIVE</b><small>TEST = every email comes to you. LIVE = real people. Click to flip</small></div>
+        <div><b>Clear status columns (start over)</b><small>Asked for you when you go LIVE</small></div>
+        <i></i>
+        <div class="hl2"><b>Autopilot is OFF · turn ON (daily, 9–10 am)</b><small>Runs every morning, laptop off. Click again to turn off</small></div>
+        <div><b>Show settings</b><small>Mode, autopilot, emails Gmail still allows today</small></div>
+      </div>
+    </div>
+    <div class="fu r">
+      <h5>AFTER EMAIL 1 · AUTOPILOT DOES THIS</h5>
+      <div class="fu-row"><b>Day 0</b><p><em>Email 1</em> → status <span class="st s">Sent</span></p></div>
+      <div class="fu-row"><b>Day 3</b><p>No reply? <em>Follow-up 1</em> as "Re: subject" → followups 1</p></div>
+      <div class="fu-row"><b>Day 6</b><p>Still nothing? <em>Follow-up 2</em> → followups 2</p></div>
+      <div class="fu-row"><b>Day 9</b><p>Stops. Status <span class="st n">No reply</span></p></div>
+      <div class="fu-row rep"><b>Any day</b><p>They reply → <span class="st r">Replied</span>, no more emails. <em>You</em> answer, book the call, set <span class="st b">Booked call</span>.</p></div>
+      <p class="fu-note">Without autopilot? Click <b>Send now</b> once a day: it only sends what's due. Want 3 follow-ups? Add a third line to FOLLOWUPS.</p>
     </div>
   </div>
 </section>
@@ -1519,19 +1674,27 @@ function run() {
  * SHEET: a tab named &quot;Leads&quot; with these headers in row 1:
  *   email | first_name | company | first_line | status | sent_on | followups | last_sent
  * Fill email, first_name, company, first_line. Leave the last four columns empty.
+ * Extra columns are fine, and any column can go in the email as {{column_name}}.
  *
- * HOW IT WORKS (each time it runs):
- *   - empty status            -&gt; sends email 1, sets status &quot;Sent&quot;
- *   - status &quot;Sent&quot; + a reply  -&gt; sets status &quot;Replied&quot; and stops (checked by searching your Gmail)
- *   - no reply after DAYS_BETWEEN days -&gt; sends the next follow-up
- *   - all follow-ups sent and no reply -&gt; sets status &quot;No reply&quot;
+ * AFTER YOU PASTE THIS: Save, click Run once and Allow, then reload the sheet.
+ * Everything else is in the sheet menu  Outreach ▸
+ *   Send now                         email 1 to new rows + follow-ups that are due
+ *   Send next follow-up now          skip the wait (for a demo; asks first when LIVE)
+ *   Test mode is ON · switch to LIVE  TEST = every email goes to YOU. LIVE = real addresses
+ *   Clear status columns             start over (do this before going LIVE)
+ *   Autopilot ON / OFF               runs by itself every day, 9-10 am
+ *   Show settings                    current mode, autopilot, emails left today
  *
- * START WITH TEST_MODE = true: every email goes to YOU, so you can check the result safely.
- * GOING LIVE: first clear the status, sent_on, followups and last_sent columns, then set TEST_MODE to false.
+ * EACH RUN, PER ROW:
+ *   - empty status                      -&gt; sends email 1, status &quot;Sent&quot;
+ *   - &quot;Sent&quot; + they replied             -&gt; status &quot;Replied&quot;, no more emails (LIVE only)
+ *   - &quot;Sent&quot;, no reply, DAYS_BETWEEN up -&gt; sends the next follow-up as &quot;Re: subject&quot;
+ *   - all follow-ups sent, no reply     -&gt; status &quot;No reply&quot;
+ *   - any other status (Booked call, Do not contact...) -&gt; skipped
  * Free Gmail can send to about 100 recipients a day from Apps Script.
  */
 const CONFIG = {
-  TEST_MODE: true,      // true = all emails go to you. Set to false only when you are ready.
+  TEST_MODE: true,      // starting mode. After that, switch with the menu: Outreach ▸ Switch to LIVE
   MAX_PER_RUN: 20,      // new inbox? keep this around 20 a day
   DAYS_BETWEEN: 3,      // days to wait before each follow-up
   SUBJECT: &#x27;{{company}}: demos beyond your own network&#x27;,
@@ -1560,19 +1723,127 @@ const CONFIG = {
   ]
 };
 
+// ---------- menu ----------
 function onOpen() {
-  SpreadsheetApp.getUi().createMenu(&#x27;Outreach&#x27;).addItem(&#x27;Send now&#x27;, &#x27;run&#x27;).addToUi();
+  let test = true, auto = false;
+  try { test = isTest_(); auto = props_().getProperty(&#x27;AUTO&#x27;) === &#x27;on&#x27;; } catch (e) {}
+  SpreadsheetApp.getUi().createMenu(&#x27;Outreach&#x27;)
+    .addItem(&#x27;Send now&#x27;, &#x27;run&#x27;)
+    .addItem(&#x27;Send next follow-up now (skip the wait)&#x27;, &#x27;runNoWait&#x27;)
+    .addSeparator()
+    .addItem(test ? &#x27;Test mode is ON · switch to LIVE&#x27; : &#x27;LIVE mode is ON · switch to TEST&#x27;, &#x27;toggleMode&#x27;)
+    .addItem(&#x27;Clear status columns (start over)&#x27;, &#x27;clearResults&#x27;)
+    .addSeparator()
+    .addItem(auto ? &#x27;Autopilot is ON · turn OFF&#x27; : &#x27;Autopilot is OFF · turn ON (daily, 9-10 am)&#x27;, auto ? &#x27;autoOff&#x27; : &#x27;autoOn&#x27;)
+    .addItem(&#x27;Show settings&#x27;, &#x27;showSettings&#x27;)
+    .addToUi();
 }
 
+function props_() { return PropertiesService.getDocumentProperties(); }
+function isTest_() {
+  const v = props_().getProperty(&#x27;TEST_MODE&#x27;);
+  return v === null ? CONFIG.TEST_MODE : v === &#x27;true&#x27;;
+}
+function leads_() {
+  const sheet = SpreadsheetApp.getActive().getSheetByName(&#x27;Leads&#x27;);
+  if (!sheet) throw new Error(&#x27;Add a tab named &quot;Leads&quot;&#x27;);
+  return sheet;
+}
+
+function toggleMode() {
+  const ui = SpreadsheetApp.getUi();
+  if (!isTest_()) {
+    props_().setProperty(&#x27;TEST_MODE&#x27;, &#x27;true&#x27;);
+    onOpen();
+    ui.alert(&#x27;TEST mode is ON&#x27;, &#x27;From now on every email goes to you.&#x27;, ui.ButtonSet.OK);
+    return;
+  }
+  const data = leads_().getDataRange().getValues();
+  const ec = data[0].map(function (h) { return String(h).trim(); }).indexOf(&#x27;email&#x27;);
+  const practice = data.slice(1).filter(function (r) { return /^you\+/i.test(String(r[ec])); }).length;
+  const msg = (practice ? &#x27;Careful: &#x27; + practice + &#x27; row(s) still have practice emails (you+...).\n\n&#x27; : &#x27;&#x27;) +
+    &#x27;Emails will now go to the real addresses in the email column.\n\n&#x27; +
+    &#x27;YES = clear the test results first, then go LIVE (recommended)\n&#x27; +
+    &#x27;NO = go LIVE and keep the status columns as they are&#x27;;
+  const b = ui.alert(&#x27;Switch to LIVE?&#x27;, msg, ui.ButtonSet.YES_NO_CANCEL);
+  if (b === ui.Button.CANCEL || b === ui.Button.CLOSE) return;
+  if (b === ui.Button.YES) clear_();
+  props_().setProperty(&#x27;TEST_MODE&#x27;, &#x27;false&#x27;);
+  onOpen();
+  ui.alert(&#x27;LIVE mode is ON&#x27;, &#x27;Use Outreach ▸ Send now, or turn on Autopilot.&#x27;, ui.ButtonSet.OK);
+}
+
+function clearResults() {
+  const ui = SpreadsheetApp.getUi();
+  if (ui.alert(&#x27;Clear status columns?&#x27;, &#x27;Empties status, sent_on, followups and last_sent for every row. &#x27; +
+    &#x27;The next run then sends email 1 to everyone again.&#x27;, ui.ButtonSet.OK_CANCEL) !== ui.Button.OK) return;
+  clear_();
+}
+function clear_() {
+  const sheet = leads_();
+  const last = sheet.getLastRow();
+  if (last &lt; 2) return;
+  const head = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0].map(function (h) { return String(h).trim(); });
+  [&#x27;status&#x27;, &#x27;sent_on&#x27;, &#x27;followups&#x27;, &#x27;last_sent&#x27;].forEach(function (h) {
+    const c = head.indexOf(h) + 1;
+    if (c) sheet.getRange(2, c, last - 1, 1).clearContent();
+  });
+  SpreadsheetApp.getActive().toast(&#x27;Status columns cleared&#x27;);
+}
+
+function autoOn() {
+  removeRunTriggers_();
+  ScriptApp.newTrigger(&#x27;run&#x27;).timeBased().everyDays(1).atHour(9).create();
+  props_().setProperty(&#x27;AUTO&#x27;, &#x27;on&#x27;);
+  onOpen();
+  const ui = SpreadsheetApp.getUi();
+  ui.alert(&#x27;Autopilot is ON&#x27;, &#x27;Runs every day between 9 and 10 am, even with your laptop off.\nMode right now: &#x27; +
+    (isTest_() ? &#x27;TEST (emails go to you)&#x27; : &#x27;LIVE&#x27;), ui.ButtonSet.OK);
+}
+function autoOff() {
+  removeRunTriggers_();
+  props_().setProperty(&#x27;AUTO&#x27;, &#x27;off&#x27;);
+  onOpen();
+  SpreadsheetApp.getActive().toast(&#x27;Autopilot is OFF&#x27;);
+}
+function removeRunTriggers_() {
+  ScriptApp.getProjectTriggers().forEach(function (t) {
+    if (t.getHandlerFunction() === &#x27;run&#x27;) ScriptApp.deleteTrigger(t);
+  });
+}
+
+function showSettings() {
+  const auto = ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === &#x27;run&#x27;; });
+  SpreadsheetApp.getUi().alert(&#x27;Outreach settings&#x27;,
+    &#x27;Mode: &#x27; + (isTest_() ? &#x27;TEST (every email goes to you)&#x27; : &#x27;LIVE (real addresses)&#x27;) + &#x27;\n&#x27; +
+    &#x27;Autopilot: &#x27; + (auto ? &#x27;ON, daily 9-10 am&#x27; : &#x27;OFF&#x27;) + &#x27;\n&#x27; +
+    &#x27;Follow-ups: &#x27; + CONFIG.FOLLOWUPS.length + &#x27;, every &#x27; + CONFIG.DAYS_BETWEEN + &#x27; days\n&#x27; +
+    &#x27;Max emails per run: &#x27; + CONFIG.MAX_PER_RUN + &#x27;\n&#x27; +
+    &#x27;Emails Gmail still allows today: &#x27; + MailApp.getRemainingDailyQuota(),
+    SpreadsheetApp.getUi().ButtonSet.OK);
+}
+
+function runNoWait() {
+  if (!isTest_()) {
+    const ui = SpreadsheetApp.getUi();
+    if (ui.alert(&#x27;LIVE mode&#x27;, &#x27;This sends the next follow-up to real people now, without waiting &#x27; +
+      CONFIG.DAYS_BETWEEN + &#x27; days. Continue?&#x27;, ui.ButtonSet.YES_NO) !== ui.Button.YES) return;
+  }
+  send_(true);
+}
+
+// ---------- sending ----------
 function fill(text, row) {
   return text.replace(/{{\s*(\w+)\s*}}/g, function (m, key) {
     return row[key] !== undefined ? String(row[key]) : &#x27;&#x27;;
   });
 }
 
-function run() {
-  const sheet = SpreadsheetApp.getActive().getSheetByName(&#x27;Leads&#x27;);
-  if (!sheet) throw new Error(&#x27;Add a tab named &quot;Leads&quot;&#x27;);
+function run() { send_(false); }
+
+function send_(skipWait) {
+  const test = isTest_();
+  const sheet = leads_();
   const data = sheet.getDataRange().getValues();
   const head = data[0].map(function (h) { return String(h).trim(); });
   const need = [&#x27;email&#x27;, &#x27;first_name&#x27;, &#x27;company&#x27;, &#x27;first_line&#x27;, &#x27;status&#x27;, &#x27;sent_on&#x27;, &#x27;followups&#x27;, &#x27;last_sent&#x27;];
@@ -1589,10 +1860,11 @@ function run() {
     const email = String(row.email).trim();
     if (!email) continue;
     const status = String(row.status).trim();
-    const to = CONFIG.TEST_MODE ? me : email;
+    const to = test ? me : email;
     const r = i + 1;
 
     if (!status) {                                   // email 1
+      if (skipWait) continue;                        // &quot;next follow-up now&quot; only sends follow-ups
       GmailApp.sendEmail(to, fill(CONFIG.SUBJECT, row), fill(CONFIG.BODY, row));
       sheet.getRange(r, col(&#x27;status&#x27;)).setValue(&#x27;Sent&#x27;);
       sheet.getRange(r, col(&#x27;sent_on&#x27;)).setValue(now);
@@ -1603,7 +1875,7 @@ function run() {
     }
     if (status !== &#x27;Sent&#x27;) continue;                 // Replied, No reply, or your own label
 
-    if (!CONFIG.TEST_MODE &amp;&amp; row.sent_on) {          // did they reply?
+    if (!test &amp;&amp; row.sent_on) {                      // did they reply?
       const after = Utilities.formatDate(new Date(row.sent_on), Session.getScriptTimeZone(), &#x27;yyyy/MM/dd&#x27;);
       if (GmailApp.search(&#x27;from:&#x27; + email + &#x27; after:&#x27; + after, 0, 1).length) {
         sheet.getRange(r, col(&#x27;status&#x27;)).setValue(&#x27;Replied&#x27;);
@@ -1612,7 +1884,7 @@ function run() {
     }
     const done = Number(row.followups) || 0;
     const days = (now - new Date(row.last_sent)) / 86400000;
-    if (days &lt; CONFIG.DAYS_BETWEEN) continue;
+    if (!skipWait &amp;&amp; days &lt; CONFIG.DAYS_BETWEEN) continue;
     if (done &gt;= CONFIG.FOLLOWUPS.length) {
       sheet.getRange(r, col(&#x27;status&#x27;)).setValue(&#x27;No reply&#x27;);
       continue;
@@ -1622,7 +1894,7 @@ function run() {
     sheet.getRange(r, col(&#x27;last_sent&#x27;)).setValue(now);
     sent++;
   }
-  SpreadsheetApp.getActive().toast(sent + &#x27; email(s) sent&#x27; + (CONFIG.TEST_MODE ? &#x27; to you (TEST_MODE)&#x27; : &#x27;&#x27;));
+  SpreadsheetApp.getActive().toast(sent + &#x27; email(s) sent&#x27; + (test ? &#x27; to you (TEST mode)&#x27; : &#x27; (LIVE)&#x27;));
 }"><svg class="lucide lucide-copy" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /> </svg> Copy</button></div><p class="dv-prev">Same script, every line written. Only name, company and first line change per row.</p></div>
       <div class="pq-sample r" style="--c:var(--sky)"><div class="pq-sh"><h5>SAMPLE LEADS (4 SAAS FOUNDERS)</h5><button class="cbtn" data-copy="email	first_name	company	first_line	status	sent_on	followups	last_sent	role	linkedin_url	phone	source	notes
 you+arvind@gmail.com	Arvind	Ledgerly	Congrats on the seed round, and on opening your first marketing role.					Founder &amp; CEO			Sample	Posts weekly: every demo still comes from my network
@@ -1636,19 +1908,27 @@ you+farah@gmail.com	Farah	Docket	Liked your point that law firms buy on trust, n
  * SHEET: a tab named &quot;Leads&quot; with these headers in row 1:
  *   email | first_name | company | first_line | status | sent_on | followups | last_sent
  * Fill email, first_name, company, first_line. Leave the last four columns empty.
+ * Extra columns are fine, and any column can go in the email as {{column_name}}.
  *
- * HOW IT WORKS (each time it runs):
- *   - empty status            -&gt; sends email 1, sets status &quot;Sent&quot;
- *   - status &quot;Sent&quot; + a reply  -&gt; sets status &quot;Replied&quot; and stops (checked by searching your Gmail)
- *   - no reply after DAYS_BETWEEN days -&gt; sends the next follow-up
- *   - all follow-ups sent and no reply -&gt; sets status &quot;No reply&quot;
+ * AFTER YOU PASTE THIS: Save, click Run once and Allow, then reload the sheet.
+ * Everything else is in the sheet menu  Outreach ▸
+ *   Send now                         email 1 to new rows + follow-ups that are due
+ *   Send next follow-up now          skip the wait (for a demo; asks first when LIVE)
+ *   Test mode is ON · switch to LIVE  TEST = every email goes to YOU. LIVE = real addresses
+ *   Clear status columns             start over (do this before going LIVE)
+ *   Autopilot ON / OFF               runs by itself every day, 9-10 am
+ *   Show settings                    current mode, autopilot, emails left today
  *
- * START WITH TEST_MODE = true: every email goes to YOU, so you can check the result safely.
- * GOING LIVE: first clear the status, sent_on, followups and last_sent columns, then set TEST_MODE to false.
+ * EACH RUN, PER ROW:
+ *   - empty status                      -&gt; sends email 1, status &quot;Sent&quot;
+ *   - &quot;Sent&quot; + they replied             -&gt; status &quot;Replied&quot;, no more emails (LIVE only)
+ *   - &quot;Sent&quot;, no reply, DAYS_BETWEEN up -&gt; sends the next follow-up as &quot;Re: subject&quot;
+ *   - all follow-ups sent, no reply     -&gt; status &quot;No reply&quot;
+ *   - any other status (Booked call, Do not contact...) -&gt; skipped
  * Free Gmail can send to about 100 recipients a day from Apps Script.
  */
 const CONFIG = {
-  TEST_MODE: true,      // true = all emails go to you. Set to false only when you are ready.
+  TEST_MODE: true,      // starting mode. After that, switch with the menu: Outreach ▸ Switch to LIVE
   MAX_PER_RUN: 20,      // new inbox? keep this around 20 a day
   DAYS_BETWEEN: 3,      // days to wait before each follow-up
   SUBJECT: &#x27;{{company}}: quick idea&#x27;,
@@ -1665,19 +1945,127 @@ const CONFIG = {
   ]
 };
 
+// ---------- menu ----------
 function onOpen() {
-  SpreadsheetApp.getUi().createMenu(&#x27;Outreach&#x27;).addItem(&#x27;Send now&#x27;, &#x27;run&#x27;).addToUi();
+  let test = true, auto = false;
+  try { test = isTest_(); auto = props_().getProperty(&#x27;AUTO&#x27;) === &#x27;on&#x27;; } catch (e) {}
+  SpreadsheetApp.getUi().createMenu(&#x27;Outreach&#x27;)
+    .addItem(&#x27;Send now&#x27;, &#x27;run&#x27;)
+    .addItem(&#x27;Send next follow-up now (skip the wait)&#x27;, &#x27;runNoWait&#x27;)
+    .addSeparator()
+    .addItem(test ? &#x27;Test mode is ON · switch to LIVE&#x27; : &#x27;LIVE mode is ON · switch to TEST&#x27;, &#x27;toggleMode&#x27;)
+    .addItem(&#x27;Clear status columns (start over)&#x27;, &#x27;clearResults&#x27;)
+    .addSeparator()
+    .addItem(auto ? &#x27;Autopilot is ON · turn OFF&#x27; : &#x27;Autopilot is OFF · turn ON (daily, 9-10 am)&#x27;, auto ? &#x27;autoOff&#x27; : &#x27;autoOn&#x27;)
+    .addItem(&#x27;Show settings&#x27;, &#x27;showSettings&#x27;)
+    .addToUi();
 }
 
+function props_() { return PropertiesService.getDocumentProperties(); }
+function isTest_() {
+  const v = props_().getProperty(&#x27;TEST_MODE&#x27;);
+  return v === null ? CONFIG.TEST_MODE : v === &#x27;true&#x27;;
+}
+function leads_() {
+  const sheet = SpreadsheetApp.getActive().getSheetByName(&#x27;Leads&#x27;);
+  if (!sheet) throw new Error(&#x27;Add a tab named &quot;Leads&quot;&#x27;);
+  return sheet;
+}
+
+function toggleMode() {
+  const ui = SpreadsheetApp.getUi();
+  if (!isTest_()) {
+    props_().setProperty(&#x27;TEST_MODE&#x27;, &#x27;true&#x27;);
+    onOpen();
+    ui.alert(&#x27;TEST mode is ON&#x27;, &#x27;From now on every email goes to you.&#x27;, ui.ButtonSet.OK);
+    return;
+  }
+  const data = leads_().getDataRange().getValues();
+  const ec = data[0].map(function (h) { return String(h).trim(); }).indexOf(&#x27;email&#x27;);
+  const practice = data.slice(1).filter(function (r) { return /^you\+/i.test(String(r[ec])); }).length;
+  const msg = (practice ? &#x27;Careful: &#x27; + practice + &#x27; row(s) still have practice emails (you+...).\n\n&#x27; : &#x27;&#x27;) +
+    &#x27;Emails will now go to the real addresses in the email column.\n\n&#x27; +
+    &#x27;YES = clear the test results first, then go LIVE (recommended)\n&#x27; +
+    &#x27;NO = go LIVE and keep the status columns as they are&#x27;;
+  const b = ui.alert(&#x27;Switch to LIVE?&#x27;, msg, ui.ButtonSet.YES_NO_CANCEL);
+  if (b === ui.Button.CANCEL || b === ui.Button.CLOSE) return;
+  if (b === ui.Button.YES) clear_();
+  props_().setProperty(&#x27;TEST_MODE&#x27;, &#x27;false&#x27;);
+  onOpen();
+  ui.alert(&#x27;LIVE mode is ON&#x27;, &#x27;Use Outreach ▸ Send now, or turn on Autopilot.&#x27;, ui.ButtonSet.OK);
+}
+
+function clearResults() {
+  const ui = SpreadsheetApp.getUi();
+  if (ui.alert(&#x27;Clear status columns?&#x27;, &#x27;Empties status, sent_on, followups and last_sent for every row. &#x27; +
+    &#x27;The next run then sends email 1 to everyone again.&#x27;, ui.ButtonSet.OK_CANCEL) !== ui.Button.OK) return;
+  clear_();
+}
+function clear_() {
+  const sheet = leads_();
+  const last = sheet.getLastRow();
+  if (last &lt; 2) return;
+  const head = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0].map(function (h) { return String(h).trim(); });
+  [&#x27;status&#x27;, &#x27;sent_on&#x27;, &#x27;followups&#x27;, &#x27;last_sent&#x27;].forEach(function (h) {
+    const c = head.indexOf(h) + 1;
+    if (c) sheet.getRange(2, c, last - 1, 1).clearContent();
+  });
+  SpreadsheetApp.getActive().toast(&#x27;Status columns cleared&#x27;);
+}
+
+function autoOn() {
+  removeRunTriggers_();
+  ScriptApp.newTrigger(&#x27;run&#x27;).timeBased().everyDays(1).atHour(9).create();
+  props_().setProperty(&#x27;AUTO&#x27;, &#x27;on&#x27;);
+  onOpen();
+  const ui = SpreadsheetApp.getUi();
+  ui.alert(&#x27;Autopilot is ON&#x27;, &#x27;Runs every day between 9 and 10 am, even with your laptop off.\nMode right now: &#x27; +
+    (isTest_() ? &#x27;TEST (emails go to you)&#x27; : &#x27;LIVE&#x27;), ui.ButtonSet.OK);
+}
+function autoOff() {
+  removeRunTriggers_();
+  props_().setProperty(&#x27;AUTO&#x27;, &#x27;off&#x27;);
+  onOpen();
+  SpreadsheetApp.getActive().toast(&#x27;Autopilot is OFF&#x27;);
+}
+function removeRunTriggers_() {
+  ScriptApp.getProjectTriggers().forEach(function (t) {
+    if (t.getHandlerFunction() === &#x27;run&#x27;) ScriptApp.deleteTrigger(t);
+  });
+}
+
+function showSettings() {
+  const auto = ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === &#x27;run&#x27;; });
+  SpreadsheetApp.getUi().alert(&#x27;Outreach settings&#x27;,
+    &#x27;Mode: &#x27; + (isTest_() ? &#x27;TEST (every email goes to you)&#x27; : &#x27;LIVE (real addresses)&#x27;) + &#x27;\n&#x27; +
+    &#x27;Autopilot: &#x27; + (auto ? &#x27;ON, daily 9-10 am&#x27; : &#x27;OFF&#x27;) + &#x27;\n&#x27; +
+    &#x27;Follow-ups: &#x27; + CONFIG.FOLLOWUPS.length + &#x27;, every &#x27; + CONFIG.DAYS_BETWEEN + &#x27; days\n&#x27; +
+    &#x27;Max emails per run: &#x27; + CONFIG.MAX_PER_RUN + &#x27;\n&#x27; +
+    &#x27;Emails Gmail still allows today: &#x27; + MailApp.getRemainingDailyQuota(),
+    SpreadsheetApp.getUi().ButtonSet.OK);
+}
+
+function runNoWait() {
+  if (!isTest_()) {
+    const ui = SpreadsheetApp.getUi();
+    if (ui.alert(&#x27;LIVE mode&#x27;, &#x27;This sends the next follow-up to real people now, without waiting &#x27; +
+      CONFIG.DAYS_BETWEEN + &#x27; days. Continue?&#x27;, ui.ButtonSet.YES_NO) !== ui.Button.YES) return;
+  }
+  send_(true);
+}
+
+// ---------- sending ----------
 function fill(text, row) {
   return text.replace(/{{\s*(\w+)\s*}}/g, function (m, key) {
     return row[key] !== undefined ? String(row[key]) : &#x27;&#x27;;
   });
 }
 
-function run() {
-  const sheet = SpreadsheetApp.getActive().getSheetByName(&#x27;Leads&#x27;);
-  if (!sheet) throw new Error(&#x27;Add a tab named &quot;Leads&quot;&#x27;);
+function run() { send_(false); }
+
+function send_(skipWait) {
+  const test = isTest_();
+  const sheet = leads_();
   const data = sheet.getDataRange().getValues();
   const head = data[0].map(function (h) { return String(h).trim(); });
   const need = [&#x27;email&#x27;, &#x27;first_name&#x27;, &#x27;company&#x27;, &#x27;first_line&#x27;, &#x27;status&#x27;, &#x27;sent_on&#x27;, &#x27;followups&#x27;, &#x27;last_sent&#x27;];
@@ -1694,10 +2082,11 @@ function run() {
     const email = String(row.email).trim();
     if (!email) continue;
     const status = String(row.status).trim();
-    const to = CONFIG.TEST_MODE ? me : email;
+    const to = test ? me : email;
     const r = i + 1;
 
     if (!status) {                                   // email 1
+      if (skipWait) continue;                        // &quot;next follow-up now&quot; only sends follow-ups
       GmailApp.sendEmail(to, fill(CONFIG.SUBJECT, row), fill(CONFIG.BODY, row));
       sheet.getRange(r, col(&#x27;status&#x27;)).setValue(&#x27;Sent&#x27;);
       sheet.getRange(r, col(&#x27;sent_on&#x27;)).setValue(now);
@@ -1708,7 +2097,7 @@ function run() {
     }
     if (status !== &#x27;Sent&#x27;) continue;                 // Replied, No reply, or your own label
 
-    if (!CONFIG.TEST_MODE &amp;&amp; row.sent_on) {          // did they reply?
+    if (!test &amp;&amp; row.sent_on) {                      // did they reply?
       const after = Utilities.formatDate(new Date(row.sent_on), Session.getScriptTimeZone(), &#x27;yyyy/MM/dd&#x27;);
       if (GmailApp.search(&#x27;from:&#x27; + email + &#x27; after:&#x27; + after, 0, 1).length) {
         sheet.getRange(r, col(&#x27;status&#x27;)).setValue(&#x27;Replied&#x27;);
@@ -1717,7 +2106,7 @@ function run() {
     }
     const done = Number(row.followups) || 0;
     const days = (now - new Date(row.last_sent)) / 86400000;
-    if (days &lt; CONFIG.DAYS_BETWEEN) continue;
+    if (!skipWait &amp;&amp; days &lt; CONFIG.DAYS_BETWEEN) continue;
     if (done &gt;= CONFIG.FOLLOWUPS.length) {
       sheet.getRange(r, col(&#x27;status&#x27;)).setValue(&#x27;No reply&#x27;);
       continue;
@@ -1727,9 +2116,9 @@ function run() {
     sheet.getRange(r, col(&#x27;last_sent&#x27;)).setValue(now);
     sent++;
   }
-  SpreadsheetApp.getActive().toast(sent + &#x27; email(s) sent&#x27; + (CONFIG.TEST_MODE ? &#x27; to you (TEST_MODE)&#x27; : &#x27;&#x27;));
+  SpreadsheetApp.getActive().toast(sent + &#x27; email(s) sent&#x27; + (test ? &#x27; to you (TEST mode)&#x27; : &#x27; (LIVE)&#x27;));
 }"><svg class="lucide lucide-copy" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /> </svg> Copy</button></div><p class="dv-prev">For your own business: replace every [square bracket].</p></div>
-      <div class="autoq r"><h5>DOES IT RUN BY ITSELF?</h5><p><b>Yes</b>, after the daily trigger: Google runs it every morning, laptop off. You click <b>Run + Allow</b> once. It never replies for you.</p></div>
+      <div class="autoq r"><h5>DOES IT RUN BY ITSELF?</h5><p><b>Yes</b>: <b>Outreach ▸ Autopilot ON</b>. Google runs it every morning, laptop off. You click <b>Run + Allow</b> once. It never replies for you.</p></div>
     </div>
   </div>
 </section>
@@ -2339,7 +2728,7 @@ Notes: [paste]"><svg class="lucide lucide-copy" xmlns="http://www.w3.org/2000/sv
   <h2 class="r">Your 7-day <span class="grad">action plan</span></h2>
   <div class="week">
     <div class="day r pop" style="--c:var(--sky)"><b>DAY 1</b><h4>Profile + notes</h4><p>Fix your headline. Send 5 connection notes to A-leads.</p><span class="ic"><svg class="lucide lucide-users" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /> </svg></span></div>
-    <div class="day r pop" style="--c:var(--violet)"><b>DAY 2</b><h4>Automate</h4><p>Apps Script sheet live, TEST_MODE first.</p><span class="ic"><svg class="lucide lucide-workflow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <rect width="8" height="8" x="3" y="3" rx="2" /> <path d="M7 11v4a2 2 0 0 0 2 2h4" /> <rect width="8" height="8" x="13" y="13" rx="2" /> </svg></span></div>
+    <div class="day r pop" style="--c:var(--violet)"><b>DAY 2</b><h4>Automate</h4><p>Apps Script sheet live, TEST mode first.</p><span class="ic"><svg class="lucide lucide-workflow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <rect width="8" height="8" x="3" y="3" rx="2" /> <path d="M7 11v4a2 2 0 0 0 2 2h4" /> <rect width="8" height="8" x="13" y="13" rx="2" /> </svg></span></div>
     <div class="day r pop" style="--c:var(--mint)"><b>DAY 3</b><h4>CRM</h4><p>Sheets CRM with every lead and a follow-up date.</p><span class="ic"><svg class="lucide lucide-file-spreadsheet" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M8 13h2" /> <path d="M14 13h2" /> <path d="M8 17h2" /> <path d="M14 17h2" /> </svg></span></div>
     <div class="day r pop" style="--c:var(--amber)"><b>DAY 4</b><h4>Assistant</h4><p>Claude Project with your offer, prices and ICP.</p><span class="ic"><svg class="lucide lucide-bot" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M12 8V4H8" /> <rect width="16" height="12" x="4" y="8" rx="2" /> <path d="M2 14h2" /> <path d="M20 14h2" /> <path d="M15 13v2" /> <path d="M9 13v2" /> </svg></span></div>
     <div class="day r pop" style="--c:var(--coral)"><b>DAY 5</b><h4>Practise</h4><p>Two AI roleplays. Beat your score.</p><span class="ic"><svg class="lucide lucide-mic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M12 19v3" /> <path d="M19 10v2a7 7 0 0 1-14 0v-2" /> <rect x="9" y="2" width="6" height="13" rx="3" /> </svg></span></div>
@@ -2996,7 +3385,7 @@ setTimeout(()=>{const a=live.applying;live.applying=true;try{go(isNaN(h)?0:h-1)}
   document.querySelectorAll('.aic').forEach(a=>['click','pointerdown'].forEach(ev=>a.addEventListener(ev,e=>e.stopPropagation())))})();
 
 /* ---------- activity links: participants answer at SITE/<slug>/ (trainer only) ---------- */
-var ACTS=[{"slug": "stuck", "slide": 3, "title": "Where are your leads stuck?", "items": [{"id": "hunt", "kind": "hunt"}]}, {"slug": "scary", "slide": 6, "title": "Fill in the blank: scariest moment", "items": [{"id": "scary", "kind": "ask"}]}, {"slug": "note", "slide": 12, "title": "Which note gets accepted?", "items": [{"id": "ab", "kind": "ab"}]}, {"slug": "auto", "slide": 26, "title": "Quiz: pick your automation", "items": [{"id": "quiz0", "kind": "quiz"}]}, {"slug": "nudge", "slide": 34, "title": "Quiz: opened but no reply", "items": [{"id": "quiz1", "kind": "quiz"}]}, {"slug": "callmyths", "slide": 38, "title": "True or False: discovery myths", "items": [{"id": "tf0", "kind": "tf"}, {"id": "tf1", "kind": "tf"}, {"id": "tf2", "kind": "tf"}, {"id": "tf3", "kind": "tf"}, {"id": "tf4", "kind": "tf"}]}, {"slug": "bestq", "slide": 43, "title": "Fill in the blank: best question", "items": [{"id": "bestq", "kind": "ask"}]}, {"slug": "signals", "slide": 47, "title": "Buying signal or red flag?", "items": [{"id": "tf5", "kind": "tf"}, {"id": "tf6", "kind": "tf"}, {"id": "tf7", "kind": "tf"}, {"id": "tf8", "kind": "tf"}, {"id": "tf9", "kind": "tf"}]}, {"slug": "discount", "slide": 51, "title": "Quiz: the 30% discount", "items": [{"id": "quiz2", "kind": "quiz"}]}, {"slug": "pitch", "slide": 53, "title": "Which pitch wins?", "items": [{"id": "ab1", "kind": "ab"}]}, {"slug": "tools3", "slide": 64, "title": "Name that tool: round 3", "items": [{"id": "qt0", "kind": "qt"}, {"id": "qt1", "kind": "qt"}, {"id": "qt2", "kind": "qt"}, {"id": "qt3", "kind": "qt"}]}], ACT_LINKS=[{"slug": "p2/linkedin", "slide": 15, "title": "Prompt pack: LinkedIn outreach", "link": true}, {"slug": "p2/automation", "slide": 27, "title": "Prompt pack: Email automation & CRM", "link": true}, {"slug": "p2/discovery", "slide": 62, "title": "Prompt pack: Discovery call prep & practice", "link": true}, {"slug": "p2/postcall", "slide": 63, "title": "Prompt pack: Post-call, proposals & follow-ups", "link": true}], ACT_SALT='3eeb8d';window.ACT_ON=false;
+var ACTS=[{"slug": "stuck", "slide": 3, "title": "Where are your leads stuck?", "items": [{"id": "hunt", "kind": "hunt"}]}, {"slug": "scary", "slide": 6, "title": "Fill in the blank: scariest moment", "items": [{"id": "scary", "kind": "ask"}]}, {"slug": "note", "slide": 12, "title": "Which note gets accepted?", "items": [{"id": "ab", "kind": "ab"}]}, {"slug": "auto", "slide": 27, "title": "Quiz: pick your automation", "items": [{"id": "quiz0", "kind": "quiz"}]}, {"slug": "nudge", "slide": 35, "title": "Quiz: opened but no reply", "items": [{"id": "quiz1", "kind": "quiz"}]}, {"slug": "callmyths", "slide": 39, "title": "True or False: discovery myths", "items": [{"id": "tf0", "kind": "tf"}, {"id": "tf1", "kind": "tf"}, {"id": "tf2", "kind": "tf"}, {"id": "tf3", "kind": "tf"}, {"id": "tf4", "kind": "tf"}]}, {"slug": "bestq", "slide": 44, "title": "Fill in the blank: best question", "items": [{"id": "bestq", "kind": "ask"}]}, {"slug": "signals", "slide": 48, "title": "Buying signal or red flag?", "items": [{"id": "tf5", "kind": "tf"}, {"id": "tf6", "kind": "tf"}, {"id": "tf7", "kind": "tf"}, {"id": "tf8", "kind": "tf"}, {"id": "tf9", "kind": "tf"}]}, {"slug": "discount", "slide": 52, "title": "Quiz: the 30% discount", "items": [{"id": "quiz2", "kind": "quiz"}]}, {"slug": "pitch", "slide": 54, "title": "Which pitch wins?", "items": [{"id": "ab1", "kind": "ab"}]}, {"slug": "tools3", "slide": 65, "title": "Name that tool: round 3", "items": [{"id": "qt0", "kind": "qt"}, {"id": "qt1", "kind": "qt"}, {"id": "qt2", "kind": "qt"}, {"id": "qt3", "kind": "qt"}]}], ACT_LINKS=[{"slug": "p2/linkedin", "slide": 15, "title": "Prompt pack: LinkedIn outreach", "link": true}, {"slug": "p2/automation", "slide": 28, "title": "Prompt pack: Email automation & CRM", "link": true}, {"slug": "p2/discovery", "slide": 63, "title": "Prompt pack: Discovery call prep & practice", "link": true}, {"slug": "p2/postcall", "slide": 64, "title": "Prompt pack: Post-call, proposals & follow-ups", "link": true}], ACT_SALT='3eeb8d';window.ACT_ON=false;
 (function(){if(ROLE!=='trainer')return;window.ACT_ON=true;
   const topicOf=a=>'be10x-co-'+ACT_SALT+'-'+a.slug, bySlide={}, byTopic={};
   ACTS.forEach(a=>{bySlide[a.slide]=a;byTopic[topicOf(a)]=a;a.people=new Set();a.seen=new Set()});
