@@ -45,14 +45,14 @@ input:focus{border-color:var(--violet)}
 </div>
 <div id="toast"></div>
 <script>
-const ACT={"slug": "note", "items": [{"id": "ab", "kind": "ab", "q": "Which note gets accepted?", "opts": ["\"Hi Ritika, I'm a Shopify expert with 5 years of experience helping brands grow. I'd love to connect and discuss how I can help Leafy Lane. Do you have 15 minutes this week?\"", "\"Hi Ritika, loved your post on making repeat orders as easy as the first . I work with D2C founders on exactly that, and I'm a fellow Malayali . Would be great to follow your journey.\""], "labels": ["A", "B"]}]}, TOPIC='be10x-co-3eeb8d-note', RELAY='https://ntfy.sh/';
+const ACT={"slug": "note", "items": [{"id": "ab", "kind": "ab", "q": "Which note gets accepted?", "opts": ["\"Hi Ritika, I'm a Shopify expert with 5 years of experience helping brands grow. I'd love to connect and discuss how I can help Leafy Lane. Do you have 15 minutes this week?\"", "\"Hi Ritika, loved your post on making repeat orders as easy as the first . I work with D2C founders on exactly that, and I'm a fellow Malayali . Would be great to follow your journey.\""], "labels": ["A", "B"]}]}, TOPIC='be10x-co-3eeb8d-note', RELAYS=["https://ntfy.envs.net/", "https://ntfy.adminforge.de/", "https://ntfy.sh/"];
 let uid=null;try{uid=localStorage.getItem('co_uid')}catch(e){}
 if(!uid){uid=Array.from(crypto.getRandomValues(new Uint32Array(3)),x=>x.toString(36)).join('').slice(0,12);try{localStorage.setItem('co_uid',uid)}catch(e){}}
 const store='co_act_'+ACT.slug;let mine={};try{mine=JSON.parse(localStorage.getItem(store)||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem(store,JSON.stringify(mine))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let tt;function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200)}
-function send(obj){obj.u=uid;return fetch(RELAY+TOPIC,{method:'POST',body:JSON.stringify(obj)}).then(r=>{if(!r.ok)throw new Error(r.status);return r})}
+function send(obj){obj.u=uid;const body=JSON.stringify(obj);let i=0;const tryNext=()=>fetch(RELAYS[i]+TOPIC,{method:'POST',body}).then(r=>{if(!r.ok)throw new Error(r.status);return r}).catch(e=>{if(++i<RELAYS.length)return tryNext();throw e});return tryNext()}
 const fail=()=>toast('Could not send. Check your internet and try again');
 const box=document.getElementById('items');
 ACT.items.forEach(it=>{const d=document.createElement('div');d.className='item';box.appendChild(d);

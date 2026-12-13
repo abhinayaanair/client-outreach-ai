@@ -3250,7 +3250,7 @@ cdDraw();
 
 /* ---------- LIVE QUIZ (Mentimeter-style) ---------- */
 var ROLE=document.documentElement.dataset.role||'trainer';
-var RELAY='https://ntfy.sh/', SITE_URL='https://abhinayaanair.github.io/client-outreach-ai/';
+var RELAY='https://ntfy.envs.net/', SITE_URL='https://abhinayaanair.github.io/client-outreach-ai/';
 var live={code:null,topic:null,es:null,uid:null,votes:{},people:new Set(),rev:{},follow:true,mine:{},replay:false,goBuf:null,lastGo:null,applying:false,lastSent:null,sendT:null,lastR:0,lock:true,locked:true,lastLockToast:0};
 function navLocked(){if(ROLE!=='viewer'||!live||!live.topic||!live.locked||live.applying)return false;if(Date.now()-live.lastLockToast>1500){live.lastLockToast=Date.now();liveToast('The presenter is controlling the slides')}return true}
 function stepCount(s){const st=stepsOf(s);return new Set(st.filter(e=>e.classList.contains('shown')).map(e=>e.dataset.step)).size}
@@ -3591,10 +3591,9 @@ var ACTS=[{"slug": "stuck", "slide": 3, "title": "Where are your leads stuck?", 
     else if(m.k==='ans'&&m.p&&m.t){const key=m.p+'|'+m.u+'|'+m.t;if(!a.seen.has(key)){a.seen.add(key);addAnswer(m.p,m.t)}}
     else if(m.k==='li'&&m.url)wallAdd(m);
     if(a===curA)cnt()}
-  let es=null;
-  function connect(){if(es)es.close();
-    es=new EventSource(RELAY+ACTS.map(topicOf).join(',')+'/sse?since=all');
-    es.onmessage=ev=>{let d,m;try{d=JSON.parse(ev.data)}catch(e){return}if(d.event&&d.event!=='message')return;const a=byTopic[d.topic];if(!a)return;try{m=JSON.parse(d.message)}catch(e){return}onMsg(a,m,d.time||0)}}
+  let ess=[];const ACT_RELAYS=["https://ntfy.envs.net/", "https://ntfy.adminforge.de/", "https://ntfy.sh/"];
+  function connect(){ess.forEach(x=>x.close());ess=ACT_RELAYS.map(R=>{const es=new EventSource(R+ACTS.map(topicOf).join(',')+'/sse?since=all');
+    es.onmessage=ev=>{let d,m;try{d=JSON.parse(ev.data)}catch(e){return}if(d.event&&d.event!=='message')return;const a=byTopic[d.topic];if(!a)return;try{m=JSON.parse(d.message)}catch(e){return}onMsg(a,m,d.time||0)};return es})}
   connect();
   document.addEventListener('keydown',e=>{if((e.key==='j'||e.key==='J')&&!/INPUT|TEXTAREA/.test((e.target||{}).tagName||'')){hidden=!hidden;draw()}});
   let last=-2;setInterval(()=>{const i=mode.kind==='slide'?cur:-1;if(i===last)return;last=i;const a=i>=0?bySlide[i]:null;if(a!==curA){curA=a;draw()}},300);
