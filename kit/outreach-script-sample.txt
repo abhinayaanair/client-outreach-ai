@@ -1,0 +1,114 @@
+/**
+ * Cold email + automatic follow-ups from Google Sheets (free, runs on your own Gmail).
+ * be10x · Client Discovery Calls with AI
+ * READY SAMPLE: GrowthLoop Digital (fictional agency) -> B2B SaaS founders. Every line is written.
+ * Only {{first_name}}, {{company}} and {{first_line}} change per row: the sheet fills them in.
+ *
+ * SHEET: a tab named "Leads" with these headers in row 1:
+ *   email | first_name | company | first_line | status | sent_on | followups | last_sent
+ * Fill email, first_name, company, first_line. Leave the last four columns empty.
+ *
+ * HOW IT WORKS (each time it runs):
+ *   - empty status            -> sends email 1, sets status "Sent"
+ *   - status "Sent" + a reply  -> sets status "Replied" and stops (checked by searching your Gmail)
+ *   - no reply after DAYS_BETWEEN days -> sends the next follow-up
+ *   - all follow-ups sent and no reply -> sets status "No reply"
+ *
+ * START WITH TEST_MODE = true: every email goes to YOU, so you can check the result safely.
+ * GOING LIVE: first clear the status, sent_on, followups and last_sent columns, then set TEST_MODE to false.
+ * Free Gmail can send to about 100 recipients a day from Apps Script.
+ */
+const CONFIG = {
+  TEST_MODE: true,      // true = all emails go to you. Set to false only when you are ready.
+  MAX_PER_RUN: 20,      // new inbox? keep this around 20 a day
+  DAYS_BETWEEN: 3,      // days to wait before each follow-up
+  SUBJECT: '{{company}}: demos beyond your own network',
+  BODY:
+    'Hi {{first_name}},\n\n' +
+    '{{first_line}}\n\n' +
+    'Most seed-stage founders we speak to say the same thing: every demo still comes from their own network. ' +
+    'That works until the next round needs a pipeline you can predict.\n\n' +
+    'We are GrowthLoop Digital, a 4-person B2B marketing agency in Pune. We run founder-led LinkedIn content ' +
+    'and outbound email for SaaS teams. For an HR-tech SaaS we booked 22 qualified demos in 6 weeks.\n\n' +
+    'We have a 30-day pipeline sprint built for newly funded startups. ' +
+    'Worth a 15-minute call next week to see if it fits {{company}}?\n\n' +
+    'Meera\n' +
+    'Founder, GrowthLoop Digital\n\n' +
+    'P.S. Not relevant? Just reply "no" and I won\'t follow up.',
+  FOLLOWUPS: [
+    'Hi {{first_name}},\n\n' +
+    'One quick idea for {{company}} while you build the marketing team: turn your 3 best customer stories ' +
+    'into one LinkedIn post a week from your own profile. Founder posts usually travel further than company pages.\n\n' +
+    'Happy to send the 4-week content plan we use. No strings attached.\n\n' +
+    'Meera',
+    'Hi {{first_name}},\n\n' +
+    'Should I close the loop on this? If pipeline isn\'t a priority right now, no problem at all. ' +
+    'If it becomes one before your next round, just reply to this email.\n\n' +
+    'Meera'
+  ]
+};
+
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu('Outreach').addItem('Send now', 'run').addToUi();
+}
+
+function fill(text, row) {
+  return text.replace(/{{\s*(\w+)\s*}}/g, function (m, key) {
+    return row[key] !== undefined ? String(row[key]) : '';
+  });
+}
+
+function run() {
+  const sheet = SpreadsheetApp.getActive().getSheetByName('Leads');
+  if (!sheet) throw new Error('Add a tab named "Leads"');
+  const data = sheet.getDataRange().getValues();
+  const head = data[0].map(function (h) { return String(h).trim(); });
+  const need = ['email', 'first_name', 'company', 'first_line', 'status', 'sent_on', 'followups', 'last_sent'];
+  need.forEach(function (h) { if (head.indexOf(h) < 0) throw new Error('Missing column: ' + h); });
+  const col = function (name) { return head.indexOf(name) + 1; };
+  const me = Session.getActiveUser().getEmail();
+  const now = new Date();
+  let sent = 0;
+
+  for (let i = 1; i < data.length && sent < CONFIG.MAX_PER_RUN; i++) {
+    if (MailApp.getRemainingDailyQuota() < 1) break;
+    const row = {};
+    head.forEach(function (h, j) { row[h] = data[i][j]; });
+    const email = String(row.email).trim();
+    if (!email) continue;
+    const status = String(row.status).trim();
+    const to = CONFIG.TEST_MODE ? me : email;
+    const r = i + 1;
+
+    if (!status) {                                   // email 1
+      GmailApp.sendEmail(to, fill(CONFIG.SUBJECT, row), fill(CONFIG.BODY, row));
+      sheet.getRange(r, col('status')).setValue('Sent');
+      sheet.getRange(r, col('sent_on')).setValue(now);
+      sheet.getRange(r, col('followups')).setValue(0);
+      sheet.getRange(r, col('last_sent')).setValue(now);
+      sent++;
+      continue;
+    }
+    if (status !== 'Sent') continue;                 // Replied, No reply, or your own label
+
+    if (!CONFIG.TEST_MODE && row.sent_on) {          // did they reply?
+      const after = Utilities.formatDate(new Date(row.sent_on), Session.getScriptTimeZone(), 'yyyy/MM/dd');
+      if (GmailApp.search('from:' + email + ' after:' + after, 0, 1).length) {
+        sheet.getRange(r, col('status')).setValue('Replied');
+        continue;
+      }
+    }
+    const done = Number(row.followups) || 0;
+    const days = (now - new Date(row.last_sent)) / 86400000;
+    if (days < CONFIG.DAYS_BETWEEN) continue;
+    if (done >= CONFIG.FOLLOWUPS.length) {
+      sheet.getRange(r, col('status')).setValue('No reply');
+      continue;
+    }
+    GmailApp.sendEmail(to, 'Re: ' + fill(CONFIG.SUBJECT, row), fill(CONFIG.FOLLOWUPS[done], row));
+    sheet.getRange(r, col('followups')).setValue(done + 1);
+    sheet.getRange(r, col('last_sent')).setValue(now);
+    sent++;
+  }
+  SpreadsheetApp.getActive().toast(sent + ' email(s) sent' + (CONFIG.TEST_MODE ? ' to you (TEST_MODE)' : ''));
+}
