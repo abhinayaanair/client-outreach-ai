@@ -40,8 +40,8 @@ td b.y{color:var(--mint)}td b.s{color:#b7a5ff}td b.o{color:var(--mute)}
 <h1>Cold email + follow-ups from Google Sheets</h1>
 <p class="sub">Free, runs on your own Gmail. Email 1, then follow-ups every 3 days, stops when they reply. About 20 minutes to set up, once.</p>
 <div class="dl"><a href="Outreach-Sheet-Template.xlsx" download>⬇ Sheet template (.xlsx)</a><a class="alt" href="#script">Copy the script</a><a class="alt" href="leads-template.csv" download>Leads only (.csv)</a><a class="alt" href="outreach-script.txt" download>Script (.txt)</a></div>
-<nav class="toc"><a href="#a">A · Get the sheet</a><a href="#b">B · Add the script</a><a href="#c">C · Write your email</a><a href="#d">D · Run once, then use the menu</a><a href="#e">E · Send the follow-ups (test)</a><a href="#f">F · Go live</a><a href="#g">G · Autopilot (runs by itself)</a><a href="#sample">★ Ready sample</a><a href="#auto">Runs by itself?</a><a href="#cols">Columns</a><a href="#help">Fixes</a></nav>
-<h2 id="a"><span class="k">A</span>Get the sheet<small>2 minutes</small></h2><ol class="st"><li><h4>Download the template</h4><p>Tap <b>Sheet template (.xlsx)</b> above. It has 3 tabs: <b>Start here</b>, <b>Leads</b> and <b>Dashboard</b>.</p></li><li><h4>Open a new Google Sheet</h4><p>Go to <b>sheets.new</b>, signed in to the Gmail you want to send from.</p></li><li><h4>Import the template</h4><p><b>File</b> → <b>Import</b> → <b>Upload</b> → drag in the file → Import location: <b>Replace spreadsheet</b> → <b>Import data</b>. Rename the file at the top left, e.g. <i>Cold email – Leads</i>.</p></li><li><h4>Make the practice emails yours</h4><p>In the <b>Leads</b> tab, change <b>you</b> in column A to your Gmail name. <i>you+ritika@gmail.com</i> becomes <i>abhi+ritika@gmail.com</i>, and it lands in <i>abhi@gmail.com</i>.</p></li></ol><div class="warn">Don't open the .xlsx straight from Drive: it opens in Office mode and the Extensions menu has no Apps Script. If that happened: <b>File</b> → <b>Save as Google Sheets</b>.</div><h2 id="b"><span class="k">B</span>Add the script<small>3 minutes</small></h2><ol class="st"><li><h4>Open Apps Script</h4><p>In the sheet: <b>Extensions</b> → <b>Apps Script</b>. A new tab opens with a file <b>Code.gs</b> containing <code>function myFunction() {}</code>.</p></li><li><h4>Paste the script</h4><p>Click inside the code, select all (<b>Ctrl/Cmd + A</b>), delete. Tap <b>Copy script</b> below and paste.</p></li><li><h4>Name and save</h4><p>Click <b>Untitled project</b> at the top → name it <b>Outreach</b> → <b>Rename</b>. Then <b>Save</b> (disk icon or Ctrl/Cmd + S).</p></li></ol><div class="p" id="script"><div class="ph"><h3>The script<small>Code.gs · paste all of it</small></h3><button onclick="cp(this)">Copy script</button></div><pre>/**
+<nav class="toc"><a href="#a">A · Get the sheet</a><a href="#b">B · Add the script</a><a href="#c">C · Write your email (Option 1 only)</a><a href="#d">D · Run once, then use the menu</a><a href="#e">E · Send the follow-ups (test)</a><a href="#f">F · Go live</a><a href="#g">G · Autopilot (runs by itself)</a><a href="#sample">★ Ready sample</a><a href="#auto">Runs by itself?</a><a href="#cols">Columns</a><a href="#help">Fixes</a></nav>
+<h2 id="a"><span class="k">A</span>Get the sheet<small>2 minutes</small></h2><ol class="st"><li><h4>Download the template</h4><p>Tap <b>Sheet template (.xlsx)</b> above. It has 3 tabs: <b>Start here</b>, <b>Leads</b> and <b>Dashboard</b>.</p></li><li><h4>Open a new Google Sheet</h4><p>Go to <b>sheets.new</b>, signed in to the Gmail you want to send from.</p></li><li><h4>Import the template</h4><p><b>File</b> → <b>Import</b> → <b>Upload</b> → drag in the file → Import location: <b>Replace spreadsheet</b> → <b>Import data</b>. Rename the file at the top left, e.g. <i>Cold email – Leads</i>.</p></li><li><h4>Make the practice emails yours</h4><p>In the <b>Leads</b> tab, change <b>you</b> in column A to your Gmail name. <i>you+ritika@gmail.com</i> becomes <i>abhi+ritika@gmail.com</i>, and it lands in <i>abhi@gmail.com</i>.</p></li></ol><div class="warn">Don't open the .xlsx straight from Drive: it opens in Office mode and the Extensions menu has no Apps Script. If that happened: <b>File</b> → <b>Save as Google Sheets</b>.</div><h2 id="b"><span class="k">B</span>Add the script<small>3 minutes</small></h2><ol class="st"><li><h4>Open Apps Script</h4><p>In the sheet: <b>Extensions</b> → <b>Apps Script</b>. A new tab opens with a file <b>Code.gs</b> containing <code>function myFunction() {}</code>.</p></li><li><h4>Paste the script</h4><p>Click inside the code, select all (<b>Ctrl/Cmd + A</b>), delete. Below, tap <b>Copy script</b> (Option 1, you write the email) or <b>Copy ready script</b> (Option 2, already written, skip step C) and paste.</p></li><li><h4>Name and save</h4><p>Click <b>Untitled project</b> at the top → name it <b>Outreach</b> → <b>Rename</b>. Then <b>Save</b> (disk icon or Ctrl/Cmd + S).</p></li></ol><div class="p" id="script"><div class="ph"><h3>Option 1 · Template script<small>For your own business: replace every [square bracket] in CONFIG (step C)</small></h3><button onclick="cp(this)">Copy script</button></div><pre>/**
  * Cold email + automatic follow-ups from Google Sheets (free, runs on your own Gmail).
  * be10x · Client Discovery Calls with AI
  *
@@ -258,7 +258,238 @@ function send_(skipWait) {
   }
   SpreadsheetApp.getActive().toast(sent + &#x27; email(s) sent&#x27; + (test ? &#x27; to you (TEST mode)&#x27; : &#x27; (LIVE)&#x27;));
 }
-</pre></div><h2 id="c"><span class="k">C</span>Write your email<small>5 minutes</small></h2><ol class="st"><li><h4>Edit CONFIG at the top</h4><p>Change <b>SUBJECT</b>, <b>BODY</b> and the two <b>FOLLOWUPS</b>. Replace every [square bracket] with your own words. Leave <b>TEST_MODE</b> alone: you switch it from the sheet menu later.</p></li><li><h4>Use the placeholders</h4><p><code>{{first_name}}</code>, <code>{{company}}</code>, <code>{{first_line}}</code>, or any other column name, like <code>{{role}}</code>. The script fills them in per row.</p></li><li><h4>Mind the quotes</h4><p>Text sits inside <code>'single quotes'</code>. An apostrophe inside must be written <code>\'</code> (like <code>won\'t</code>). <code>\n\n</code> starts a new paragraph. Keep the <code>+</code> and commas at the line ends. Save.</p></li></ol><div class="warn">Red line or "SyntaxError" on save? It is almost always an apostrophe without the \ or a missing comma. Paste the CONFIG into Claude and ask it to fix the syntax.</div><h2 id="d"><span class="k">D</span>Run once, then use the menu<small>2 minutes</small></h2><ol class="st"><li><h4>Run it once (Google's rule)</h4><p>In the Apps Script toolbar, next to <b>Debug</b>, pick <b>run</b> → click <b>Run</b>.</p></li><li><h4>Allow access, once</h4><p><b>Review permissions</b> → pick your account → "Google hasn't verified this app" → <b>Advanced</b> → <b>Go to Outreach (unsafe)</b> → if you see checkboxes, tick <b>Select all</b> → <b>Continue</b> / <b>Allow</b>.</p></li><li><h4>Check the result</h4><p>Status says <b>Sent</b>, and sent_on, followups (0) and last_sent are filled. Test mode is on, so all the emails are in <b>your</b> inbox. Read them like a client would.</p></li><li><h4>Reload the sheet: the Outreach menu</h4><p>A new menu appears next to Extensions: <b>Outreach</b>. From now on you never touch the code. Everything below is a click in this menu.</p></li></ol><div class="warn">"Unsafe" is normal for a script you made yourself: Google hasn't reviewed it. Only allow code you've read or got from a source you trust.</div><h2 id="e"><span class="k">E</span>Send the follow-ups (test)<small>1 minute</small></h2><ol class="st"><li><h4>Follow-up 1</h4><p><b>Outreach</b> ▸ <b>Send next follow-up now (skip the wait)</b>. Each row gets follow-up 1 as "Re: subject". followups = 1.</p></li><li><h4>Follow-up 2</h4><p>Click it again: follow-up 2. followups = 2.</p></li><li><h4>The end</h4><p>Click once more: no email, status becomes <b>No reply</b>. That's the whole sequence.</p></li><li><h4>Start the test again</h4><p><b>Outreach</b> ▸ <b>Clear status columns (start over)</b> → OK. Then <b>Send now</b>.</p></li></ol><div class="warn">In TEST mode the reply check is off, so nothing turns "Replied". In LIVE mode the script searches your Gmail for an email from that person since email 1.</div><h2 id="f"><span class="k">F</span>Go live<small>3 minutes</small></h2><ol class="st"><li><h4>Add real leads</h4><p>Delete the practice rows. Paste your leads: email, first_name, company, and a first_line written with Claude. Check every email and every line.</p></li><li><h4>Switch to LIVE</h4><p><b>Outreach</b> ▸ <b>Test mode is ON · switch to LIVE</b> → <b>Yes</b>. Yes also clears the test results, so every real lead starts at email 1. It warns you if practice emails (you+…) are still in the sheet.</p></li><li><h4>Send</h4><p><b>Outreach</b> ▸ <b>Send now</b>. The message at the bottom right says <b>(LIVE)</b>. To go back: <b>Outreach</b> ▸ <b>LIVE mode is ON · switch to TEST</b>.</p></li></ol><h2 id="g"><span class="k">G</span>Autopilot (runs by itself)<small>1 click</small></h2><ol class="st"><li><h4>Turn it on</h4><p><b>Outreach</b> ▸ <b>Autopilot is OFF · turn ON (daily, 9–10 am)</b>. Google may ask you to allow once more. That's it: no Triggers page.</p></li><li><h4>What happens every morning</h4><p>New rows get email 1. Rows with a reply turn <b>Replied</b> and stop. The rest get the next follow-up 3 days after the last email. After the last follow-up: <b>No reply</b>.</p></li><li><h4>Your 5-minute routine</h4><p>Open the sheet → filter status = <b>Replied</b> → reply yourself → book the call → set status to <b>Booked call</b>. Watch the <b>Dashboard</b> tab. Add new leads any time: they get email 1 the next morning.</p></li></ol><div class="warn">To stop everything: <b>Outreach</b> ▸ <b>Autopilot is ON · turn OFF</b>. To stop one lead: set their status to <b>Do not contact</b> (the script only touches empty and "Sent" rows). <b>Outreach</b> ▸ <b>Show settings</b> tells you the mode, autopilot and emails left today.</div>
+</pre></div><div class="p" id="ready" style="border-left-color:var(--mint)"><div class="ph"><h3>Option 2 · Ready script, no placeholders<small>Copy, paste, Save, Run. Nothing to edit: GrowthLoop Digital (fictional) → SaaS founders. {{first_name}}, {{company}} and {{first_line}} fill in from your sheet by themselves.</small></h3><button onclick="cp(this)">Copy ready script</button></div><pre>/**
+ * Cold email + automatic follow-ups from Google Sheets (free, runs on your own Gmail).
+ * be10x · Client Discovery Calls with AI
+ * READY SAMPLE: GrowthLoop Digital (fictional agency) -&gt; B2B SaaS founders. Every line is written.
+ * Only {{first_name}}, {{company}} and {{first_line}} change per row: the sheet fills them in.
+ *
+ * SHEET: a tab named &quot;Leads&quot; with these headers in row 1:
+ *   email | first_name | company | first_line | status | sent_on | followups | last_sent
+ * Fill email, first_name, company, first_line. Leave the last four columns empty.
+ * Extra columns are fine, and any column can go in the email as {{column_name}}.
+ *
+ * AFTER YOU PASTE THIS: Save, click Run once and Allow, then reload the sheet.
+ * Everything else is in the sheet menu  Outreach ▸
+ *   Send now                         email 1 to new rows + follow-ups that are due
+ *   Send next follow-up now          skip the wait (for a demo; asks first when LIVE)
+ *   Test mode is ON · switch to LIVE  TEST = every email goes to YOU. LIVE = real addresses
+ *   Clear status columns             start over (do this before going LIVE)
+ *   Autopilot ON / OFF               runs by itself every day, 9-10 am
+ *   Show settings                    current mode, autopilot, emails left today
+ *
+ * EACH RUN, PER ROW:
+ *   - empty status                      -&gt; sends email 1, status &quot;Sent&quot;
+ *   - &quot;Sent&quot; + they replied             -&gt; status &quot;Replied&quot;, no more emails (LIVE only)
+ *   - &quot;Sent&quot;, no reply, DAYS_BETWEEN up -&gt; sends the next follow-up as &quot;Re: subject&quot;
+ *   - all follow-ups sent, no reply     -&gt; status &quot;No reply&quot;
+ *   - any other status (Booked call, Do not contact...) -&gt; skipped
+ * Free Gmail can send to about 100 recipients a day from Apps Script.
+ */
+const CONFIG = {
+  TEST_MODE: true,      // starting mode. After that, switch with the menu: Outreach ▸ Switch to LIVE
+  MAX_PER_RUN: 20,      // new inbox? keep this around 20 a day
+  DAYS_BETWEEN: 3,      // days to wait before each follow-up
+  SUBJECT: &#x27;{{company}}: demos beyond your own network&#x27;,
+  BODY:
+    &#x27;Hi {{first_name}},\n\n&#x27; +
+    &#x27;{{first_line}}\n\n&#x27; +
+    &#x27;Most seed-stage founders we speak to say the same thing: every demo still comes from their own network. &#x27; +
+    &#x27;That works until the next round needs a pipeline you can predict.\n\n&#x27; +
+    &#x27;We are GrowthLoop Digital, a 4-person B2B marketing agency in Pune. We run founder-led LinkedIn content &#x27; +
+    &#x27;and outbound email for SaaS teams. For an HR-tech SaaS we booked 22 qualified demos in 6 weeks.\n\n&#x27; +
+    &#x27;We have a 30-day pipeline sprint built for newly funded startups. &#x27; +
+    &#x27;Worth a 15-minute call next week to see if it fits {{company}}?\n\n&#x27; +
+    &#x27;Meera\n&#x27; +
+    &#x27;Founder, GrowthLoop Digital\n\n&#x27; +
+    &#x27;P.S. Not relevant? Just reply &quot;no&quot; and I won\&#x27;t follow up.&#x27;,
+  FOLLOWUPS: [
+    &#x27;Hi {{first_name}},\n\n&#x27; +
+    &#x27;One quick idea for {{company}} while you build the marketing team: turn your 3 best customer stories &#x27; +
+    &#x27;into one LinkedIn post a week from your own profile. Founder posts usually travel further than company pages.\n\n&#x27; +
+    &#x27;Happy to send the 4-week content plan we use. No strings attached.\n\n&#x27; +
+    &#x27;Meera&#x27;,
+    &#x27;Hi {{first_name}},\n\n&#x27; +
+    &#x27;Should I close the loop on this? If pipeline isn\&#x27;t a priority right now, no problem at all. &#x27; +
+    &#x27;If it becomes one before your next round, just reply to this email.\n\n&#x27; +
+    &#x27;Meera&#x27;
+  ]
+};
+
+// ---------- menu ----------
+function onOpen() {
+  let test = true, auto = false;
+  try { test = isTest_(); auto = props_().getProperty(&#x27;AUTO&#x27;) === &#x27;on&#x27;; } catch (e) {}
+  SpreadsheetApp.getUi().createMenu(&#x27;Outreach&#x27;)
+    .addItem(&#x27;Send now&#x27;, &#x27;run&#x27;)
+    .addItem(&#x27;Send next follow-up now (skip the wait)&#x27;, &#x27;runNoWait&#x27;)
+    .addSeparator()
+    .addItem(test ? &#x27;Test mode is ON · switch to LIVE&#x27; : &#x27;LIVE mode is ON · switch to TEST&#x27;, &#x27;toggleMode&#x27;)
+    .addItem(&#x27;Clear status columns (start over)&#x27;, &#x27;clearResults&#x27;)
+    .addSeparator()
+    .addItem(auto ? &#x27;Autopilot is ON · turn OFF&#x27; : &#x27;Autopilot is OFF · turn ON (daily, 9-10 am)&#x27;, auto ? &#x27;autoOff&#x27; : &#x27;autoOn&#x27;)
+    .addItem(&#x27;Show settings&#x27;, &#x27;showSettings&#x27;)
+    .addToUi();
+}
+
+function props_() { return PropertiesService.getDocumentProperties(); }
+function isTest_() {
+  const v = props_().getProperty(&#x27;TEST_MODE&#x27;);
+  return v === null ? CONFIG.TEST_MODE : v === &#x27;true&#x27;;
+}
+function leads_() {
+  const sheet = SpreadsheetApp.getActive().getSheetByName(&#x27;Leads&#x27;);
+  if (!sheet) throw new Error(&#x27;Add a tab named &quot;Leads&quot;&#x27;);
+  return sheet;
+}
+
+function toggleMode() {
+  const ui = SpreadsheetApp.getUi();
+  if (!isTest_()) {
+    props_().setProperty(&#x27;TEST_MODE&#x27;, &#x27;true&#x27;);
+    onOpen();
+    ui.alert(&#x27;TEST mode is ON&#x27;, &#x27;From now on every email goes to you.&#x27;, ui.ButtonSet.OK);
+    return;
+  }
+  const data = leads_().getDataRange().getValues();
+  const ec = data[0].map(function (h) { return String(h).trim(); }).indexOf(&#x27;email&#x27;);
+  const practice = data.slice(1).filter(function (r) { return /^you\+/i.test(String(r[ec])); }).length;
+  const msg = (practice ? &#x27;Careful: &#x27; + practice + &#x27; row(s) still have practice emails (you+...).\n\n&#x27; : &#x27;&#x27;) +
+    &#x27;Emails will now go to the real addresses in the email column.\n\n&#x27; +
+    &#x27;YES = clear the test results first, then go LIVE (recommended)\n&#x27; +
+    &#x27;NO = go LIVE and keep the status columns as they are&#x27;;
+  const b = ui.alert(&#x27;Switch to LIVE?&#x27;, msg, ui.ButtonSet.YES_NO_CANCEL);
+  if (b === ui.Button.CANCEL || b === ui.Button.CLOSE) return;
+  if (b === ui.Button.YES) clear_();
+  props_().setProperty(&#x27;TEST_MODE&#x27;, &#x27;false&#x27;);
+  onOpen();
+  ui.alert(&#x27;LIVE mode is ON&#x27;, &#x27;Use Outreach ▸ Send now, or turn on Autopilot.&#x27;, ui.ButtonSet.OK);
+}
+
+function clearResults() {
+  const ui = SpreadsheetApp.getUi();
+  if (ui.alert(&#x27;Clear status columns?&#x27;, &#x27;Empties status, sent_on, followups and last_sent for every row. &#x27; +
+    &#x27;The next run then sends email 1 to everyone again.&#x27;, ui.ButtonSet.OK_CANCEL) !== ui.Button.OK) return;
+  clear_();
+}
+function clear_() {
+  const sheet = leads_();
+  const last = sheet.getLastRow();
+  if (last &lt; 2) return;
+  const head = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0].map(function (h) { return String(h).trim(); });
+  [&#x27;status&#x27;, &#x27;sent_on&#x27;, &#x27;followups&#x27;, &#x27;last_sent&#x27;].forEach(function (h) {
+    const c = head.indexOf(h) + 1;
+    if (c) sheet.getRange(2, c, last - 1, 1).clearContent();
+  });
+  SpreadsheetApp.getActive().toast(&#x27;Status columns cleared&#x27;);
+}
+
+function autoOn() {
+  removeRunTriggers_();
+  ScriptApp.newTrigger(&#x27;run&#x27;).timeBased().everyDays(1).atHour(9).create();
+  props_().setProperty(&#x27;AUTO&#x27;, &#x27;on&#x27;);
+  onOpen();
+  const ui = SpreadsheetApp.getUi();
+  ui.alert(&#x27;Autopilot is ON&#x27;, &#x27;Runs every day between 9 and 10 am, even with your laptop off.\nMode right now: &#x27; +
+    (isTest_() ? &#x27;TEST (emails go to you)&#x27; : &#x27;LIVE&#x27;), ui.ButtonSet.OK);
+}
+function autoOff() {
+  removeRunTriggers_();
+  props_().setProperty(&#x27;AUTO&#x27;, &#x27;off&#x27;);
+  onOpen();
+  SpreadsheetApp.getActive().toast(&#x27;Autopilot is OFF&#x27;);
+}
+function removeRunTriggers_() {
+  ScriptApp.getProjectTriggers().forEach(function (t) {
+    if (t.getHandlerFunction() === &#x27;run&#x27;) ScriptApp.deleteTrigger(t);
+  });
+}
+
+function showSettings() {
+  const auto = ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === &#x27;run&#x27;; });
+  SpreadsheetApp.getUi().alert(&#x27;Outreach settings&#x27;,
+    &#x27;Mode: &#x27; + (isTest_() ? &#x27;TEST (every email goes to you)&#x27; : &#x27;LIVE (real addresses)&#x27;) + &#x27;\n&#x27; +
+    &#x27;Autopilot: &#x27; + (auto ? &#x27;ON, daily 9-10 am&#x27; : &#x27;OFF&#x27;) + &#x27;\n&#x27; +
+    &#x27;Follow-ups: &#x27; + CONFIG.FOLLOWUPS.length + &#x27;, every &#x27; + CONFIG.DAYS_BETWEEN + &#x27; days\n&#x27; +
+    &#x27;Max emails per run: &#x27; + CONFIG.MAX_PER_RUN + &#x27;\n&#x27; +
+    &#x27;Emails Gmail still allows today: &#x27; + MailApp.getRemainingDailyQuota(),
+    SpreadsheetApp.getUi().ButtonSet.OK);
+}
+
+function runNoWait() {
+  if (!isTest_()) {
+    const ui = SpreadsheetApp.getUi();
+    if (ui.alert(&#x27;LIVE mode&#x27;, &#x27;This sends the next follow-up to real people now, without waiting &#x27; +
+      CONFIG.DAYS_BETWEEN + &#x27; days. Continue?&#x27;, ui.ButtonSet.YES_NO) !== ui.Button.YES) return;
+  }
+  send_(true);
+}
+
+// ---------- sending ----------
+function fill(text, row) {
+  return text.replace(/{{\s*(\w+)\s*}}/g, function (m, key) {
+    return row[key] !== undefined ? String(row[key]) : &#x27;&#x27;;
+  });
+}
+
+function run() { send_(false); }
+
+function send_(skipWait) {
+  const test = isTest_();
+  const sheet = leads_();
+  const data = sheet.getDataRange().getValues();
+  const head = data[0].map(function (h) { return String(h).trim(); });
+  const need = [&#x27;email&#x27;, &#x27;first_name&#x27;, &#x27;company&#x27;, &#x27;first_line&#x27;, &#x27;status&#x27;, &#x27;sent_on&#x27;, &#x27;followups&#x27;, &#x27;last_sent&#x27;];
+  need.forEach(function (h) { if (head.indexOf(h) &lt; 0) throw new Error(&#x27;Missing column: &#x27; + h); });
+  const col = function (name) { return head.indexOf(name) + 1; };
+  const me = Session.getActiveUser().getEmail();
+  const now = new Date();
+  let sent = 0;
+
+  for (let i = 1; i &lt; data.length &amp;&amp; sent &lt; CONFIG.MAX_PER_RUN; i++) {
+    if (MailApp.getRemainingDailyQuota() &lt; 1) break;
+    const row = {};
+    head.forEach(function (h, j) { row[h] = data[i][j]; });
+    const email = String(row.email).trim();
+    if (!email) continue;
+    const status = String(row.status).trim();
+    const to = test ? me : email;
+    const r = i + 1;
+
+    if (!status) {                                   // email 1
+      if (skipWait) continue;                        // &quot;next follow-up now&quot; only sends follow-ups
+      GmailApp.sendEmail(to, fill(CONFIG.SUBJECT, row), fill(CONFIG.BODY, row));
+      sheet.getRange(r, col(&#x27;status&#x27;)).setValue(&#x27;Sent&#x27;);
+      sheet.getRange(r, col(&#x27;sent_on&#x27;)).setValue(now);
+      sheet.getRange(r, col(&#x27;followups&#x27;)).setValue(0);
+      sheet.getRange(r, col(&#x27;last_sent&#x27;)).setValue(now);
+      sent++;
+      continue;
+    }
+    if (status !== &#x27;Sent&#x27;) continue;                 // Replied, No reply, or your own label
+
+    if (!test &amp;&amp; row.sent_on) {                      // did they reply?
+      const after = Utilities.formatDate(new Date(row.sent_on), Session.getScriptTimeZone(), &#x27;yyyy/MM/dd&#x27;);
+      if (GmailApp.search(&#x27;from:&#x27; + email + &#x27; after:&#x27; + after, 0, 1).length) {
+        sheet.getRange(r, col(&#x27;status&#x27;)).setValue(&#x27;Replied&#x27;);
+        continue;
+      }
+    }
+    const done = Number(row.followups) || 0;
+    const days = (now - new Date(row.last_sent)) / 86400000;
+    if (!skipWait &amp;&amp; days &lt; CONFIG.DAYS_BETWEEN) continue;
+    if (done &gt;= CONFIG.FOLLOWUPS.length) {
+      sheet.getRange(r, col(&#x27;status&#x27;)).setValue(&#x27;No reply&#x27;);
+      continue;
+    }
+    GmailApp.sendEmail(to, &#x27;Re: &#x27; + fill(CONFIG.SUBJECT, row), fill(CONFIG.FOLLOWUPS[done], row));
+    sheet.getRange(r, col(&#x27;followups&#x27;)).setValue(done + 1);
+    sheet.getRange(r, col(&#x27;last_sent&#x27;)).setValue(now);
+    sent++;
+  }
+  SpreadsheetApp.getActive().toast(sent + &#x27; email(s) sent&#x27; + (test ? &#x27; to you (TEST mode)&#x27; : &#x27; (LIVE)&#x27;));
+}
+</pre></div><h2 id="c"><span class="k">C</span>Write your email (Option 1 only)<small>5 minutes</small></h2><ol class="st"><li><h4>Edit CONFIG at the top</h4><p>Change <b>SUBJECT</b>, <b>BODY</b> and the two <b>FOLLOWUPS</b>. Replace every [square bracket] with your own words. Leave <b>TEST_MODE</b> alone: you switch it from the sheet menu later.</p></li><li><h4>Use the placeholders</h4><p><code>{{first_name}}</code>, <code>{{company}}</code>, <code>{{first_line}}</code>, or any other column name, like <code>{{role}}</code>. The script fills them in per row.</p></li><li><h4>Mind the quotes</h4><p>Text sits inside <code>'single quotes'</code>. An apostrophe inside must be written <code>\'</code> (like <code>won\'t</code>). <code>\n\n</code> starts a new paragraph. Keep the <code>+</code> and commas at the line ends. Save.</p></li></ol><div class="warn">Red line or "SyntaxError" on save? It is almost always an apostrophe without the \ or a missing comma. Paste the CONFIG into Claude and ask it to fix the syntax.</div><h2 id="d"><span class="k">D</span>Run once, then use the menu<small>2 minutes</small></h2><ol class="st"><li><h4>Run it once (Google's rule)</h4><p>In the Apps Script toolbar, next to <b>Debug</b>, pick <b>run</b> → click <b>Run</b>.</p></li><li><h4>Allow access, once</h4><p><b>Review permissions</b> → pick your account → "Google hasn't verified this app" → <b>Advanced</b> → <b>Go to Outreach (unsafe)</b> → if you see checkboxes, tick <b>Select all</b> → <b>Continue</b> / <b>Allow</b>.</p></li><li><h4>Check the result</h4><p>Status says <b>Sent</b>, and sent_on, followups (0) and last_sent are filled. Test mode is on, so all the emails are in <b>your</b> inbox. Read them like a client would.</p></li><li><h4>Reload the sheet: the Outreach menu</h4><p>A new menu appears next to Extensions: <b>Outreach</b>. From now on you never touch the code. Everything below is a click in this menu.</p></li></ol><div class="warn">"Unsafe" is normal for a script you made yourself: Google hasn't reviewed it. Only allow code you've read or got from a source you trust.</div><h2 id="e"><span class="k">E</span>Send the follow-ups (test)<small>1 minute</small></h2><ol class="st"><li><h4>Follow-up 1</h4><p><b>Outreach</b> ▸ <b>Send next follow-up now (skip the wait)</b>. Each row gets follow-up 1 as "Re: subject". followups = 1.</p></li><li><h4>Follow-up 2</h4><p>Click it again: follow-up 2. followups = 2.</p></li><li><h4>The end</h4><p>Click once more: no email, status becomes <b>No reply</b>. That's the whole sequence.</p></li><li><h4>Start the test again</h4><p><b>Outreach</b> ▸ <b>Clear status columns (start over)</b> → OK. Then <b>Send now</b>.</p></li></ol><div class="warn">In TEST mode the reply check is off, so nothing turns "Replied". In LIVE mode the script searches your Gmail for an email from that person since email 1.</div><h2 id="f"><span class="k">F</span>Go live<small>3 minutes</small></h2><ol class="st"><li><h4>Add real leads</h4><p>Delete the practice rows. Paste your leads: email, first_name, company, and a first_line written with Claude. Check every email and every line.</p></li><li><h4>Switch to LIVE</h4><p><b>Outreach</b> ▸ <b>Test mode is ON · switch to LIVE</b> → <b>Yes</b>. Yes also clears the test results, so every real lead starts at email 1. It warns you if practice emails (you+…) are still in the sheet.</p></li><li><h4>Send</h4><p><b>Outreach</b> ▸ <b>Send now</b>. The message at the bottom right says <b>(LIVE)</b>. To go back: <b>Outreach</b> ▸ <b>LIVE mode is ON · switch to TEST</b>.</p></li></ol><h2 id="g"><span class="k">G</span>Autopilot (runs by itself)<small>1 click</small></h2><ol class="st"><li><h4>Turn it on</h4><p><b>Outreach</b> ▸ <b>Autopilot is OFF · turn ON (daily, 9–10 am)</b>. Google may ask you to allow once more. That's it: no Triggers page.</p></li><li><h4>What happens every morning</h4><p>New rows get email 1. Rows with a reply turn <b>Replied</b> and stop. The rest get the next follow-up 3 days after the last email. After the last follow-up: <b>No reply</b>.</p></li><li><h4>Your 5-minute routine</h4><p>Open the sheet → filter status = <b>Replied</b> → reply yourself → book the call → set status to <b>Booked call</b>. Watch the <b>Dashboard</b> tab. Add new leads any time: they get email 1 the next morning.</p></li></ol><div class="warn">To stop everything: <b>Outreach</b> ▸ <b>Autopilot is ON · turn OFF</b>. To stop one lead: set their status to <b>Do not contact</b> (the script only touches empty and "Sent" rows). <b>Outreach</b> ▸ <b>Show settings</b> tells you the mode, autopilot and emails left today.</div>
 <h2 id="sample"><span class="k">★</span>Ready sample: nothing to write<small>GrowthLoop Digital → SaaS founders</small></h2>
 <p class="sub">The digital-marketing agency from Saturday (fictional): <b>GrowthLoop Digital</b>, Pune, selling a 30-day pipeline sprint to newly funded B2B SaaS founders like Arvind at Ledgerly. Every line is written. Only the name, company and first line change per row, and the sheet fills those in. Same steps and the same Outreach menu as above.</p>
 <div class="dl"><a href="Sample-GrowthLoop-Sheet.xlsx" download>⬇ Sample sheet (.xlsx)</a><a class="alt" href="#sscript">Copy the sample script</a><a class="alt" href="outreach-script-sample.txt" download>Sample script (.txt)</a></div>
