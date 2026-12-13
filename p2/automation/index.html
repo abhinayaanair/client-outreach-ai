@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow"><title>Email automation &amp; CRM prompts · Client Discovery Calls with AI</title>
+<style>
+:root{--bg:#0b0819;--card:#17122f;--line:rgba(255,255,255,.12);--ink:#fff;--mute:#b9b3d9;--mint:#2ee6a8;--sky:#3db8ff;--violet:#8b6cff}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;background:radial-gradient(120% 60% at 0% 0%,rgba(139,108,255,.32),transparent 60%),var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:22px 16px 60px}
+.wrap{max-width:760px;margin:0 auto}
+.top{display:flex;justify-content:space-between;gap:10px;font:600 12px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}.top b{color:var(--mint)}
+h1{font-size:32px;line-height:1.1;font-weight:800;margin:14px 0 6px}
+.sub{color:var(--mute)}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 6px}nav a{font-size:13px;font-weight:600;color:var(--mute);text-decoration:none;padding:6px 11px;border:1px solid var(--line);border-radius:99px}nav a.on{background:var(--ink);color:#0b0819;border-color:transparent}
+.p{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--violet);border-radius:16px;padding:14px 16px;margin-top:14px}
+.p.s{border-left-color:var(--sky)}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.ph h2{font-size:16px;font-weight:800}.ph small{display:block;font-size:12px;color:var(--mute);font-weight:500}
+button{flex:none;font:700 14px inherit;font-family:inherit;color:#0b0819;background:linear-gradient(100deg,var(--mint),var(--sky));border:0;border-radius:10px;padding:9px 14px;cursor:pointer}
+button.ok{background:var(--ink)}
+pre{white-space:pre-wrap;word-wrap:break-word;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace;color:#e7e3ff}
+.tip{font-size:13px;color:var(--mute);margin-top:8px}
+h3{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:28px 0 -4px}
+.foot{margin-top:28px;font-size:13px;color:var(--mute);text-align:center}
+</style></head><body><div class="wrap">
+<div class="top"><span>be10x · <b>prompt pack</b></span><span>Client Discovery Calls with AI</span></div>
+<h1>Email automation &amp; CRM</h1><p class="sub">Tap <b>Copy</b>, paste into Claude, ChatGPT or Perplexity, then replace the [brackets] with your details.</p>
+<nav><a href="../linkedin/">LinkedIn outreach</a><a href="../automation/" class=on>Email automation &amp; CRM</a><a href="../discovery/">Discovery call prep &amp; practice</a><a href="../postcall/">Post-call, proposals &amp; follow-ups</a></nav>
+<div class="p"><div class="ph"><h2>Script · Google Sheets cold email + follow-ups</h2><button>Copy</button></div><pre>/**
+ * Cold email + automatic follow-ups from Google Sheets (free, runs on your own Gmail).
+ * be10x · Client Discovery Calls with AI
+ *
+ * SHEET: a tab named &quot;Leads&quot; with these headers in row 1:
+ *   email | first_name | company | first_line | status | sent_on | followups | last_sent
+ * Fill email, first_name, company, first_line. Leave the last four columns empty.
+ *
+ * HOW IT WORKS (each time it runs):
+ *   - empty status            -&gt; sends email 1, sets status &quot;Sent&quot;
+ *   - status &quot;Sent&quot; + a reply  -&gt; sets status &quot;Replied&quot; and stops (checked by searching your Gmail)
+ *   - no reply after DAYS_BETWEEN days -&gt; sends the next follow-up
+ *   - all follow-ups sent and no reply -&gt; sets status &quot;No reply&quot;
+ *
+ * START WITH TEST_MODE = true: every email goes to YOU, so you can check the result safely.
+ * GOING LIVE: first clear the status, sent_on, followups and last_sent columns, then set TEST_MODE to false.
+ * Free Gmail can send to about 100 recipients a day from Apps Script.
+ */
+const CONFIG = {
+  TEST_MODE: true,      // true = all emails go to you. Set to false only when you are ready.
+  MAX_PER_RUN: 20,      // new inbox? keep this around 20 a day
+  DAYS_BETWEEN: 3,      // days to wait before each follow-up
+  SUBJECT: &#x27;{{company}}: quick idea&#x27;,
+  BODY:
+    &#x27;Hi {{first_name}},\n\n&#x27; +
+    &#x27;{{first_line}}\n\n&#x27; +
+    &#x27;[One line: the problem you solve + one real result.]\n\n&#x27; +
+    &#x27;Worth a 15-minute call next week?\n\n&#x27; +
+    &#x27;[Your name]\n\n&#x27; +
+    &#x27;P.S. Not relevant? Just reply &quot;no&quot; and I won\&#x27;t follow up.&#x27;,
+  FOLLOWUPS: [
+    &#x27;Hi {{first_name}}, one quick idea for {{company}}: [one useful tip]. Happy to share more if it helps.&#x27;,
+    &#x27;Hi {{first_name}}, should I close the loop on this? If now isn\&#x27;t the right time, no problem at all.&#x27;
+  ]
+};
+
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu(&#x27;Outreach&#x27;).addItem(&#x27;Send now&#x27;, &#x27;run&#x27;).addToUi();
+}
+
+function fill(text, row) {
+  return text.replace(/{{\s*(\w+)\s*}}/g, function (m, key) {
+    return row[key] !== undefined ? String(row[key]) : &#x27;&#x27;;
+  });
+}
+
+function run() {
+  const sheet = SpreadsheetApp.getActive().getSheetByName(&#x27;Leads&#x27;);
+  if (!sheet) throw new Error(&#x27;Add a tab named &quot;Leads&quot;&#x27;);
+  const data = sheet.getDataRange().getValues();
+  const head = data[0].map(function (h) { return String(h).trim(); });
+  const need = [&#x27;email&#x27;, &#x27;first_name&#x27;, &#x27;company&#x27;, &#x27;first_line&#x27;, &#x27;status&#x27;, &#x27;sent_on&#x27;, &#x27;followups&#x27;, &#x27;last_sent&#x27;];
+  need.forEach(function (h) { if (head.indexOf(h) &lt; 0) throw new Error(&#x27;Missing column: &#x27; + h); });
+  const col = function (name) { return head.indexOf(name) + 1; };
+  const me = Session.getActiveUser().getEmail();
+  const now = new Date();
+  let sent = 0;
+
+  for (let i = 1; i &lt; data.length &amp;&amp; sent &lt; CONFIG.MAX_PER_RUN; i++) {
+    if (MailApp.getRemainingDailyQuota() &lt; 1) break;
+    const row = {};
+    head.forEach(function (h, j) { row[h] = data[i][j]; });
+    const email = String(row.email).trim();
+    if (!email) continue;
+    const status = String(row.status).trim();
+    const to = CONFIG.TEST_MODE ? me : email;
+    const r = i + 1;
+
+    if (!status) {                                   // email 1
+      GmailApp.sendEmail(to, fill(CONFIG.SUBJECT, row), fill(CONFIG.BODY, row));
+      sheet.getRange(r, col(&#x27;status&#x27;)).setValue(&#x27;Sent&#x27;);
+      sheet.getRange(r, col(&#x27;sent_on&#x27;)).setValue(now);
+      sheet.getRange(r, col(&#x27;followups&#x27;)).setValue(0);
+      sheet.getRange(r, col(&#x27;last_sent&#x27;)).setValue(now);
+      sent++;
+      continue;
+    }
+    if (status !== &#x27;Sent&#x27;) continue;                 // Replied, No reply, or your own label
+
+    if (!CONFIG.TEST_MODE &amp;&amp; row.sent_on) {          // did they reply?
+      const after = Utilities.formatDate(new Date(row.sent_on), Session.getScriptTimeZone(), &#x27;yyyy/MM/dd&#x27;);
+      if (GmailApp.search(&#x27;from:&#x27; + email + &#x27; after:&#x27; + after, 0, 1).length) {
+        sheet.getRange(r, col(&#x27;status&#x27;)).setValue(&#x27;Replied&#x27;);
+        continue;
+      }
+    }
+    const done = Number(row.followups) || 0;
+    const days = (now - new Date(row.last_sent)) / 86400000;
+    if (days &lt; CONFIG.DAYS_BETWEEN) continue;
+    if (done &gt;= CONFIG.FOLLOWUPS.length) {
+      sheet.getRange(r, col(&#x27;status&#x27;)).setValue(&#x27;No reply&#x27;);
+      continue;
+    }
+    GmailApp.sendEmail(to, &#x27;Re: &#x27; + fill(CONFIG.SUBJECT, row), fill(CONFIG.FOLLOWUPS[done], row));
+    sheet.getRange(r, col(&#x27;followups&#x27;)).setValue(done + 1);
+    sheet.getRange(r, col(&#x27;last_sent&#x27;)).setValue(now);
+    sent++;
+  }
+  SpreadsheetApp.getActive().toast(sent + &#x27; email(s) sent&#x27; + (CONFIG.TEST_MODE ? &#x27; to you (TEST_MODE)&#x27; : &#x27;&#x27;));
+}</pre><p class="tip">💡 Sheet → Extensions → Apps Script → delete the sample → paste → Save → Run. Keep TEST_MODE true for your first run.</p></div><div class="p"><div class="ph"><h2>Prompt 1 · Customise the script</h2><button>Copy</button></div><pre>Here is my Google Apps Script for cold emails and follow-ups:
+[paste the script]
+
+Change it so that: [e.g. follow-ups go after 4 days / it skips rows where company is empty / it uses my signature].
+Keep TEST_MODE. Return the full script and list exactly what changed, in plain words.</pre><p class="tip">💡 Always keep TEST_MODE true until you&#x27;ve read the emails in your own inbox.</p></div><div class="p"><div class="ph"><h2>Prompt 2 · Fix an error</h2><button>Copy</button></div><pre>I ran my Google Apps Script and got this error:
+[paste the error and the line number]
+
+Explain in simple words what went wrong, then give me the corrected full script.</pre><p class="tip">💡 Copy the whole red error line from the Execution log, including the line number.</p></div><div class="p"><div class="ph"><h2>Prompt 3 · Design my Make.com scenario</h2><button>Copy</button></div><pre>Design a Make.com scenario, step by step, for this: when I add a row to my Google Sheet &quot;Leads&quot; (email, first_name, company, first_line), send a personalised email from Gmail, then mark that row as &quot;Sent&quot;.
+
+Name each module exactly as it appears in Make, tell me which fields to map, and how many credits it uses per lead. I&#x27;m on the free plan (1,000 credits a month, runs every 15 minutes at most).</pre><p class="tip">💡 Personal @gmail.com? Make may ask for a Google Cloud client. Apps Script is the easier route for Gmail.</p></div><div class="p"><div class="ph"><h2>Prompt 4 · Build my Google Sheets CRM</h2><button>Copy</button></div><pre>Build me a simple sales CRM in Google Sheets. Give me:
+1. The column headers.
+2. The dropdown values for Stage.
+3. A formula for &quot;Next follow-up&quot; (3 working days after Last contact).
+4. A conditional-formatting rule that highlights overdue follow-ups.
+5. A summary table with COUNTIF / SUMIF formulas: leads per stage and pipeline value.
+Tell me exactly where to click in Sheets for each step.</pre><p class="tip">💡 One rule: every row has a Next follow-up date. No date, no deal.</p></div><div class="p"><div class="ph"><h2>Prompt 5 · Follow-up sequence</h2><button>Copy</button></div><pre>Write a 3-email follow-up sequence for [ideal client] after my first email about [offer]. Each under 70 words, and each adds something new: a tip, a proof point, then a polite break-up. Use {{first_name}} and {{company}} merge fields.</pre><p class="tip">💡 Paste the three emails into the FOLLOWUPS list of the Apps Script.</p></div><h3>From the slides</h3><div class="p s"><div class="ph"><h2>Prompt · Let Claude Design It<small>Make.com: click by click</small></h2><button>Copy</button></div><pre>Design a Make.com scenario, step by step, for this: when I add a row to my Google Sheet &quot;Leads&quot; (email, first_name, company, first_line), send a personalised email from Gmail, then mark that row as &quot;Sent&quot;.
+
+Name each module exactly as it appears in Make, tell me which fields to map, and how many credits it uses per lead. I&#x27;m on the free plan (1,000 credits a month, runs every 15 minutes at most).</pre></div>
+<p class="foot">Use them with your Outreach Playbook: paste every answer into the matching section.</p>
+</div>
+<script>
+function cp(b){const t=b.closest('.p').querySelector('pre').textContent;const ok=()=>{b.textContent='Copied ✓';b.classList.add('ok');setTimeout(()=>{b.textContent='Copy';b.classList.remove('ok')},1500)};
+ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(ok).catch(fb);else fb();
+ function fb(){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.left='-9999px';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}a.remove()}}
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>cp(b));
+</script></body></html>

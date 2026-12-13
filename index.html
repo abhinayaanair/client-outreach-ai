@@ -934,6 +934,16 @@ html[data-role=viewer] .lmodal.open{background:rgba(8,6,20,.86)}
 .axgrid:not(.filt) .aic p{display:none}
 .axgrid:not(.filt) .aic{min-height:84px;justify-content:center}
 .axhint{font-size:16px;color:var(--dim);margin-top:14px}
+/* ---- Sunday additions ---- */
+.coi{display:grid;grid-template-columns:1.25fr 1fr;gap:34px;margin-top:26px;align-items:stretch}
+.coi .calc-in label{grid-template-columns:330px 1fr 130px}
+.tl5{grid-template-columns:repeat(5,1fr)!important;margin-top:34px!important}.tl5 .day{min-height:330px}
+.tl5 .day b{font-size:15px}
+.cmp.sm{font-size:16.5px}.cmp.sm td{padding:12px 14px}
+.say{font-style:italic;color:var(--ink)}
+.plib .ptext{max-height:400px;overflow:auto}
+.pipe.big .pc{min-height:300px;padding:14px}.pipe.big .dl{font-size:18px;padding:13px 14px}.pipe.big h5{font-size:15px}.plib[data-lib="automation"] .ptext{font-size:18px}
+.rub{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.rub div{padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:15.5px;color:var(--mute)}.rub b{color:var(--ink);display:block;font-size:16.5px}
 
 /* ---- activity link panel (trainer only) ---- */
 #actPanel{position:fixed;right:22px;bottom:64px;z-index:55;display:none;align-items:center;gap:16px;padding:14px 18px 14px 14px;border-radius:18px;background:rgba(14,11,34,.92);border:1px solid rgba(255,255,255,.14);box-shadow:0 18px 50px rgba(0,0,0,.45);backdrop-filter:blur(10px);font-family:Inter,sans-serif;color:#fff}
@@ -2375,7 +2385,7 @@ function libShow(el,i){const L=LIBS[el.dataset.lib];el._i=i;[...el.querySelector
   (function step(){if(tok!==typeTok)return;n=Math.min(full.length,n+4);tx.innerHTML=esc(full.slice(0,n)).replace(/\[([^\]]*)\]/g,'<span class="ph">[$1]</span>')+(n<full.length?'<span class="caret"></span>':'');if(n<full.length)setTimeout(step,12)})()}
 
 /* ---------- chaos tabs ---------- */
-const chaos=document.getElementById('chaos');
+const chaos=document.getElementById('chaos')||document.createElement('div');
 ['LinkedIn','Apollo','Leads.xlsx','Gmail','Company site','Crunchbase','Notes.doc','Perplexity','BuiltWith','Clay','Draft #1','Who to email?','Google Maps','Draft #2','HubSpot','Follow-up?','Tracker','Draft #3','Calendly','Reviews'].forEach((t,i)=>{
   const s=document.createElement('span');s.textContent=t;
   s.style.left=(4+((i*37)%78))+'%';s.style.top=(6+((i*53)%84))+'%';
@@ -2929,6 +2939,15 @@ setTimeout(()=>{const a=live.applying;live.applying=true;try{go(isNaN(h)?0:h-1)}
     set('n',n);set('r',r+'%');set('c',c+'%');set('w',w+'%');set('v',inr(v));
     const rep=n*r/100,calls=rep*c/100,cl=calls*w/100;
     set('rep',Math.round(rep));set('calls',calls<10?calls.toFixed(1):Math.round(calls));set('cl',cl<10?cl.toFixed(1):Math.round(cl));set('rev',inr(cl*v))}
+  box.querySelectorAll('input').forEach(i=>{i.addEventListener('input',upd);['click','pointerdown','keydown'].forEach(ev=>i.addEventListener(ev,e=>e.stopPropagation()))});upd()})();
+/* ---------- cost-of-inaction calculator (.coi) ---------- */
+(function(){const box=document.querySelector('.coi');if(!box)return;
+  const inr=v=>'₹'+Math.round(v).toLocaleString('en-IN');
+  function upd(){const g=k=>+box.querySelector('[data-k="'+k+'"]').value;const n=g('n'),a=g('a'),b=g('b'),v=g('v');
+    const set=(k,t)=>box.querySelectorAll('[data-o="'+k+'"]').forEach(e=>e.textContent=t);
+    set('n',n.toLocaleString('en-IN'));set('a',a.toFixed(1)+'%');set('b',b.toFixed(1)+'%');set('v',inr(v));
+    const o1=n*a/100,o2=n*b/100,gap=Math.max(0,(o2-o1)*v);
+    set('o1',Math.round(o1));set('o2',Math.round(o2));set('m',inr(gap));set('y',inr(gap*12))}
   box.querySelectorAll('input').forEach(i=>{i.addEventListener('input',upd);['click','pointerdown','keydown'].forEach(ev=>i.addEventListener(ev,e=>e.stopPropagation()))});upd()})();
 /* ---------- per-slide activity timers (.ptimer) ---------- */
 (function(){const C=540.4;document.querySelectorAll('.ptimer').forEach(t=>{const tot=+t.dataset.secs||120;let left=tot,end=null,iv=null,done=false;
