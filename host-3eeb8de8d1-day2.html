@@ -953,6 +953,7 @@ html[data-role=viewer] .lmodal.open{background:rgba(8,6,20,.86)}
 .fu-row{display:grid;grid-template-columns:72px 1fr;gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line)}.fu-row b{font:700 13px var(--mono);color:var(--mint)}.fu-row p{margin:0;font-size:15.5px;color:var(--mute)}.fu-row em{font-style:normal;color:var(--ink);font-weight:700}
 .fu-row.rep b{color:var(--coral)}.st{font:700 12px var(--mono);padding:2px 8px;border-radius:6px;white-space:nowrap}.st.s{background:#DCEBFF;color:#1d3d6b}.st.n{background:#E3E3E3;color:#333}.st.r{background:#C8F7DC;color:#0d5132}.st.b{background:#7BE3B5;color:#0d3d27}
 .fu-note{font-size:13.5px;color:var(--dim);margin:10px 0 0;padding-top:10px;border-top:1px dashed var(--line)}.fu-note b{color:var(--ink)}
+.gideas{display:flex;flex-wrap:wrap;gap:8px}.gideas span{font-size:13px;font-weight:600;color:var(--mute);padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--glass)}
 .smp{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;margin-top:16px;align-items:start}
 .mailc{background:#f6f5fb;color:#1d1a2e;border-radius:18px;padding:16px 22px;box-shadow:0 20px 50px rgba(0,0,0,.35)}.mh{display:flex;flex-direction:column;gap:3px;font-size:13px;color:#555;border-bottom:1px solid #ddd;padding-bottom:9px;margin-bottom:9px}.mh b{color:#6b4fe0;margin-right:6px;font:700 11px var(--mono);letter-spacing:.08em;text-transform:uppercase}
 .mb p{font-size:14px;line-height:1.48;margin:0 0 9px;color:#1d1a2e}.mb p:last-child{margin:0}
@@ -1330,6 +1331,48 @@ No pitch in day 0."><svg class="lucide lucide-copy" xmlns="http://www.w3.org/200
     <div class="prob r right"><span class="n">04</span>Small batches: about 20 a day from a new inbox</div>
     <div class="prob r left"><span class="n">05</span>Verified emails only, with an easy opt-out</div>
     <div class="prob r right"><span class="n">06</span>Read your first 5 sent emails like the client would</div>
+  </div>
+</section>
+
+<section class="slide m-amber" data-title="Any Apps Script, with Gemini or Claude" data-sec="Automation">
+  <span class="eyebrow r"><b></b>Before the demo · you don't need to code</span>
+  <h2 class="r" style="font-size:54px">Any Apps Script, <span class="grad">in 5 steps</span></h2>
+  <div class="dv">
+    <div class="dv-steps"><div class="dv-st r"><b>1</b><div><h4>Describe it</h4><p>Open <b>gemini.google.com</b> (free) or Claude → paste the prompt → fill in your tab, columns and task.</p></div></div><div class="dv-st r"><b>2</b><div><h4>Copy the whole code</h4><p>One file, all of it. Read the 3-line "how to run" it gives you.</p></div></div><div class="dv-st r"><b>3</b><div><h4>Paste it in the sheet</h4><p><b>Extensions</b> → <b>Apps Script</b> → select all, delete → paste → <b>Save</b>.</p></div></div><div class="dv-st r"><b>4</b><div><h4>Run + allow once</h4><p>Pick the function → <b>Run</b> → <b>Advanced</b> → <b>Go to … (unsafe)</b> → <b>Allow</b>. Reload the sheet: your menu appears.</p></div></div><div class="dv-st r"><b>5</b><div><h4>Error? Paste it back</h4><p>Copy the red error line → "Fix this, give me the full script again" → paste → Save → Run.</p></div></div></div>
+    <div class="dv-side">
+      <div class="pq-sample r" style="--c:var(--amber)"><div class="pq-sh"><h5>PROMPT · ANY SCRIPT [TEMPLATE]</h5><button class="cbtn" data-copy="Write a Google Apps Script for my Google Sheet.
+
+MY SHEET: tab &quot;[tab name]&quot;. Row 1 headers: [list your column names].
+WHAT I WANT: [the task in plain English, step by step]
+WHEN IT RUNS: [when I click a menu button / every day at 9 am / when a Google Form is submitted]
+
+RULES
+- Give me ONE complete Code.gs file that I can paste as it is.
+- Add a custom menu in the sheet so I can run it with a click.
+- Find columns by their header name, not by letter.
+- Never delete anything without asking me to confirm first.
+- If it sends emails: add a TEST mode that sends everything to me.
+- Then tell me in 3 lines: how to run it, and what permission Google will ask for."><svg class="lucide lucide-copy" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /> </svg> Copy</button></div><p class="dv-prev">Your tab + headers + the task + when it runs. Rules: one Code.gs, a menu, headers not letters, confirm before deleting, TEST mode for emails.</p></div>
+      <div class="pq-sample r" style="--c:var(--mint)"><div class="pq-sh"><h5>PROMPT · FILLED SAMPLE: CLEAN LEADS</h5><button class="cbtn" data-copy="Write a Google Apps Script for my Google Sheet.
+
+MY SHEET: tab &quot;Leads&quot;. Row 1 headers: email, first_name, company, first_line, status, sent_on, followups, last_sent.
+WHAT I WANT: a &quot;Clean leads&quot; button that
+1. trims extra spaces in every cell,
+2. makes every email lower case,
+3. finds rows with the same email and keeps only the first one,
+4. highlights rows with no email or an email without &quot;@&quot; in yellow,
+5. shows me a message: how many duplicates it found and how many rows it highlighted.
+WHEN IT RUNS: when I click Clean leads in a custom menu.
+
+RULES
+- Give me ONE complete Code.gs file that I can paste as it is.
+- Add a custom menu in the sheet so I can run it with a click.
+- Find columns by their header name, not by letter.
+- Never delete anything without asking me to confirm first.
+- Then tell me in 3 lines: how to run it, and what permission Google will ask for."><svg class="lucide lucide-copy" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /> </svg> Copy</button></div><p class="dv-prev">A "Clean leads" button: trims spaces, lower-cases emails, removes duplicate emails, highlights bad rows.</p></div>
+      <div class="dv-skip r" style="background:rgba(61,184,255,.08);border-color:rgba(61,184,255,.45)"><h5 style="color:var(--sky)">PAID GOOGLE WORKSPACE?</h5><p>The Apps Script editor has a <b>Gemini side panel</b>: describe it there, accept the code, and click <b>Fix with Gemini</b> on errors.</p></div>
+      <div class="gideas r"><span>Weekly summary email</span><span>Form → sheet → reply</span><span>Overdue follow-up alert</span><span>Invoice reminders</span></div>
+    </div>
   </div>
 </section>
 
@@ -2155,6 +2198,116 @@ function send_(skipWait) {
 Name each module exactly as it appears in Make, tell me which fields to map, and how many credits it uses per lead. I'm on the free plan (1,000 credits a month, runs every 15 minutes at most)."><svg class="lucide lucide-copy" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /> </svg> Copy</button></div><p class="dv-prev">Describe the flow in plain English; Claude names the modules, the field mapping and the credit cost.</p></div>
       <div class="dv-skip r"><h5>PERSONAL @GMAIL.COM?</h5><p>Make may ask for a <b>Client ID</b> from Google Cloud. That's a 15-minute setup. For Gmail sending, <b>Apps Script</b> is easier; use Make to connect other apps.</p></div>
       <div class="dv-skip r" style="background:rgba(46,230,168,.08);border-color:rgba(46,230,168,.45)"><h5 style="color:var(--mint)">FOLLOW-UPS IN MAKE</h5><p>A second scenario: <b>Search Rows</b> (status = Sent, older than 3 days) → <b>Send an Email</b> → <b>Update a Row</b>. Ask Claude to design it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide m-violet" data-title="Make's AI: Maia builds it for you" data-sec="Automation">
+  <span class="eyebrow r"><b></b>Make.com · Maia, the built-in AI</span>
+  <h2 class="r" style="font-size:54px">Let <span class="grad">Maia</span> build the scenario</h2>
+  <div class="dv">
+    <div class="dv-steps"><div class="dv-st r"><b>1</b><div><h4>Open Maia</h4><p>In Make: <b>+ Create scenario</b> → the chat with Maia opens.</p></div></div><div class="dv-st r"><b>2</b><div><h4>Pick Plan mode</h4><p>Mode selector → <b>Plan first</b>. It shows the plan before it builds anything.</p></div></div><div class="dv-st r"><b>3</b><div><h4>Paste the prompt</h4><p>Template: fill the [brackets]. Sample: paste as it is. The sheet needs the 8 headers from our template.</p></div></div><div class="dv-st r"><b>4</b><div><h4>Check the plan</h4><p>Sheets → Router → Gmail → Update row? Then <b>Accept and build</b>. Or <b>Revise</b> and say what to change.</p></div></div><div class="dv-st r"><b>5</b><div><h4>Connect + test</h4><p>Click each module → connect Google and Gmail → one row with your own email → <b>Run once</b>.</p></div></div><div class="dv-st r"><b>6</b><div><h4>Switch it on</h4><p>Schedule: daily, 9 am → toggle <b>ON</b> → <b>Save</b>. Stuck? Ask Maia in the same chat.</p></div></div></div>
+    <div class="dv-side">
+      <div class="pq-sample r" style="--c:var(--violet)"><div class="pq-sh"><h5>MAIA PROMPT [TEMPLATE]</h5><button class="cbtn" data-copy="Build a Make scenario for cold email with automatic follow-ups. Show me the plan first, before you build.
+
+APPS: Google Sheets and Gmail (my connected accounts). No AI modules.
+
+SHEET: spreadsheet &quot;[your spreadsheet name]&quot;, tab &quot;Leads&quot;. Row 1 has these headers: email, first_name, company, first_line, status, sent_on, followups, last_sent.
+
+SCHEDULE: run once a day at [9:00 am], time zone [Asia/Kolkata].
+
+Use a Router with two routes.
+
+ROUTE 1 · EMAIL 1
+1. Google Sheets &quot;Search Rows&quot;: email is not empty AND status is empty. Maximum [20] rows.
+2. Gmail &quot;Send an email&quot; to {email}.
+   Subject: [your subject, e.g. {company}: quick idea]
+   Body (plain text):
+   Hi {first_name},
+
+   {first_line}
+
+   [one line: the problem you solve + one real result]
+
+   Worth a 15-minute call next week?
+
+   [your name]
+   [your company]
+
+   P.S. Not relevant? Just reply &quot;no&quot; and I won&#x27;t follow up.
+3. Google Sheets &quot;Update a Row&quot; (same row): status = Sent, sent_on = now, followups = 0, last_sent = now.
+
+ROUTE 2 · FOLLOW-UPS
+1. Google Sheets &quot;Search Rows&quot;: status = Sent.
+2. For each row, Gmail &quot;Search emails&quot;: from:{email} after:{sent_on as YYYY/MM/DD}.
+   If at least one email is found: &quot;Update a Row&quot; status = Replied, and send nothing.
+3. If no reply AND last_sent is at least [3] days ago:
+   - followups = 0: send follow-up 1, then set followups = 1 and last_sent = now
+   - followups = 1: send follow-up 2, then set followups = 2 and last_sent = now
+   - followups = 2: send nothing, set status = No reply
+   Follow-up subject: &quot;Re: &quot; + the same subject as email 1.
+   Follow-up 1: Hi {first_name}, one quick idea for {company}: [one useful tip]. Happy to share more if it helps.
+   Follow-up 2: Hi {first_name}, should I close the loop on this? If now isn&#x27;t the right time, no problem at all.
+
+RULES
+- Never email a row whose status is anything else (Replied, Booked call, Do not contact).
+- At most [20] emails per run in total.
+- Give every module and filter a clear label.
+- Don&#x27;t switch the scenario on. I will test with &quot;Run once&quot; using a row with my own email address.
+
+When you&#x27;re done, tell me: which connections I need to set up, and about how many credits one run uses for 20 leads."><svg class="lucide lucide-copy" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /> </svg> Copy</button></div><p class="dv-prev">Email 1 + 2 follow-ups + reply check, one scenario with a Router. Fill your subject, email, tip and name.</p></div>
+      <div class="pq-sample r" style="--c:var(--mint)"><div class="pq-sh"><h5>MAIA PROMPT · READY SAMPLE (GROWTHLOOP)</h5><button class="cbtn" data-copy="Build a Make scenario for cold email with automatic follow-ups. Show me the plan first, before you build.
+
+APPS: Google Sheets and Gmail (my connected accounts). No AI modules.
+
+SHEET: spreadsheet &quot;Cold email – Leads&quot;, tab &quot;Leads&quot;. Row 1 has these headers: email, first_name, company, first_line, status, sent_on, followups, last_sent.
+
+SCHEDULE: run once a day at 9:00 am, time zone Asia/Kolkata.
+
+Use a Router with two routes.
+
+ROUTE 1 · EMAIL 1
+1. Google Sheets &quot;Search Rows&quot;: email is not empty AND status is empty. Maximum 20 rows.
+2. Gmail &quot;Send an email&quot; to {email}.
+   Subject: {company}: demos beyond your own network
+   Body (plain text):
+   Hi {first_name},
+
+   {first_line}
+
+   Most seed-stage founders we speak to say the same thing: every demo still comes from their own network. That works until the next round needs a pipeline you can predict.
+
+   We are GrowthLoop Digital, a 4-person B2B marketing agency in Pune. We run founder-led LinkedIn content and outbound email for SaaS teams. For an HR-tech SaaS we booked 22 qualified demos in 6 weeks.
+
+   We have a 30-day pipeline sprint built for newly funded startups. Worth a 15-minute call next week to see if it fits {company}?
+
+   Meera
+   Founder, GrowthLoop Digital
+
+   P.S. Not relevant? Just reply &quot;no&quot; and I won&#x27;t follow up.
+3. Google Sheets &quot;Update a Row&quot; (same row): status = Sent, sent_on = now, followups = 0, last_sent = now.
+
+ROUTE 2 · FOLLOW-UPS
+1. Google Sheets &quot;Search Rows&quot;: status = Sent.
+2. For each row, Gmail &quot;Search emails&quot;: from:{email} after:{sent_on as YYYY/MM/DD}.
+   If at least one email is found: &quot;Update a Row&quot; status = Replied, and send nothing.
+3. If no reply AND last_sent is at least 3 days ago:
+   - followups = 0: send follow-up 1, then set followups = 1 and last_sent = now
+   - followups = 1: send follow-up 2, then set followups = 2 and last_sent = now
+   - followups = 2: send nothing, set status = No reply
+   Follow-up subject: &quot;Re: &quot; + the same subject as email 1.
+   Follow-up 1: Hi {first_name}, one quick idea for {company} while you build the marketing team: turn your 3 best customer stories into one LinkedIn post a week from your own profile. Founder posts usually travel further than company pages. Happy to send the 4-week content plan we use. Meera
+   Follow-up 2: Hi {first_name}, should I close the loop on this? If pipeline isn&#x27;t a priority right now, no problem at all. If it becomes one before your next round, just reply to this email. Meera
+
+RULES
+- Never email a row whose status is anything else (Replied, Booked call, Do not contact).
+- At most 20 emails per run in total.
+- Give every module and filter a clear label.
+- Don&#x27;t switch the scenario on. I will test with &quot;Run once&quot; using a row with my own email address.
+
+When you&#x27;re done, tell me: which connections I need to set up, and about how many credits one run uses for 20 leads."><svg class="lucide lucide-copy" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /> </svg> Copy</button></div><p class="dv-prev">No brackets. GrowthLoop Digital → SaaS founders, every email written. Paste and go.</p></div>
+      <div class="dv-skip r" style="background:rgba(46,230,168,.08);border-color:rgba(46,230,168,.45)"><h5 style="color:var(--mint)">WHAT MAKES A GOOD MAIA PROMPT</h5><p>The <b>apps</b>, the <b>trigger</b>, every <b>step in order</b>, the exact <b>field names</b>, and the <b>rules</b>. Vague in = vague out.</p></div>
+      <div class="dv-skip r"><h5>CHECK BEFORE "ON"</h5><p>Review every module: AI can map a wrong field. Free plan: 1,000 credits a month, 2 active scenarios. Personal Gmail may need a Google Client ID.</p></div>
     </div>
   </div>
 </section>
@@ -3385,7 +3538,7 @@ setTimeout(()=>{const a=live.applying;live.applying=true;try{go(isNaN(h)?0:h-1)}
   document.querySelectorAll('.aic').forEach(a=>['click','pointerdown'].forEach(ev=>a.addEventListener(ev,e=>e.stopPropagation())))})();
 
 /* ---------- activity links: participants answer at SITE/<slug>/ (trainer only) ---------- */
-var ACTS=[{"slug": "stuck", "slide": 3, "title": "Where are your leads stuck?", "items": [{"id": "hunt", "kind": "hunt"}]}, {"slug": "scary", "slide": 6, "title": "Fill in the blank: scariest moment", "items": [{"id": "scary", "kind": "ask"}]}, {"slug": "note", "slide": 12, "title": "Which note gets accepted?", "items": [{"id": "ab", "kind": "ab"}]}, {"slug": "auto", "slide": 27, "title": "Quiz: pick your automation", "items": [{"id": "quiz0", "kind": "quiz"}]}, {"slug": "nudge", "slide": 35, "title": "Quiz: opened but no reply", "items": [{"id": "quiz1", "kind": "quiz"}]}, {"slug": "callmyths", "slide": 39, "title": "True or False: discovery myths", "items": [{"id": "tf0", "kind": "tf"}, {"id": "tf1", "kind": "tf"}, {"id": "tf2", "kind": "tf"}, {"id": "tf3", "kind": "tf"}, {"id": "tf4", "kind": "tf"}]}, {"slug": "bestq", "slide": 44, "title": "Fill in the blank: best question", "items": [{"id": "bestq", "kind": "ask"}]}, {"slug": "signals", "slide": 48, "title": "Buying signal or red flag?", "items": [{"id": "tf5", "kind": "tf"}, {"id": "tf6", "kind": "tf"}, {"id": "tf7", "kind": "tf"}, {"id": "tf8", "kind": "tf"}, {"id": "tf9", "kind": "tf"}]}, {"slug": "discount", "slide": 52, "title": "Quiz: the 30% discount", "items": [{"id": "quiz2", "kind": "quiz"}]}, {"slug": "pitch", "slide": 54, "title": "Which pitch wins?", "items": [{"id": "ab1", "kind": "ab"}]}, {"slug": "tools3", "slide": 65, "title": "Name that tool: round 3", "items": [{"id": "qt0", "kind": "qt"}, {"id": "qt1", "kind": "qt"}, {"id": "qt2", "kind": "qt"}, {"id": "qt3", "kind": "qt"}]}], ACT_LINKS=[{"slug": "p2/linkedin", "slide": 15, "title": "Prompt pack: LinkedIn outreach", "link": true}, {"slug": "p2/automation", "slide": 28, "title": "Prompt pack: Email automation & CRM", "link": true}, {"slug": "p2/discovery", "slide": 63, "title": "Prompt pack: Discovery call prep & practice", "link": true}, {"slug": "p2/postcall", "slide": 64, "title": "Prompt pack: Post-call, proposals & follow-ups", "link": true}], ACT_SALT='3eeb8d';window.ACT_ON=false;
+var ACTS=[{"slug": "stuck", "slide": 3, "title": "Where are your leads stuck?", "items": [{"id": "hunt", "kind": "hunt"}]}, {"slug": "scary", "slide": 6, "title": "Fill in the blank: scariest moment", "items": [{"id": "scary", "kind": "ask"}]}, {"slug": "note", "slide": 12, "title": "Which note gets accepted?", "items": [{"id": "ab", "kind": "ab"}]}, {"slug": "auto", "slide": 29, "title": "Quiz: pick your automation", "items": [{"id": "quiz0", "kind": "quiz"}]}, {"slug": "nudge", "slide": 37, "title": "Quiz: opened but no reply", "items": [{"id": "quiz1", "kind": "quiz"}]}, {"slug": "callmyths", "slide": 41, "title": "True or False: discovery myths", "items": [{"id": "tf0", "kind": "tf"}, {"id": "tf1", "kind": "tf"}, {"id": "tf2", "kind": "tf"}, {"id": "tf3", "kind": "tf"}, {"id": "tf4", "kind": "tf"}]}, {"slug": "bestq", "slide": 46, "title": "Fill in the blank: best question", "items": [{"id": "bestq", "kind": "ask"}]}, {"slug": "signals", "slide": 50, "title": "Buying signal or red flag?", "items": [{"id": "tf5", "kind": "tf"}, {"id": "tf6", "kind": "tf"}, {"id": "tf7", "kind": "tf"}, {"id": "tf8", "kind": "tf"}, {"id": "tf9", "kind": "tf"}]}, {"slug": "discount", "slide": 54, "title": "Quiz: the 30% discount", "items": [{"id": "quiz2", "kind": "quiz"}]}, {"slug": "pitch", "slide": 56, "title": "Which pitch wins?", "items": [{"id": "ab1", "kind": "ab"}]}, {"slug": "tools3", "slide": 67, "title": "Name that tool: round 3", "items": [{"id": "qt0", "kind": "qt"}, {"id": "qt1", "kind": "qt"}, {"id": "qt2", "kind": "qt"}, {"id": "qt3", "kind": "qt"}]}], ACT_LINKS=[{"slug": "p2/linkedin", "slide": 15, "title": "Prompt pack: LinkedIn outreach", "link": true}, {"slug": "p2/automation", "slide": 30, "title": "Prompt pack: Email automation & CRM", "link": true}, {"slug": "p2/discovery", "slide": 65, "title": "Prompt pack: Discovery call prep & practice", "link": true}, {"slug": "p2/postcall", "slide": 66, "title": "Prompt pack: Post-call, proposals & follow-ups", "link": true}], ACT_SALT='3eeb8d';window.ACT_ON=false;
 (function(){if(ROLE!=='trainer')return;window.ACT_ON=true;
   const topicOf=a=>'be10x-co-'+ACT_SALT+'-'+a.slug, bySlide={}, byTopic={};
   ACTS.forEach(a=>{bySlide[a.slide]=a;byTopic[topicOf(a)]=a;a.people=new Set();a.seen=new Set()});

@@ -138,9 +138,133 @@ Name each module exactly as it appears in Make, tell me which fields to map, and
 3. A formula for &quot;Next follow-up&quot; (3 working days after Last contact).
 4. A conditional-formatting rule that highlights overdue follow-ups.
 5. A summary table with COUNTIF / SUMIF formulas: leads per stage and pipeline value.
-Tell me exactly where to click in Sheets for each step.</pre><p class="tip">💡 One rule: every row has a Next follow-up date. No date, no deal.</p></div><div class="p"><div class="ph"><h2>Prompt 5 · Follow-up sequence</h2><button>Copy</button></div><pre>Write a 3-email follow-up sequence for [ideal client] after my first email about [offer]. Each under 70 words, and each adds something new: a tip, a proof point, then a polite break-up. Use {{first_name}} and {{company}} merge fields.</pre><p class="tip">💡 Paste the three emails into the FOLLOWUPS list of the Apps Script.</p></div><h3>From the slides</h3><div class="p s"><div class="ph"><h2>Prompt · Let Claude Design It<small>Make.com: click by click</small></h2><button>Copy</button></div><pre>Design a Make.com scenario, step by step, for this: when I add a row to my Google Sheet &quot;Leads&quot; (email, first_name, company, first_line), send a personalised email from Gmail, then mark that row as &quot;Sent&quot;.
+Tell me exactly where to click in Sheets for each step.</pre><p class="tip">💡 One rule: every row has a Next follow-up date. No date, no deal.</p></div><div class="p"><div class="ph"><h2>Prompt 5 · Follow-up sequence</h2><button>Copy</button></div><pre>Write a 3-email follow-up sequence for [ideal client] after my first email about [offer]. Each under 70 words, and each adds something new: a tip, a proof point, then a polite break-up. Use {{first_name}} and {{company}} merge fields.</pre><p class="tip">💡 Paste the three emails into the FOLLOWUPS list of the Apps Script.</p></div><h3>From the slides</h3><div class="p s"><div class="ph"><h2>Prompt · Any Script [Template]<small>Any Apps Script, with Gemini or Claude</small></h2><button>Copy</button></div><pre>Write a Google Apps Script for my Google Sheet.
 
-Name each module exactly as it appears in Make, tell me which fields to map, and how many credits it uses per lead. I&#x27;m on the free plan (1,000 credits a month, runs every 15 minutes at most).</pre></div>
+MY SHEET: tab &quot;[tab name]&quot;. Row 1 headers: [list your column names].
+WHAT I WANT: [the task in plain English, step by step]
+WHEN IT RUNS: [when I click a menu button / every day at 9 am / when a Google Form is submitted]
+
+RULES
+- Give me ONE complete Code.gs file that I can paste as it is.
+- Add a custom menu in the sheet so I can run it with a click.
+- Find columns by their header name, not by letter.
+- Never delete anything without asking me to confirm first.
+- If it sends emails: add a TEST mode that sends everything to me.
+- Then tell me in 3 lines: how to run it, and what permission Google will ask for.</pre></div><div class="p s"><div class="ph"><h2>Prompt · Filled Sample: Clean Leads<small>Any Apps Script, with Gemini or Claude</small></h2><button>Copy</button></div><pre>Write a Google Apps Script for my Google Sheet.
+
+MY SHEET: tab &quot;Leads&quot;. Row 1 headers: email, first_name, company, first_line, status, sent_on, followups, last_sent.
+WHAT I WANT: a &quot;Clean leads&quot; button that
+1. trims extra spaces in every cell,
+2. makes every email lower case,
+3. finds rows with the same email and keeps only the first one,
+4. highlights rows with no email or an email without &quot;@&quot; in yellow,
+5. shows me a message: how many duplicates it found and how many rows it highlighted.
+WHEN IT RUNS: when I click Clean leads in a custom menu.
+
+RULES
+- Give me ONE complete Code.gs file that I can paste as it is.
+- Add a custom menu in the sheet so I can run it with a click.
+- Find columns by their header name, not by letter.
+- Never delete anything without asking me to confirm first.
+- Then tell me in 3 lines: how to run it, and what permission Google will ask for.</pre></div><div class="p s"><div class="ph"><h2>Prompt · Let Claude Design It<small>Make.com: click by click</small></h2><button>Copy</button></div><pre>Design a Make.com scenario, step by step, for this: when I add a row to my Google Sheet &quot;Leads&quot; (email, first_name, company, first_line), send a personalised email from Gmail, then mark that row as &quot;Sent&quot;.
+
+Name each module exactly as it appears in Make, tell me which fields to map, and how many credits it uses per lead. I&#x27;m on the free plan (1,000 credits a month, runs every 15 minutes at most).</pre></div><div class="p s"><div class="ph"><h2>Maia Prompt [Template]<small>Make&#x27;s AI: Maia builds it for you</small></h2><button>Copy</button></div><pre>Build a Make scenario for cold email with automatic follow-ups. Show me the plan first, before you build.
+
+APPS: Google Sheets and Gmail (my connected accounts). No AI modules.
+
+SHEET: spreadsheet &quot;[your spreadsheet name]&quot;, tab &quot;Leads&quot;. Row 1 has these headers: email, first_name, company, first_line, status, sent_on, followups, last_sent.
+
+SCHEDULE: run once a day at [9:00 am], time zone [Asia/Kolkata].
+
+Use a Router with two routes.
+
+ROUTE 1 · EMAIL 1
+1. Google Sheets &quot;Search Rows&quot;: email is not empty AND status is empty. Maximum [20] rows.
+2. Gmail &quot;Send an email&quot; to {email}.
+   Subject: [your subject, e.g. {company}: quick idea]
+   Body (plain text):
+   Hi {first_name},
+
+   {first_line}
+
+   [one line: the problem you solve + one real result]
+
+   Worth a 15-minute call next week?
+
+   [your name]
+   [your company]
+
+   P.S. Not relevant? Just reply &quot;no&quot; and I won&#x27;t follow up.
+3. Google Sheets &quot;Update a Row&quot; (same row): status = Sent, sent_on = now, followups = 0, last_sent = now.
+
+ROUTE 2 · FOLLOW-UPS
+1. Google Sheets &quot;Search Rows&quot;: status = Sent.
+2. For each row, Gmail &quot;Search emails&quot;: from:{email} after:{sent_on as YYYY/MM/DD}.
+   If at least one email is found: &quot;Update a Row&quot; status = Replied, and send nothing.
+3. If no reply AND last_sent is at least [3] days ago:
+   - followups = 0: send follow-up 1, then set followups = 1 and last_sent = now
+   - followups = 1: send follow-up 2, then set followups = 2 and last_sent = now
+   - followups = 2: send nothing, set status = No reply
+   Follow-up subject: &quot;Re: &quot; + the same subject as email 1.
+   Follow-up 1: Hi {first_name}, one quick idea for {company}: [one useful tip]. Happy to share more if it helps.
+   Follow-up 2: Hi {first_name}, should I close the loop on this? If now isn&#x27;t the right time, no problem at all.
+
+RULES
+- Never email a row whose status is anything else (Replied, Booked call, Do not contact).
+- At most [20] emails per run in total.
+- Give every module and filter a clear label.
+- Don&#x27;t switch the scenario on. I will test with &quot;Run once&quot; using a row with my own email address.
+
+When you&#x27;re done, tell me: which connections I need to set up, and about how many credits one run uses for 20 leads.</pre></div><div class="p s"><div class="ph"><h2>Maia Prompt · Ready Sample (Growthloop)<small>Make&#x27;s AI: Maia builds it for you</small></h2><button>Copy</button></div><pre>Build a Make scenario for cold email with automatic follow-ups. Show me the plan first, before you build.
+
+APPS: Google Sheets and Gmail (my connected accounts). No AI modules.
+
+SHEET: spreadsheet &quot;Cold email – Leads&quot;, tab &quot;Leads&quot;. Row 1 has these headers: email, first_name, company, first_line, status, sent_on, followups, last_sent.
+
+SCHEDULE: run once a day at 9:00 am, time zone Asia/Kolkata.
+
+Use a Router with two routes.
+
+ROUTE 1 · EMAIL 1
+1. Google Sheets &quot;Search Rows&quot;: email is not empty AND status is empty. Maximum 20 rows.
+2. Gmail &quot;Send an email&quot; to {email}.
+   Subject: {company}: demos beyond your own network
+   Body (plain text):
+   Hi {first_name},
+
+   {first_line}
+
+   Most seed-stage founders we speak to say the same thing: every demo still comes from their own network. That works until the next round needs a pipeline you can predict.
+
+   We are GrowthLoop Digital, a 4-person B2B marketing agency in Pune. We run founder-led LinkedIn content and outbound email for SaaS teams. For an HR-tech SaaS we booked 22 qualified demos in 6 weeks.
+
+   We have a 30-day pipeline sprint built for newly funded startups. Worth a 15-minute call next week to see if it fits {company}?
+
+   Meera
+   Founder, GrowthLoop Digital
+
+   P.S. Not relevant? Just reply &quot;no&quot; and I won&#x27;t follow up.
+3. Google Sheets &quot;Update a Row&quot; (same row): status = Sent, sent_on = now, followups = 0, last_sent = now.
+
+ROUTE 2 · FOLLOW-UPS
+1. Google Sheets &quot;Search Rows&quot;: status = Sent.
+2. For each row, Gmail &quot;Search emails&quot;: from:{email} after:{sent_on as YYYY/MM/DD}.
+   If at least one email is found: &quot;Update a Row&quot; status = Replied, and send nothing.
+3. If no reply AND last_sent is at least 3 days ago:
+   - followups = 0: send follow-up 1, then set followups = 1 and last_sent = now
+   - followups = 1: send follow-up 2, then set followups = 2 and last_sent = now
+   - followups = 2: send nothing, set status = No reply
+   Follow-up subject: &quot;Re: &quot; + the same subject as email 1.
+   Follow-up 1: Hi {first_name}, one quick idea for {company} while you build the marketing team: turn your 3 best customer stories into one LinkedIn post a week from your own profile. Founder posts usually travel further than company pages. Happy to send the 4-week content plan we use. Meera
+   Follow-up 2: Hi {first_name}, should I close the loop on this? If pipeline isn&#x27;t a priority right now, no problem at all. If it becomes one before your next round, just reply to this email. Meera
+
+RULES
+- Never email a row whose status is anything else (Replied, Booked call, Do not contact).
+- At most 20 emails per run in total.
+- Give every module and filter a clear label.
+- Don&#x27;t switch the scenario on. I will test with &quot;Run once&quot; using a row with my own email address.
+
+When you&#x27;re done, tell me: which connections I need to set up, and about how many credits one run uses for 20 leads.</pre></div>
 <p class="foot">Use them with your Outreach Playbook: paste every answer into the matching section.</p>
 </div>
 <script>
