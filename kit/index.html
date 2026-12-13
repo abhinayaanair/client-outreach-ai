@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow"><title>Cold email from Google Sheets: template, script and steps · be10x</title>
+<style>:root{--bg:#0b0819;--card:#17122f;--line:rgba(255,255,255,.12);--ink:#fff;--mute:#b9b3d9;--mint:#2ee6a8;--sky:#3db8ff;--violet:#8b6cff;--coral:#ff5c7a}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;background:radial-gradient(120% 60% at 0% 0%,rgba(46,230,168,.22),transparent 60%),var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:22px 16px 60px}
+.wrap{max-width:780px;margin:0 auto;min-width:0}
+.top{display:flex;justify-content:space-between;gap:10px;font:600 12px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}.top b{color:var(--mint)}
+h1{font-size:32px;line-height:1.1;font-weight:800;margin:14px 0 8px}
+.sub{color:var(--mute)}
+.dl{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}
+.dl a{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;text-decoration:none;color:#0b0819;background:linear-gradient(100deg,var(--mint),var(--sky));padding:11px 16px;border-radius:12px}
+.dl a.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.toc a{font-size:13px;font-weight:600;color:var(--mute);text-decoration:none;padding:6px 11px;border:1px solid var(--line);border-radius:99px}
+h2{font-size:22px;font-weight:800;margin:34px 0 4px;display:flex;align-items:center;gap:10px}
+h2 .k{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--violet),#ff5ca8);font-size:17px;flex:none}
+h2 small{font-size:13px;font-weight:600;color:var(--mute);margin-left:auto}
+ol.st{list-style:none;padding:0;counter-reset:s}
+ol.st li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px 12px 52px;margin-top:10px;position:relative}
+ol.st li:before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:8px;background:rgba(46,230,168,.16);color:var(--mint);font-weight:800;font-size:14px;display:grid;place-items:center}
+ol.st h4{font-size:16px;margin-bottom:2px}
+ol.st p{color:#ddd8f5;font-size:15px}
+.warn{margin-top:10px;border:1px dashed rgba(255,92,122,.5);background:rgba(255,92,122,.08);border-radius:14px;padding:11px 15px;font-size:14px;color:#ffd6de}
+code{font:14px ui-monospace,Menlo,Consolas,monospace;background:rgba(255,255,255,.08);padding:1px 5px;border-radius:5px}
+.p{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--violet);border-radius:16px;padding:14px 16px;margin-top:12px}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.ph h3{font-size:16px;font-weight:800}.ph small{display:block;font-size:12px;color:var(--mute);font-weight:500}
+button{flex:none;font:700 14px inherit;font-family:inherit;color:#0b0819;background:linear-gradient(100deg,var(--mint),var(--sky));border:0;border-radius:10px;padding:9px 14px;cursor:pointer}
+button.ok{background:var(--ink)}
+pre{white-space:pre-wrap;word-wrap:break-word;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#e7e3ff;max-height:520px;overflow:auto}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px;table-layout:fixed}
+td,p,li,h4{overflow-wrap:anywhere}
+th:first-child,td:first-child{width:34%}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 12px ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+td b.y{color:var(--mint)}td b.s{color:#b7a5ff}td b.o{color:var(--mute)}
+.foot{margin-top:34px;font-size:13px;color:var(--mute);text-align:center}</style></head><body><div class="wrap">
+<div class="top"><span><b>be10x</b> · Client Discovery Calls with AI</span><span>Sunday kit</span></div>
+<h1>Cold email + follow-ups from Google Sheets</h1>
+<p class="sub">Free, runs on your own Gmail. Email 1, then follow-ups every 3 days, stops when they reply. About 20 minutes to set up, once.</p>
+<div class="dl"><a href="Outreach-Sheet-Template.xlsx" download>⬇ Sheet template (.xlsx)</a><a class="alt" href="#script">Copy the script</a><a class="alt" href="leads-template.csv" download>Leads only (.csv)</a><a class="alt" href="outreach-script.txt" download>Script (.txt)</a></div>
+<nav class="toc"><a href="#a">A · Get the sheet</a><a href="#b">B · Add the script</a><a href="#c">C · Write your email</a><a href="#d">D · Test run (all emails go to you)</a><a href="#e">E · Test the follow-ups (optional)</a><a href="#f">F · Go live</a><a href="#g">G · Put it on autopilot</a><a href="#cols">Columns</a><a href="#help">Fixes</a></nav>
+<h2 id="a"><span class="k">A</span>Get the sheet<small>2 minutes</small></h2><ol class="st"><li><h4>Download the template</h4><p>Tap <b>Sheet template (.xlsx)</b> above. It has 3 tabs: <b>Start here</b>, <b>Leads</b> and <b>Dashboard</b>.</p></li><li><h4>Open a new Google Sheet</h4><p>Go to <b>sheets.new</b>, signed in to the Gmail you want to send from.</p></li><li><h4>Import the template</h4><p><b>File</b> → <b>Import</b> → <b>Upload</b> → drag in the file → Import location: <b>Replace spreadsheet</b> → <b>Import data</b>. Rename the file at the top left, e.g. <i>Cold email – Leads</i>.</p></li><li><h4>Make the practice emails yours</h4><p>In the <b>Leads</b> tab, change <b>you</b> in column A to your Gmail name. <i>you+ritika@gmail.com</i> becomes <i>abhi+ritika@gmail.com</i>, and it lands in <i>abhi@gmail.com</i>.</p></li></ol><div class="warn">Don't open the .xlsx straight from Drive: it opens in Office mode and the Extensions menu has no Apps Script. If that happened: <b>File</b> → <b>Save as Google Sheets</b>.</div><h2 id="b"><span class="k">B</span>Add the script<small>3 minutes</small></h2><ol class="st"><li><h4>Open Apps Script</h4><p>In the sheet: <b>Extensions</b> → <b>Apps Script</b>. A new tab opens with a file <b>Code.gs</b> containing <code>function myFunction() {}</code>.</p></li><li><h4>Paste the script</h4><p>Click inside the code, select all (<b>Ctrl/Cmd + A</b>), delete. Tap <b>Copy script</b> below and paste.</p></li><li><h4>Name and save</h4><p>Click <b>Untitled project</b> at the top → name it <b>Outreach</b> → <b>Rename</b>. Then <b>Save</b> (disk icon or Ctrl/Cmd + S).</p></li></ol><div class="p" id="script"><div class="ph"><h3>The script<small>Code.gs · paste all of it</small></h3><button onclick="cp(this)">Copy script</button></div><pre>/**
+ * Cold email + automatic follow-ups from Google Sheets (free, runs on your own Gmail).
+ * be10x · Client Discovery Calls with AI
+ *
+ * SHEET: a tab named &quot;Leads&quot; with these headers in row 1:
+ *   email | first_name | company | first_line | status | sent_on | followups | last_sent
+ * Fill email, first_name, company, first_line. Leave the last four columns empty.
+ *
+ * HOW IT WORKS (each time it runs):
+ *   - empty status            -&gt; sends email 1, sets status &quot;Sent&quot;
+ *   - status &quot;Sent&quot; + a reply  -&gt; sets status &quot;Replied&quot; and stops (checked by searching your Gmail)
+ *   - no reply after DAYS_BETWEEN days -&gt; sends the next follow-up
+ *   - all follow-ups sent and no reply -&gt; sets status &quot;No reply&quot;
+ *
+ * START WITH TEST_MODE = true: every email goes to YOU, so you can check the result safely.
+ * GOING LIVE: first clear the status, sent_on, followups and last_sent columns, then set TEST_MODE to false.
+ * Free Gmail can send to about 100 recipients a day from Apps Script.
+ */
+const CONFIG = {
+  TEST_MODE: true,      // true = all emails go to you. Set to false only when you are ready.
+  MAX_PER_RUN: 20,      // new inbox? keep this around 20 a day
+  DAYS_BETWEEN: 3,      // days to wait before each follow-up
+  SUBJECT: &#x27;{{company}}: quick idea&#x27;,
+  BODY:
+    &#x27;Hi {{first_name}},\n\n&#x27; +
+    &#x27;{{first_line}}\n\n&#x27; +
+    &#x27;[One line: the problem you solve + one real result.]\n\n&#x27; +
+    &#x27;Worth a 15-minute call next week?\n\n&#x27; +
+    &#x27;[Your name]\n\n&#x27; +
+    &#x27;P.S. Not relevant? Just reply &quot;no&quot; and I won\&#x27;t follow up.&#x27;,
+  FOLLOWUPS: [
+    &#x27;Hi {{first_name}}, one quick idea for {{company}}: [one useful tip]. Happy to share more if it helps.&#x27;,
+    &#x27;Hi {{first_name}}, should I close the loop on this? If now isn\&#x27;t the right time, no problem at all.&#x27;
+  ]
+};
+
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu(&#x27;Outreach&#x27;).addItem(&#x27;Send now&#x27;, &#x27;run&#x27;).addToUi();
+}
+
+function fill(text, row) {
+  return text.replace(/{{\s*(\w+)\s*}}/g, function (m, key) {
+    return row[key] !== undefined ? String(row[key]) : &#x27;&#x27;;
+  });
+}
+
+function run() {
+  const sheet = SpreadsheetApp.getActive().getSheetByName(&#x27;Leads&#x27;);
+  if (!sheet) throw new Error(&#x27;Add a tab named &quot;Leads&quot;&#x27;);
+  const data = sheet.getDataRange().getValues();
+  const head = data[0].map(function (h) { return String(h).trim(); });
+  const need = [&#x27;email&#x27;, &#x27;first_name&#x27;, &#x27;company&#x27;, &#x27;first_line&#x27;, &#x27;status&#x27;, &#x27;sent_on&#x27;, &#x27;followups&#x27;, &#x27;last_sent&#x27;];
+  need.forEach(function (h) { if (head.indexOf(h) &lt; 0) throw new Error(&#x27;Missing column: &#x27; + h); });
+  const col = function (name) { return head.indexOf(name) + 1; };
+  const me = Session.getActiveUser().getEmail();
+  const now = new Date();
+  let sent = 0;
+
+  for (let i = 1; i &lt; data.length &amp;&amp; sent &lt; CONFIG.MAX_PER_RUN; i++) {
+    if (MailApp.getRemainingDailyQuota() &lt; 1) break;
+    const row = {};
+    head.forEach(function (h, j) { row[h] = data[i][j]; });
+    const email = String(row.email).trim();
+    if (!email) continue;
+    const status = String(row.status).trim();
+    const to = CONFIG.TEST_MODE ? me : email;
+    const r = i + 1;
+
+    if (!status) {                                   // email 1
+      GmailApp.sendEmail(to, fill(CONFIG.SUBJECT, row), fill(CONFIG.BODY, row));
+      sheet.getRange(r, col(&#x27;status&#x27;)).setValue(&#x27;Sent&#x27;);
+      sheet.getRange(r, col(&#x27;sent_on&#x27;)).setValue(now);
+      sheet.getRange(r, col(&#x27;followups&#x27;)).setValue(0);
+      sheet.getRange(r, col(&#x27;last_sent&#x27;)).setValue(now);
+      sent++;
+      continue;
+    }
+    if (status !== &#x27;Sent&#x27;) continue;                 // Replied, No reply, or your own label
+
+    if (!CONFIG.TEST_MODE &amp;&amp; row.sent_on) {          // did they reply?
+      const after = Utilities.formatDate(new Date(row.sent_on), Session.getScriptTimeZone(), &#x27;yyyy/MM/dd&#x27;);
+      if (GmailApp.search(&#x27;from:&#x27; + email + &#x27; after:&#x27; + after, 0, 1).length) {
+        sheet.getRange(r, col(&#x27;status&#x27;)).setValue(&#x27;Replied&#x27;);
+        continue;
+      }
+    }
+    const done = Number(row.followups) || 0;
+    const days = (now - new Date(row.last_sent)) / 86400000;
+    if (days &lt; CONFIG.DAYS_BETWEEN) continue;
+    if (done &gt;= CONFIG.FOLLOWUPS.length) {
+      sheet.getRange(r, col(&#x27;status&#x27;)).setValue(&#x27;No reply&#x27;);
+      continue;
+    }
+    GmailApp.sendEmail(to, &#x27;Re: &#x27; + fill(CONFIG.SUBJECT, row), fill(CONFIG.FOLLOWUPS[done], row));
+    sheet.getRange(r, col(&#x27;followups&#x27;)).setValue(done + 1);
+    sheet.getRange(r, col(&#x27;last_sent&#x27;)).setValue(now);
+    sent++;
+  }
+  SpreadsheetApp.getActive().toast(sent + &#x27; email(s) sent&#x27; + (CONFIG.TEST_MODE ? &#x27; to you (TEST_MODE)&#x27; : &#x27;&#x27;));
+}
+</pre></div><h2 id="c"><span class="k">C</span>Write your email<small>5 minutes</small></h2><ol class="st"><li><h4>Edit CONFIG at the top</h4><p>Change <b>SUBJECT</b>, <b>BODY</b> and the two <b>FOLLOWUPS</b>. Replace every [square bracket] with your own words. Keep <b>TEST_MODE: true</b>.</p></li><li><h4>Use the placeholders</h4><p><code>{{first_name}}</code>, <code>{{company}}</code>, <code>{{first_line}}</code>, or any other column name, like <code>{{role}}</code>. The script fills them in per row.</p></li><li><h4>Mind the quotes</h4><p>Text sits inside <code>'single quotes'</code>. An apostrophe inside must be written <code>\'</code> (like <code>won\'t</code>). <code>\n\n</code> starts a new paragraph. Keep the <code>+</code> and commas at the line ends. Save.</p></li></ol><div class="warn">Red line or "SyntaxError" on save? It is almost always an apostrophe without the \ or a missing comma. Paste the CONFIG into Claude and ask it to fix the syntax.</div><h2 id="d"><span class="k">D</span>Test run (all emails go to you)<small>2 minutes</small></h2><ol class="st"><li><h4>Run it</h4><p>In the toolbar, next to <b>Debug</b>, pick <b>run</b> from the function list → click <b>Run</b>.</p></li><li><h4>Allow access, once</h4><p><b>Review permissions</b> → pick your account → "Google hasn't verified this app" → <b>Advanced</b> → <b>Go to Outreach (unsafe)</b> → if you see checkboxes, tick <b>Select all</b> → <b>Continue</b> / <b>Allow</b>.</p></li><li><h4>Check the result</h4><p>The log says <b>Execution completed</b>. In the sheet, status says <b>Sent</b>, and sent_on, followups (0) and last_sent are filled. Your inbox has 4 emails. Read them like a client would.</p></li><li><h4>Get the menu</h4><p>Reload the sheet. A new menu appears: <b>Outreach</b> ▸ <b>Send now</b>. From now on you can run it from here.</p></li></ol><div class="warn">"Unsafe" is normal for a script you made yourself: Google hasn't reviewed it. Only allow code you've read or got from a source you trust.</div><h2 id="e"><span class="k">E</span>Test the follow-ups (optional)<small>2 minutes</small></h2><ol class="st"><li><h4>Speed up time</h4><p>In CONFIG set <b>DAYS_BETWEEN: 0</b> → Save.</p></li><li><h4>Run 3 more times</h4><p>Run 1: follow-up 1 (subject starts with <b>Re:</b>), followups = 1. Run 2: follow-up 2, followups = 2. Run 3: status becomes <b>No reply</b>.</p></li><li><h4>Put it back</h4><p>Set <b>DAYS_BETWEEN: 3</b> → Save.</p></li></ol><div class="warn">In TEST_MODE the reply check is off, so nothing turns "Replied". It works once TEST_MODE is false: the script searches your Gmail for an email from that person since email 1.</div><h2 id="f"><span class="k">F</span>Go live<small>5 minutes</small></h2><ol class="st"><li><h4>Add real leads</h4><p>Delete the practice rows. Paste your leads: email, first_name, company, and a first_line written with Claude. Check every email and every line.</p></li><li><h4>Clear the script columns</h4><p>Select <b>status, sent_on, followups, last_sent</b> (E2 down to H) → <b>Delete</b>. If you skip this, real leads get follow-ups without email 1.</p></li><li><h4>Switch on</h4><p>In Apps Script: <b>TEST_MODE: false</b>, <b>MAX_PER_RUN: 20</b> → Save → <b>Outreach</b> ▸ <b>Send now</b> (or Run).</p></li></ol><h2 id="g"><span class="k">G</span>Put it on autopilot<small>1 minute</small></h2><ol class="st"><li><h4>Add a daily trigger</h4><p>Apps Script left bar → clock icon <b>Triggers</b> → <b>+ Add Trigger</b> (bottom right) → function <b>run</b> · deployment <b>Head</b> · event source <b>Time-driven</b> · type <b>Day timer</b> · <b>9am to 10am</b> → <b>Save</b>.</p></li><li><h4>What happens every morning</h4><p>New rows get email 1. Rows with a reply turn <b>Replied</b>. Others get the next follow-up after 3 days. After the last one: <b>No reply</b>.</p></li><li><h4>Your 5-minute routine</h4><p>Open the sheet → filter status = <b>Replied</b> → reply yourself → book the call → set status to <b>Booked call</b>. Watch the <b>Dashboard</b> tab.</p></li></ol><div class="warn">To stop everything: Triggers → ⋮ → Delete trigger. To stop one lead: set their status to <b>Do not contact</b> (the script only touches empty and "Sent" rows).</div>
+<h2 id="cols"><span class="k">≡</span>The Leads tab, column by column</h2>
+<p class="sub">Keep the tab name <b>Leads</b> and the first 8 names exactly. Add any extra columns you like after them.</p>
+<table><tr><th>Column</th><th>Filled by</th><th>What goes in it</th></tr><tr><td><code>email</code></td><td><b class="y">You</b></td><td>Their work email (from Apollo, Clay, Hunter...). One lead per row.</td></tr><tr><td><code>first_name</code></td><td><b class="y">You</b></td><td>Used as {{first_name}} in your email.</td></tr><tr><td><code>company</code></td><td><b class="y">You</b></td><td>Used as {{company}} in the subject and email.</td></tr><tr><td><code>first_line</code></td><td><b class="y">You</b></td><td>One personal line about THEM. Write it with Claude (Saturday prompt pack). Used as {{first_line}}.</td></tr><tr><td><code>status</code></td><td><b class="s">Script</b></td><td>Leave EMPTY. The script writes Sent / Replied / No reply. You can set Booked call, Not interested or Do not contact: the script then skips the row.</td></tr><tr><td><code>sent_on</code></td><td><b class="s">Script</b></td><td>Leave EMPTY. Date email 1 went out.</td></tr><tr><td><code>followups</code></td><td><b class="s">Script</b></td><td>Leave EMPTY. How many follow-ups were sent (0, 1, 2).</td></tr><tr><td><code>last_sent</code></td><td><b class="s">Script</b></td><td>Leave EMPTY. Date of the last email. The next follow-up waits DAYS_BETWEEN days from here.</td></tr><tr><td><code>role</code></td><td><b class="o">Optional</b></td><td>Optional. Any column can go in your email: write {{role}}.</td></tr><tr><td><code>linkedin_url</code></td><td><b class="o">Optional</b></td><td>Optional. For your own reference.</td></tr><tr><td><code>phone</code></td><td><b class="o">Optional</b></td><td>Optional. For calling after a reply.</td></tr><tr><td><code>source</code></td><td><b class="o">Optional</b></td><td>Optional. Where the lead came from: Apollo, Clay, LinkedIn, referral.</td></tr><tr><td><code>notes</code></td><td><b class="o">Optional</b></td><td>Optional. Anything from the call or the reply.</td></tr></table>
+<div class="p" style="border-left-color:var(--mint)"><div class="ph"><h3>No download? Copy the Leads tab<small>Click A1 of an empty tab named Leads → paste</small></h3><button onclick="cp(this)">Copy</button></div><pre>email	first_name	company	first_line	status	sent_on	followups	last_sent	role	linkedin_url	phone	source	notes
+you+ritika@gmail.com	Ritika	Leafy Lane	Loved the new vitamin C serum launch, the reels are everywhere.					Founder			Practice	
+you+arvind@gmail.com	Arvind	Ledgerly	Congrats on the seed round, big moment for the team.					Co-founder &amp; CEO			Practice	
+you+neha@gmail.com	Neha	Stackwise	Saw 12 open engineering roles on your careers page, busy quarter!					Head of Talent			Practice	
+you+karan@gmail.com	Karan	Smile Studio Dental	Your clinic&#x27;s 4.1 Google rating has some great patient stories.					Owner			Practice	
+</pre></div>
+<h2 id="help"><span class="k">?</span>If something goes wrong</h2>
+<table><tr><th>You see</th><th>Fix</th></tr><tr><td><b>Add a tab named &quot;Leads&quot;</b></td><td>The tab name must be exactly <b>Leads</b>, capital L, no space.</td></tr><tr><td><b>Missing column: …</b></td><td>A header in row 1 has a typo or a space. Copy the 8 names from the template.</td></tr><tr><td><b>SyntaxError</b></td><td>An apostrophe without <code>\</code>, or a missing comma or quote in CONFIG.</td></tr><tr><td><b>Service invoked too many times: email</b></td><td>You hit Gmail's daily limit (about 100 recipients on free Gmail). The rest go out tomorrow.</td></tr><tr><td><b>Ran, but nothing was sent</b></td><td>Status is already filled (only empty rows get email 1), or DAYS_BETWEEN hasn't passed yet.</td></tr><tr><td><b>No Extensions → Apps Script</b></td><td>The file is still an .xlsx in Office mode: File → Save as Google Sheets.</td></tr><tr><td><b>No Outreach menu</b></td><td>Reload the sheet. The menu is added when the sheet opens.</td></tr><tr><td><b>Reply not detected</b></td><td>TEST_MODE is on, or they replied from a different address. Set the status by hand.</td></tr><tr><td><b>Landing in spam</b></td><td>Fewer emails a day, no links or attachments in email 1, plain text, and a real reason to write.</td></tr></table>
+<div class="warn" style="border-color:rgba(46,230,168,.45);background:rgba(46,230,168,.07);color:#d5fff0">Limits: free Gmail ≈ 100 recipients a day from Apps Script (Google Workspace ≈ 1,500). On a new inbox send about 20 a day. Every email has an easy opt-out line ("reply no"), and you stop the moment someone says no.</div>
+<p class="foot">be10x · Client Discovery Calls with AI · Practice names are fictional.</p>
+</div>
+<script>
+function cp(b){const t=b.closest('.p').querySelector('pre').textContent;const lab=b.textContent;const ok=()=>{b.textContent='Copied ✓';b.classList.add('ok');setTimeout(()=>{b.textContent=lab;b.classList.remove('ok')},1500)};
+ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(ok,fb);else fb();
+ function fb(){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.left='-9999px';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}a.remove()}}
+</script></body></html>
